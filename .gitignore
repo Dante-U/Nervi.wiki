@@ -1,0 +1,9 @@
+.DS_Store
+.source_hashes
+
+_core/
+_helpers/
+_materials/
+_various/
+
+*.swp
