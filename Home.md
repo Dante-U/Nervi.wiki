@@ -1,6 +1,8 @@
 
 # Nervi - OpenSCAD Architectural Modeling Library
 
+![](./images/logo/nervi-logo-1024-416.jpg)
+
 > [!IMPORTANT]  
 > Work in Progress
 
