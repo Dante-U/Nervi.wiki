@@ -63,10 +63,12 @@ and area text. Uses context variables for defaults and supports attachments.
 
 **Context Variables:** 
 
-$space_length = Default length (m). Optional.
-$space_width  = Default width (m). Optional.
-$space_height = Default height (m). Optional.
-$space_wall   = Default wall thickness (m). Optional.
+Variables | Definition
+--------- | ----------
+$space_length | Default length (m). Optional.
+$space_width | Default width (m). Optional.
+$space_height | Default height (m). Optional.
+$space_wall | Default wall thickness (m). Optional.
 
 **Example 1:** 
 
@@ -75,8 +77,7 @@ $space_wall   = Default wall thickness (m). Optional.
 <br clear="all" />
 
     include <Nervi/space.scad>
-    space(l=3, w=2, h=2.5, wall=0.2, name="Room", except=["FRONT"])
-        cube([1, 1, 1], anchor=BOTTOM);
+    space(l=3, w=2, h=2.5, wall=200, name="Room", except=["FRONT"],debug=true);
 
 ---
 
@@ -106,27 +107,38 @@ exclusions unless forced. Requires space module's context variables.
 
 - `$wall_orient` is set to define the wall orientation
 - `$wall_inside` is set to true if it's inside walls
+- `$wall_length` is set to the length of the wall
+- `$wall_height` is set to the height of the wall
 
 **Context Variables:** 
 
-$space_except = List of excluded sides from space module. Optional.
-$space_length = Space length (m). Required.
-$space_width  = Space width (m). Required.
-$space_height = Space height (m). Required.
-$space_wall   = Wall thickness (m). Required.
+Variables | Definition
+--------- | ----------
+$space_except | List of excluded sides from space module. Optional.
+$space_length | Space length (m). Required.
+$space_width | Space width (m). Required.
+$space_height | Space height (m). Required.
+$space_wall | Wall thickness (m). Required.
 
 **Example 1:** 
 
 <img align="left" alt="attachWalls() Example 1" src="images/space/attachwalls.png" width="320" height="240">
 
     include <Nervi/space.scad>
-    $space_length = 3;
-    $space_width  = 2;
-    $space_height = 2.5;
-    $space_wall   = 0.2;
-    $space_except = [FORWARD];
-    space() attachWalls(faces=[BACK, LEFT], placement="inside")
-        cuboid([1000, 200, 1000], anchor=FORWARD);
+    space(3,2,2.5,debug=true)
+       attachWalls(faces=[LEFT,FRONT], placement="outside")
+          material("Brick") cuboid(500,anchor=DOWN);
+
+<br clear="all" /><br/>
+
+**Example 2:** 
+
+<img align="left" alt="attachWalls() Example 2" src="images/space/attachwalls_2.png" width="320" height="240">
+
+    include <Nervi/space.scad>
+    space(3,2,2.5,debug=true,except=[FRONT,LEFT])
+       attachWalls(faces=[BACK,RIGHT], placement="inside")
+          material("Brick") cuboid(500,anchor=DOWN);
 
 <br clear="all" /><br/>
 
@@ -181,26 +193,13 @@ Supports inside or outside surfaces, accounting for adjacent excluded walls.
 
 **Context Variables:** 
 
-$space_length = Space length (m). Required.
-$space_width  = Space width (m). Required.
-$space_height = Space height (m). Required.
-$space_wall   = Wall thickness (m). Required.
-$space_except = List of excluded sides [default: []].
-
-**Example 1:** 
-
-<img align="left" alt="wallGeometry() Example 1" src="images/space/wallgeometry.png" width="320" height="240">
-
-    include <Nervi/space.scad>
-    $space_length = 3;
-    $space_width  = 2;
-    $space_height = 2.5;
-    $space_wall   = 0.2;
-    $space_except = [FORWARD];
-    points = wallGeometry(BACK, inside=true);
-    polygon(points);
-
-<br clear="all" /><br/>
+Variables | Definition
+--------- | ----------
+$space_length | Space length (m). Required.
+$space_width | Space width (m). Required.
+$space_height | Space height (m). Required.
+$space_wall | Wall thickness (m). Required.
+$space_except | List of excluded sides [default: []].
 
 ---
 
@@ -227,9 +226,11 @@ Used to encapsulate architectural elements like walls, furniture, or openings.
 
 **Context Variables:** 
 
-$space_length = Space length (m). Required.
-$space_width  = Space width (m). Required.
-$space_height = Space height (m). Required.
+Variables | Definition
+--------- | ----------
+$space_length | Space length (m). Required.
+$space_width | Space width (m). Required.
+$space_height | Space height (m). Required.
 
 ---
 
@@ -261,25 +262,23 @@ Requires space module's context variables and works with attachWalls.
 
 **Context Variables:** 
 
-$wall_length = Wall length (m). Required.
-$wall_height = Wall height (m). Required.
-$wall_orient = Wall orientation vector. Required.
+Variables | Definition
+--------- | ----------
+$wall_length | Wall length (m). Required.
+$wall_height | Wall height (m). Required.
+$wall_orient | Wall orientation vector. Required.
 
 **Example 1:** 
 
 <img align="left" alt="placeOpening() Example 1" src="images/space/placeopening.png" width="320" height="240">
 
-    include <Nervi/space.scad>
-    $space_length = 3;
-    $space_width  = 2;
-    $space_height = 2.5;
-    $space_wall   = 0.2;
-    space(except=[FORWARD])
-       attachWalls(faces=[BACK], placement="inside")
-          placeOpening(anchors=[CENTER], w=1.2, h=2, opening=0.5)
-              cuboid([1200, 200, 2000], anchor=FORWARD);
+<br clear="all" />
 
-<br clear="all" /><br/>
+    include <Nervi/space.scad>
+    space(3,3,2.3,debug=true)
+       attachWalls(faces=[FRONT], placement="both")
+          cuboid(meters([$wall_length,$wall_height,0.10]))
+             placeOpening(anchors=[CENTER], w=1.2, h=1.8, opening=0.5);
 
 ---
 
@@ -311,7 +310,8 @@ Generates a room ground
 <img align="left" alt="ground() Example 1" src="images/space/ground.png" width="320" height="240">
 
     include <Nervi/space.scad>
-    ground( length = 2, width = 2,thickness=300);
+    space(3,3,2,debug=true,except=[FRONT,RIGHT])
+    	position(BOT) ground(anchor=TOP,material="Brick");
 
 <br clear="all" /><br/>
 
@@ -342,16 +342,22 @@ tag for rendering and positions the divider relative to a specified anchor.
 
 **Context Variables:** 
 
-$space_wall = Wall thickness (mm) from space module. Optional.
+Variables | Definition
+--------- | ----------
+$space_wall | Wall thickness (mm) from space module. Optional.
 
 **Example 1:** 
 
 <img align="left" alt="divider() Example 1" src="images/space/divider.png" width="320" height="240">
 
-    include <Nervi/space.scad>
-    divider( l=1.5, h=2, wall=200 );
+<br clear="all" />
 
-<br clear="all" /><br/>
+    include <Nervi/space.scad>
+    space(4,3,2.2,debug=true,except=[FRONT,LEFT]){
+       addGround();
+       align(BACK+BOT,inside=true)
+          divider( l=2, h=1.5, wall=200,spin=-90,material="Brick" );
+    }
 
 ---
 
@@ -381,10 +387,12 @@ for positioning or attachment purposes.
 
 **Context Variables:** 
 
-$space_length = Default room length (m). Optional.
-$space_width  = Default room width (m). Optional.
-$space_height = Default room height (m). Optional.
-$space_wall   = Default wall thickness (m). Optional.
+Variables | Definition
+--------- | ----------
+$space_length | Default room length (m). Optional.
+$space_width | Default room width (m). Optional.
+$space_height | Default room height (m). Optional.
+$space_wall | Default wall thickness (m). Optional.
 
 **Example 1:** 
 
