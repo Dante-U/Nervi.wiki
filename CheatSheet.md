@@ -20,4 +20,20 @@ Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad
 
 ><code>centered\_path = [centerPath](./_core/geometry.scad#function-centerpath)([[0, 0], [10, 0], [10, 10]]);  // Centers a 2D triangle</code>  
 
+><code>size = [boundingSize](./_core/geometry.scad#function-boundingsize)(path,z); // Total size</code>  
+
+
+## LibFile: math.scad
+
+### Section: 
+
+><code>sign = [evenOddSign](./_core/math.scad#function-evenoddsign)(5); // Returns -1 (odd)</code>  
+><code>sign = [evenOddSign](./_core/math.scad#function-evenoddsign)(4); // Returns +1 (even)</code>  
+
+
+## LibFile: strings.scad
+
+### Section: 
+
+Constants: [`CR`](./_core/strings.scad#constant-cr)
 

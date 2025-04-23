@@ -2,16 +2,22 @@
 
 An index of Functions, Modules, and Constants by name.
 
-[A](#a)  [B](#b)  [C](#c)  [D](#d)  [E](#e)  [F](#f)  [G](#g)  [I](#i)  [M](#m)  [O](#o)  [P](#p)  [R](#r)  [S](#s)  [V](#v)  [W](#w)  [X](#x)  [Y](#y)  [Z](#z)
+[A](#a)  [B](#b)  [C](#c)  [D](#d)  [E](#e)  [F](#f)  [G](#g)  [I](#i)  [J](#j)  [L](#l)  [M](#m)  [O](#o)  [P](#p)  [R](#r)  [S](#s)  [U](#u)  [V](#v)  [W](#w)  [X](#x)  [Y](#y)  [Z](#z)
 
 ## A
 
 - [`addGround()`](./space.scad#module-addground) Mod – Add ground module to space object
+- [`adjustValue()`](./_core/math.scad#function-adjustvalue) Func – Slightly adjusts a value away from zero using EPSILON.
+- [`after()`](./_core/strings.scad#function-after) Func
 - [`anchorInfo()`](./_core/utils.scad#function-anchorinfo) Func – Retrieves a property or sub-property from $attach\_anchor.
+- [`ascii_code()`](./_core/strings.scad#function-ascii_code) Func
 - [`attachWalls()`](./space.scad#module-attachwalls) Mod – Attaches geometry to walls of a space defined by the space module.
 
 ## B
 
+- [`before()`](./_core/strings.scad#function-before) Func – Extracts the portion of a string before a specified index.
+- [`between()`](./_core/strings.scad#function-between) Func – Extracts a substring between two indices.
+- [`bipolar()`](./_core/math.scad#function-bipolar) Func – Maps a boolean to a bipolar numeric value (true to 1, false to -1).
 - [`booleanDiff()`](./_core/utils.scad#module-booleandiff) Mod – Performs a boolean difference with tagged geometry.
 - [`boundingSize()`](./_core/geometry.scad#function-boundingsize) Func – Computes the total bounding size of a given path in 3D space.
 
@@ -19,18 +25,24 @@ An index of Functions, Modules, and Constants by name.
 
 - [`centerPath()`](./_core/geometry.scad#function-centerpath) Func – Centers a 2D or 3D path around the origin.
 - [`CLEARANCE`](./_core/constants.scad#constant-clearance) Const
+- [`CR`](./_core/strings.scad#constant-cr) Const
 
 ## D
 
+- [`decRound()`](./_core/math.scad#function-decround) Func – Rounds a number to a specified number of decimal places using a pre-adjustment step.
 - [`dirAsName()`](./_core/utils.scad#function-dirasname) Func – Converts a direction vector or constant to its string name.
 - [`divider()`](./space.scad#module-divider) Mod – Creates a divider wall within a space.
 
 ## E
 
+- [`ends_with()`](./_core/strings.scad#function-ends_with) Func – Checks if a string ends with a specified substring.
 - [`EPSILON`](./_core/constants.scad#constant-epsilon) Const – A tiny value to compare floating point values.  `1e-9`
+- [`equals()`](./_core/strings.scad#function-equals) Func – Compares two strings for equality.
+- [`evenOddSign()`](./_core/math.scad#function-evenoddsign) Func – Returns -1 for odd numbers and +1 for even numbers.
 
 ## F
 
+- [`fallback_if()`](./_core/strings.scad#function-fallback_if) Func – Returns a fallback value if the input matches an error condition.
 - [`findMeta()`](./_core/metadata.scad#function-findmeta) Func – Finds a metadata entry by field name.
 - [`findMetaValue()`](./_core/metadata.scad#function-findmetavalue) Func – Retrieves the value of a metadata field.
 - [`formatInfo()`](./_core/metadata.scad#function-formatinfo) Func – Formats metadata lines for display.
@@ -43,7 +55,16 @@ An index of Functions, Modules, and Constants by name.
 ## I
 
 - [`INCH`](./_core/constants.scad#constant-inch) Const – A constant containing the  number of millimeters in an inch. `25.4`
+- [`index_of()`](./_core/strings.scad#function-index_of) Func – Finds the first occurrence of a pattern in a string.
 - [`info()`](./_core/metadata.scad#module-info) Mod – Displays formatted metadata information.
+
+## J
+
+- [`join()`](./_core/strings.scad#function-join) Func
+
+## L
+
+- [`lower()`](./_core/strings.scad#function-lower) Func – Converts a string to lowercase.
 
 ## M
 
@@ -69,14 +90,24 @@ An index of Functions, Modules, and Constants by name.
 - [`RENDER_SIMPLIFIED`](./_core/constants.scad#constant-render_simplified) Const
 - [`RENDER_STANDARD`](./_core/constants.scad#constant-render_standard) Const
 - [`rendering()`](./_core/constants.scad#function-rendering) Func – Returns the current rendering detail level.
+- [`replace()`](./_core/strings.scad#function-replace) Func – Replaces all occurrences of a pattern in a string with a replacement string.
 - [`retrieveInfo()`](./_core/metadata.scad#function-retrieveinfo) Func – Gathers metadata with specifications.
 - [`roomBound()`](./space.scad#function-roombound) Func – Calculates the bounding box of a room including wall thickness.
 
 ## S
 
+- [`search_index()`](./_core/strings.scad#function-search_index) Func
 - [`SIDES`](./_core/constants.scad#constant-sides) Const
 - [`space()`](./space.scad#module-space) Mod – Creates a 3D architectural space with walls and optional metadata.
 - [`spaceWrapper()`](./space.scad#module-spacewrapper) Mod – Wraps a space with attachment capabilities.
+- [`starts_with()`](./_core/strings.scad#function-starts_with) Func – Checks if a string starts with a specified substring.
+- [`str_center_pad()`](./_core/strings.scad#function-str_center_pad) Func – Centers a string with padding.
+- [`str_left_pad()`](./_core/strings.scad#function-str_left_pad) Func – Left-pads a string with a specified character to reach a given length.
+- [`substring()`](./_core/strings.scad#function-substring) Func – Extracts a portion of a string starting at a given index.
+
+## U
+
+- [`upper()`](./_core/strings.scad#function-upper) Func – Converts a string to uppercase.
 
 ## V
 

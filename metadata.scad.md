@@ -1,0 +1,178 @@
+# LibFile: metadata.scad
+
+Metadata handling library for managing and displaying object properties.
+
+To use, add the following lines to the beginning of your file:
+
+    include <Nervi/_core/metadata.scad>
+
+## File Contents
+
+1. [Section: Constants](#section-constants)
+    - [`metaSpec()`](#function-metaspec) – Retrieves metadata specification for a given property.
+    - [`retrieveInfo()`](#function-retrieveinfo) – Gathers metadata with specifications.
+    - [`formatInfo()`](#function-formatinfo) – Formats metadata lines for display.
+    - [`findMeta()`](#function-findmeta) – Finds a metadata entry by field name.
+    - [`findMetaValue()`](#function-findmetavalue) – Retrieves the value of a metadata field.
+    - [`info()`](#module-info) – Displays formatted metadata information.
+    - [`printData()`](#module-printdata) – Prints a formatted data block.
+
+
+## Section: Constants
+
+Predefined metadata specifications for common properties.
+
+### Function: metaSpec()
+
+**Synopsis:** Retrieves metadata specification for a given property.
+
+**Topics:** [Metadata](Topics#metadata), [Utilities](Topics#utilities)
+
+**Description:** 
+
+Returns the specification (label and unit) for a specified metadata property.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`property`           | The property key to look up (e.g., "volume").
+
+**Example 1:** 
+
+    include <Nervi/_core/metadata.scad>
+    spec = metaSpec("volume");  // Returns ["Volume", "Kg"]
+
+<br clear="all" /><br/>
+
+---
+
+### Function: retrieveInfo()
+
+**Synopsis:** Gathers metadata with specifications.
+
+**Topics:** [Metadata](Topics#metadata), [Utilities](Topics#utilities)
+
+**Description:** 
+
+Retrieves metadata from $meta, pairing each entry with its specification from meta_specs.
+
+**Example 1:** 
+
+    include <Nervi/_core/metadata.scad>
+    $meta = [["volume", 5], ["weight", 2]];
+    info = retrieveInfo();  // Returns [["Volume", 5, "Kg"], ["Weight", 2, "Kg"]]
+
+<br clear="all" /><br/>
+
+---
+
+### Function: formatInfo()
+
+**Synopsis:** Formats metadata lines for display.
+
+**Topics:** [Metadata](Topics#metadata), [Text Formatting](Topics#text-formatting)
+
+**Description:** 
+
+Converts a list of metadata entries into formatted strings with aligned labels.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`lines`              | List of metadata entries, each as [label, value, unit].
+
+**Example 1:** 
+
+    include <Nervi/_core/metadata.scad>
+    lines = [["Volume", 5, "Kg"], ["Weight", 2, "Kg"]];
+    formatted = formatInfo(lines);  // Returns ["Volume         : 5 Kg", "Weight
+
+<br clear="all" /><br/>
+
+---
+
+### Function: findMeta()
+
+**Synopsis:** Finds a metadata entry by field name.
+
+**Topics:** [Metadata](Topics#metadata), [Search](Topics#search)
+
+**Description:** 
+
+Searches the $meta special variable for an entry matching the given field.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`field`              | The field name to search for (e.g., "volume").
+
+**Example 1:** 
+
+    include <Nervi/_core/metadata.scad>
+    $meta = [["volume", 5], ["weight", 2]];
+    entry = findMeta("volume");  // Returns ["volume", 5]
+
+<br clear="all" /><br/>
+
+---
+
+### Function: findMetaValue()
+
+**Synopsis:** Retrieves the value of a metadata field.
+
+**Topics:** [Metadata](Topics#metadata), [Search](Topics#search)
+
+**Description:** 
+
+Extracts the value associated with a field from $meta.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`field`              | The field name to retrieve (e.g., "volume").
+
+**Example 1:** 
+
+    include <Nervi/_core/metadata.scad>
+    $meta = [["volume", 5], ["weight", 2]];
+    value = findMetaValue("volume");  // Returns 5
+
+<br clear="all" /><br/>
+
+---
+
+### Module: info()
+
+**Synopsis:** Displays formatted metadata information.
+
+**Topics:** [Metadata](Topics#metadata), [Display](Topics#display)
+
+**Description:** 
+
+Prints metadata from $meta in a neatly formatted block using retrieveInfo() and printData().
+
+---
+
+### Module: printData()
+
+**Synopsis:** Prints a formatted data block.
+
+**Topics:** [Text Formatting](Topics#text-formatting), [Display](Topics#display)
+
+**Description:** 
+
+Outputs a block of text with a centered title and data lines, framed by asterisks.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`title`              | The title of the block.
+`data`               | List of strings to display.
+
+---
+

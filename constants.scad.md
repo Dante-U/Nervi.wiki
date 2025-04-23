@@ -14,6 +14,7 @@ To use, add the following lines to the beginning of your file:
 - [`INCH`](#constant-inch) – A constant containing the  number of millimeters in an inch. `25.4`
 - [`OFFSET`](#constant-offset)
 - [`CLEARANCE`](#constant-clearance)
+- [`EPSILON`](#constant-epsilon) – A tiny value to compare floating point values.  `1e-9`
 - [`meters()`](#function-meters) – Converts lengths from meters to millimeters.
 - [`millimeters()`](#function-millimeters) – Converts lengths from meters to millimeters.
 - [`RENDER_SIMPLIFIED`](#constant-render_simplified)
@@ -121,6 +122,18 @@ Minimum offset
 **Description:** 
 
 Boolean operation clearance
+
+---
+
+### Constant: EPSILON
+
+**Synopsis:** A tiny value to compare floating point values.  `1e-9`
+
+**Topics:** [Constants](Topics#constants), [Math](Topics#math)
+
+**Description:** 
+
+A really small value useful in comparing floating point numbers.  ie: abs(a-b)<EPSILON  `1e-9`
 
 ---
 

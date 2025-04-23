@@ -105,10 +105,10 @@ exclusions unless forced. Requires space module's context variables.
 
 **Side Effects:** 
 
-- `$wall_orient` is set to define the wall orientation
-- `$wall_inside` is set to true if it's inside walls
 - `$wall_length` is set to the length of the wall
 - `$wall_height` is set to the height of the wall
+- `$wall_inside` is set to true if it's inside walls
+- `$wall_orient` is set to define the wall orientation
 
 **Context Variables:** 
 

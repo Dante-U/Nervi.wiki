@@ -13,7 +13,7 @@ Architecture, Building, Furniture, BIM
 Colors, Material
 - [constants.scad](#3-constantsscad) ([docs](constants.scad))
 Architecture constants
-- [utils.scad](#6-utilsscad) ([docs](utils.scad))
+- [utils.scad](#8-utilsscad) ([docs](utils.scad))
 Architecture, Clearing zone
 
 **Geometry:** 
@@ -21,10 +21,20 @@ Architecture, Clearing zone
 - [geometry.scad](#4-geometryscad) ([docs](geometry.scad))
 Geometry,3D,2D
 
+**Math:** 
+
+- [math.scad](#5-mathscad) ([docs](math.scad))
+Math library
+
 **Metadata:** 
 
-- [metadata.scad](#5-metadatascad) ([docs](metadata.scad))
+- [metadata.scad](#6-metadatascad) ([docs](metadata.scad))
 Architecture, Metadata
+
+**Strings:** 
+
+- [strings.scad](#7-stringsscad) ([docs](strings.scad))
+String utilities
 
 ## 1. [space.scad](./space.scad)
 
@@ -80,7 +90,16 @@ Geometry,3D,2D
     - [`boundingSize()`](./_core/geometry.scad#function-boundingsize) Func – Computes the total bounding size of a given path in 3D space.
     
 
-## 5. [metadata.scad](./_core/metadata.scad)
+## 5. [math.scad](./_core/math.scad)
+
+Math library  
+    - [`decRound()`](./_core/math.scad#function-decround) Func – Rounds a number to a specified number of decimal places using a pre-adjustment step.
+    - [`adjustValue()`](./_core/math.scad#function-adjustvalue) Func – Slightly adjusts a value away from zero using EPSILON.
+    - [`evenOddSign()`](./_core/math.scad#function-evenoddsign) Func – Returns -1 for odd numbers and +1 for even numbers.
+    - [`bipolar()`](./_core/math.scad#function-bipolar) Func – Maps a boolean to a bipolar numeric value (true to 1, false to -1).
+    
+
+## 6. [metadata.scad](./_core/metadata.scad)
 
 Architecture, Metadata  
 - [Constants](./_core/metadata.scad#section-constants)  
@@ -93,7 +112,30 @@ Architecture, Metadata
     - [`printData()`](./_core/metadata.scad#module-printdata) Mod – Prints a formatted data block.
     
 
-## 6. [utils.scad](./_core/utils.scad)
+## 7. [strings.scad](./_core/strings.scad)
+
+String utilities  
+    - [`CR`](./_core/strings.scad#constant-cr) Const
+    - [`str_center_pad()`](./_core/strings.scad#function-str_center_pad) Func – Centers a string with padding.
+    - [`str_left_pad()`](./_core/strings.scad#function-str_left_pad) Func – Left-pads a string with a specified character to reach a given length.
+    - [`replace()`](./_core/strings.scad#function-replace) Func – Replaces all occurrences of a pattern in a string with a replacement string.
+    - [`index_of()`](./_core/strings.scad#function-index_of) Func – Finds the first occurrence of a pattern in a string.
+    - [`search_index()`](./_core/strings.scad#function-search_index) Func
+    - [`fallback_if()`](./_core/strings.scad#function-fallback_if) Func – Returns a fallback value if the input matches an error condition.
+    - [`starts_with()`](./_core/strings.scad#function-starts_with) Func – Checks if a string starts with a specified substring.
+    - [`ends_with()`](./_core/strings.scad#function-ends_with) Func – Checks if a string ends with a specified substring.
+    - [`upper()`](./_core/strings.scad#function-upper) Func – Converts a string to uppercase.
+    - [`lower()`](./_core/strings.scad#function-lower) Func – Converts a string to lowercase.
+    - [`ascii_code()`](./_core/strings.scad#function-ascii_code) Func
+    - [`substring()`](./_core/strings.scad#function-substring) Func – Extracts a portion of a string starting at a given index.
+    - [`equals()`](./_core/strings.scad#function-equals) Func – Compares two strings for equality.
+    - [`before()`](./_core/strings.scad#function-before) Func – Extracts the portion of a string before a specified index.
+    - [`after()`](./_core/strings.scad#function-after) Func
+    - [`between()`](./_core/strings.scad#function-between) Func – Extracts a substring between two indices.
+    - [`join()`](./_core/strings.scad#function-join) Func
+    
+
+## 8. [utils.scad](./_core/utils.scad)
 
 Architecture, Clearing zone  
     - [`dirAsName()`](./_core/utils.scad#function-dirasname) Func – Converts a direction vector or constant to its string name.

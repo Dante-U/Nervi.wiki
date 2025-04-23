@@ -24,7 +24,15 @@ Nervi list of module files :
 
 - [geometry.scad](geometry.scad)
 
+**Math:** 
+
+- [math.scad](math.scad)
+
 **Metadata:** 
 
 - [metadata.scad](metadata.scad)
+
+**Strings:** 
+
+- [strings.scad](strings.scad)
 
