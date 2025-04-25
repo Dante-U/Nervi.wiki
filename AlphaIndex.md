@@ -2,11 +2,11 @@
 
 An index of Functions, Modules, and Constants by name.
 
-[A](#a)  [B](#b)  [C](#c)  [D](#d)  [E](#e)  [F](#f)  [G](#g)  [I](#i)  [J](#j)  [L](#l)  [M](#m)  [O](#o)  [P](#p)  [R](#r)  [S](#s)  [U](#u)  [V](#v)  [W](#w)  [X](#x)  [Y](#y)  [Z](#z)
+[A](#a)  [B](#b)  [C](#c)  [D](#d)  [E](#e)  [F](#f)  [G](#g)  [H](#h)  [I](#i)  [J](#j)  [L](#l)  [M](#m)  [O](#o)  [P](#p)  [R](#r)  [S](#s)  [T](#t)  [U](#u)  [V](#v)  [W](#w)  [X](#x)  [Y](#y)  [Z](#z)
 
 ## A
 
-- [`addGround()`](./space.scad#module-addground) Mod – Add ground module to space object
+- [`add_thousands_separators()`](./_core/currency.scad#function-add_thousands_separators) Func – Adds thousands separators to an integer string.
 - [`adjustValue()`](./_core/math.scad#function-adjustvalue) Func – Slightly adjusts a value away from zero using EPSILON.
 - [`after()`](./_core/strings.scad#function-after) Func
 - [`anchorInfo()`](./_core/utils.scad#function-anchorinfo) Func – Retrieves a property or sub-property from $attach\_anchor.
@@ -15,6 +15,7 @@ An index of Functions, Modules, and Constants by name.
 
 ## B
 
+- [`bed()`](./furniture.scad#module-bed) Mod – Creates a parametric bed with adjustable size and features.
 - [`before()`](./_core/strings.scad#function-before) Func – Extracts the portion of a string before a specified index.
 - [`between()`](./_core/strings.scad#function-between) Func – Extracts a substring between two indices.
 - [`bipolar()`](./_core/math.scad#function-bipolar) Func – Maps a boolean to a bipolar numeric value (true to 1, false to -1).
@@ -24,14 +25,21 @@ An index of Functions, Modules, and Constants by name.
 ## C
 
 - [`centerPath()`](./_core/geometry.scad#function-centerpath) Func – Centers a 2D or 3D path around the origin.
+- [`circleArea()`](./_core/geometry.scad#function-circlearea) Func – Computes circle area using  radius or diameter
+- [`cladding()`](./wood-structure.scad#module-cladding) Mod – Generates a cladding structure with battens and blades.
 - [`CLEARANCE`](./_core/constants.scad#constant-clearance) Const
 - [`CR`](./_core/strings.scad#constant-cr) Const
+- [`curtain()`](./furniture.scad#module-curtain) Mod – Creates a 3D curtain with configurable draping and folds
 
 ## D
 
+- [`deck()`](./wood-structure.scad#module-deck) Mod – Creates a deck with evenly spaced planks in a specified direction.
 - [`decRound()`](./_core/math.scad#function-decround) Func – Rounds a number to a specified number of decimal places using a pre-adjustment step.
+- [`desk()`](./furniture.scad#module-desk) Mod – Creates a desk
+- [`diningChair()`](./furniture.scad#module-diningchair) Mod – Creates a customizable dining chair with specified seat dimensions, backrest, and height.
 - [`dirAsName()`](./_core/utils.scad#function-dirasname) Func – Converts a direction vector or constant to its string name.
 - [`divider()`](./space.scad#module-divider) Mod – Creates a divider wall within a space.
+- [`dresser()`](./furniture.scad#module-dresser) Mod – Creates a dresser
 
 ## E
 
@@ -46,11 +54,15 @@ An index of Functions, Modules, and Constants by name.
 - [`findMeta()`](./_core/metadata.scad#function-findmeta) Func – Finds a metadata entry by field name.
 - [`findMetaValue()`](./_core/metadata.scad#function-findmetavalue) Func – Retrieves the value of a metadata field.
 - [`formatInfo()`](./_core/metadata.scad#function-formatinfo) Func – Formats metadata lines for display.
+- [`formatWeight()`](./_core/strings.scad#function-formatweight) Func – Formats a weight in kilograms or tons with appropriate units.
 
 ## G
 
 - [`graduatedWall()`](./space.scad#module-graduatedwall) Mod – Creates a wall with alternating colored segments.
-- [`ground()`](./space.scad#module-ground) Mod – Creates a parametric ground with customizable dimensions
+
+## H
+
+- [`hasSpaceParent()`](./space.scad#function-hasspaceparent) Func – Checks if the space module is a direct parent in the call stack.
 
 ## I
 
@@ -61,6 +73,7 @@ An index of Functions, Modules, and Constants by name.
 ## J
 
 - [`join()`](./_core/strings.scad#function-join) Func
+- [`joist()`](./wood-structure.scad#module-joist) Mod – Creates a floor joist system with rim boards in a specified direction.
 
 ## L
 
@@ -68,12 +81,21 @@ An index of Functions, Modules, and Constants by name.
 
 ## M
 
+- [`masonrySpecs()`](./_materials/masonry.scad#function-masonryspecs) Func – Retrieves masonry specifications by name and property.
 - [`matColor()`](./_core/colors.scad#function-matcolor) Func – Returns the color corresponding to a given material.
 - [`matColorSpec()`](./_core/colors.scad#function-matcolorspec) Func – Returns the color corresponding to a given material with the transparency.
 - [`material()`](./_core/colors.scad#module-material) Mod – Applies the corresponding color to a given material.
+- [`MATERIAL_APPLICATION`](./_materials/_common.scad#constant-material_application) Const
+- [`MATERIAL_COMPRESSIVE_STRENGTH`](./_materials/_common.scad#constant-material_compressive_strength) Const
+- [`MATERIAL_DENSITY`](./_materials/_common.scad#constant-material_density) Const
+- [`MATERIAL_DESCRIPTION`](./_materials/_common.scad#constant-material_description) Const
+- [`MATERIAL_ELASTICITY`](./_materials/_common.scad#constant-material_elasticity) Const
+- [`MATERIAL_STRENGTH_CLASS`](./_materials/_common.scad#constant-material_strength_class) Const
+- [`materialSpecs()`](./_core/metadata.scad#function-materialspecs) Func – Defines a material specification with properties like price and quantity.
 - [`metaSpec()`](./_core/metadata.scad#function-metaspec) Func – Retrieves metadata specification for a given property.
 - [`meters()`](./_core/constants.scad#function-meters) Func – Converts lengths from meters to millimeters.
 - [`millimeters()`](./_core/constants.scad#function-millimeters) Func – Converts lengths from meters to millimeters.
+- [`mm3_to_m3()`](./_core/constants.scad#function-mm3_to_m3) Func – Converts volume from cubic millimeters to cubic meters.
 
 ## O
 
@@ -81,6 +103,7 @@ An index of Functions, Modules, and Constants by name.
 
 ## P
 
+- [`placeFurniture()`](./furniture.scad#functionmodule-placefurniture) Func/Mod – Positions furniture at specified anchor points within a space
 - [`placeOpening()`](./space.scad#module-placeopening) Mod – Places openings (e.g., doors, windows) on space walls.
 - [`printData()`](./_core/metadata.scad#module-printdata) Mod – Prints a formatted data block.
 
@@ -97,16 +120,29 @@ An index of Functions, Modules, and Constants by name.
 ## S
 
 - [`search_index()`](./_core/strings.scad#function-search_index) Func
+- [`shelf()`](./furniture.scad#module-shelf) Mod – Creates a parametric furniture
 - [`SIDES`](./_core/constants.scad#constant-sides) Const
+- [`slab()`](./space.scad#module-slab) Mod – Creates a parametric slab with customizable dimensions
 - [`space()`](./space.scad#module-space) Mod – Creates a 3D architectural space with walls and optional metadata.
 - [`spaceWrapper()`](./space.scad#module-spacewrapper) Mod – Wraps a space with attachment capabilities.
+- [`split_by_decimal()`](./_core/currency.scad#function-split_by_decimal) Func – Splits a string into integer and decimal parts.
+- [`squareTable()`](./furniture.scad#module-squaretable) Mod – Creates a square table with customizable size and height based on the number of seats.
+- [`stack()`](./_core/utils.scad#module-stack) Mod – Stacks a child geometry on top of a parent, centered in x-y.
 - [`starts_with()`](./_core/strings.scad#function-starts_with) Func – Checks if a string starts with a specified substring.
+- [`stool()`](./furniture.scad#module-stool) Mod – Creates a customizable stool with a seat and four legs.
 - [`str_center_pad()`](./_core/strings.scad#function-str_center_pad) Func – Centers a string with padding.
 - [`str_left_pad()`](./_core/strings.scad#function-str_left_pad) Func – Left-pads a string with a specified character to reach a given length.
+- [`studWallFrame()`](./wood-structure.scad#module-studwallframe) Mod – Generates a wood-framed wall with vertical studs.
 - [`substring()`](./_core/strings.scad#function-substring) Func – Extracts a portion of a string starting at a given index.
+
+## T
+
+- [`television()`](./electronic.scad#module-television) Mod – Creates a parametric television with customizable size and height.
+- [`trunkPlatform()`](./wood-structure.scad#module-trunkplatform) Mod – Creates a foundational platform supported by vertical and horizontal logs.
 
 ## U
 
+- [`unMutable()`](./_core/utils.scad#functionmodule-unmutable) Func/Mod – Checks if rendering is in single-pass mode for immutable objects.
 - [`upper()`](./_core/strings.scad#function-upper) Func – Converts a string to uppercase.
 
 ## V
@@ -114,12 +150,14 @@ An index of Functions, Modules, and Constants by name.
 - [`VIEW_3D`](./_core/constants.scad#constant-view_3d) Const
 - [`VIEW_ELEVATION`](./_core/constants.scad#constant-view_elevation) Const
 - [`VIEW_PLAN`](./_core/constants.scad#constant-view_plan) Const
+- [`vPanels()`](./wood-structure.scad#module-vpanels) Mod – Creates a grid of V-shaped panels between horizontal beams.
 
 ## W
 
 - [`WALL_DEFAULT`](./space.scad#constant-wall_default) Const
 - [`wallAnchor()`](./space.scad#function-wallanchor) Func – Generates a wall anchor name.
 - [`wallGeometry()`](./space.scad#function-wallgeometry) Func – Generates 2D points for a wall's surface in a space.
+- [`woodSpecs()`](./_materials/wood.scad#function-woodspecs) Func – Retrieves wood specifications by name and property.
 
 ## X
 

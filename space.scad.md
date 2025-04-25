@@ -14,11 +14,11 @@ To use, add the following lines to the beginning of your file:
 - [`wallGeometry()`](#function-wallgeometry) – Generates 2D points for a wall's surface in a space.
 - [`spaceWrapper()`](#module-spacewrapper) – Wraps a space with attachment capabilities.
 - [`placeOpening()`](#module-placeopening) – Places openings (e.g., doors, windows) on space walls.
-- [`ground()`](#module-ground) – Creates a parametric ground with customizable dimensions
+- [`slab()`](#module-slab) – Creates a parametric slab with customizable dimensions
+- [`hasSpaceParent()`](#function-hasspaceparent) – Checks if the space module is a direct parent in the call stack.
 - [`divider()`](#module-divider) – Creates a divider wall within a space.
 - [`roomBound()`](#function-roombound) – Calculates the bounding box of a room including wall thickness.
 - [`graduatedWall()`](#module-graduatedwall) – Creates a wall with alternating colored segments.
-- [`addGround()`](#module-addground) – Add ground module to space object
 
 
 ### Constant: WALL\_DEFAULT
@@ -282,38 +282,74 @@ $wall_orient | Wall orientation vector. Required.
 
 ---
 
-### Module: ground()
+### Module: slab()
 
-**Synopsis:** Creates a parametric ground with customizable dimensions
+**Synopsis:** Creates a parametric slab with customizable dimensions
 
-**Topics:** [Architecture](Topics#architecture), [Rooms](Topics#rooms), [Ground](Topics#ground), [Interior Design](Topics#interior-design)
+**Topics:** [Architecture](Topics#architecture), [Rooms](Topics#rooms), [Ground](Topics#ground), [Slab](Topics#slab), [Interior Design](Topics#interior-design), [IFC](Topics#ifc)
 
-**See Also:** [addGround()](#module-addground)
+**Usage:** 
+
+- slab(length, width, wall, thickness, material, unit_price, anchor, spin, info, ifc_guid);
 
 **Description:** 
 
-Generates a room ground
+Generates a concrete slab with dimensions matching the parent space’s footprint, auto-positioned
+at the bottom (anchor=TOP) when a direct child of the space module. Calculates volume, weight,
+and cost using material properties from masonrySpecs and unit_price (cost per m³). Stores
+metadata in $meta for BIM integration. In IFC, maps to IfcSlab with PredefinedType=BASESLAB.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`length`             | Internal length of the room in meters (required).
-`width`              | Internal width of the room in meters (required).
-`wall`               | Wall thickness in mm [default: undef].
-`thickness`          | Ground thickness in mm [default: 180].
-`anchor`             | Attachment anchor point [default: BOTTOM].
-`spin`               | Rotation in degrees (default: 0).
+`length`             | Length in meters (default: $space_length or 1).
+`width`              | Width in meters (default: $space_width or 1).
+`wall`               | Wall thickness in mm (default: $space_wall or 0).
+`thickness`          | Slab thickness in mm (default: 180).
+`material`           | Material name from masonry.scad (default: "Concrete").
+`unit_price`         | Cost per cubic meter in currency units (default: 100).
+`anchor`             | Anchor point (default: TOP if child of space, else BOTTOM).
+`spin`               | Rotation around Z-axis in degrees (optional).
+`info`               | If true, generates metadata (default: true).
+`ifc_guid`           | IFC global unique identifier (optional).
 
-**Example 1:** Simple Ground
+**Example 1:** Automatic sizing slab with parent space
 
-<img align="left" alt="ground() Example 1" src="images/space/ground.png" width="320" height="240">
+<img align="left" alt="slab() Example 1" src="images/space/slab.png" width="320" height="240">
 
     include <Nervi/space.scad>
     space(3,3,2,debug=true,except=[FRONT,RIGHT])
-    	position(BOT) ground(anchor=TOP,material="Brick");
 
 <br clear="all" /><br/>
+
+---
+
+### Function: hasSpaceParent()
+
+**Synopsis:** Checks if the space module is a direct parent in the call stack.
+
+**Topics:** [Architecture](Topics#architecture), [Utilities](Topics#utilities)
+
+**Description:** 
+
+Returns true if the space module is the parent module 6 levels up in the call stack.
+Useful for context-aware behavior in modules nested within a space.
+
+**Returns:** 
+
+Boolean indicating if space is the parent.
+
+**Example 1:** 
+
+<img align="left" alt="hasSpaceParent() Example 1" src="images/space/hasspaceparent.png" width="640" height="480">
+
+<br clear="all" />
+
+    include <Nervi/space.scad>
+    space(l=3, w=3, h=2, debug=true, except=[FRONT, RIGHT]) {
+      if (hasSpaceParent()) cuboid([1000, 1000, 100], anchor=BOT);
+    }
 
 ---
 
@@ -438,18 +474,6 @@ the remaining height, continuing the color alternation. All dimensions are in mi
     graduatedWall(h=1, l=0.8, mark=200, thickness=100);
 
 <br clear="all" /><br/>
-
----
-
-### Module: addGround()
-
-**Synopsis:** Add ground module to space object
-
-**See Also:** [ground()](#module-ground)
-
-**Description:** 
-
-Add a ground to a parent space module using dimensions inherited from the parent
 
 ---
 

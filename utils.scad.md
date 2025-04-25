@@ -10,7 +10,9 @@ To use, add the following lines to the beginning of your file:
 
 - [`dirAsName()`](#function-dirasname) – Converts a direction vector or constant to its string name.
 - [`booleanDiff()`](#module-booleandiff) – Performs a boolean difference with tagged geometry.
+- [`unMutable()`](#functionmodule-unmutable) – Checks if rendering is in single-pass mode for immutable objects.
 - [`anchorInfo()`](#function-anchorinfo) – Retrieves a property or sub-property from $attach\_anchor.
+- [`stack()`](#module-stack) – Stacks a child geometry on top of a parent, centered in x-y.
 
 
 ### Function: dirAsName()
@@ -63,6 +65,31 @@ $multi_pass | Indicates multi-pass operation (set to true).
 
 ---
 
+### Function/Module: unMutable()
+
+**Synopsis:** Checks if rendering is in single-pass mode for immutable objects.
+
+**Topics:** [Rendering](Topics#rendering), [Tagging](Topics#tagging)
+
+**Usage:** As a Module
+
+- unMutable() { ...  };
+
+**Usage:** As a Function
+
+- if (unMutable) { ...};
+
+**Description:** 
+
+When called as function returns true if the rendering context is in single-pass mode (i.e., `$multi_pass` is
+undefined or false). Identical to `singlePass()` but semantically distinct for objects
+that are explicitly immutable (not subject to boolean operations).
+When called as function renders children only if the rendering context is in single-pass mode, as determined
+by the `unMutable()` function. Designed for objects that should remain unaffected by
+boolean operations, ensuring they are rendered as-is.
+
+---
+
 ### Function: anchorInfo()
 
 **Synopsis:** Retrieves a property or sub-property from $attach\_anchor.
@@ -94,6 +121,33 @@ mask geometry or anchor metadata.
     type = anchorInfo("meta", "type"); // Returns "roof"
 
 <br clear="all" /><br/>
+
+---
+
+### Module: stack()
+
+**Synopsis:** Stacks a child geometry on top of a parent, centered in x-y.
+
+**Topics:** [Geometry](Topics#geometry), [Alignment](Topics#alignment), [Architecture](Topics#architecture)
+
+**Usage:** 
+
+- parent_geometry() stack() child_geometry();
+
+**Description:** 
+
+Positions a child geometry on top of a parent geometry, aligning the
+child’s center to the parent’s top face center. This is useful for
+stacking layers, such as cladding or additional wall sections, in
+architectural models. The module relies on BOSL2’s alignment system
+and requires a parent geometry to be defined.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`No arguments are required; the module operates on the parent and child`
+`geometries directly.`
 
 ---
 

@@ -26,6 +26,7 @@ To use, add the following lines to the beginning of your file:
 - [`after()`](#function-after)
 - [`between()`](#function-between) – Extracts a substring between two indices.
 - [`join()`](#function-join)
+- [`formatWeight()`](#function-formatweight) – Formats a weight in kilograms or tons with appropriate units.
 
 
 ### Constant: CR
@@ -433,6 +434,35 @@ The extracted substring, or undef if the input is invalid.
 ---
 
 ### Function: join()
+
+---
+
+### Function: formatWeight()
+
+**Synopsis:** Formats a weight in kilograms or tons with appropriate units.
+
+**Topics:** [Utilities](Topics#utilities), [Formatting](Topics#formatting), [Weight](Topics#weight)
+
+**Usage:** 
+
+- weight_str = formatWeight(value);
+
+**Description:** 
+
+Formats a weight value, displaying in kilograms (Kg) for values up to 1000 kg
+and in metric tons (t) for values above 1000 kg. Applies decimal precision based
+on magnitude: 3 decimals (< 1 kg), 2 decimals (1–20 kg), 0 decimals (> 20 kg),
+or 2 decimals (in tons).
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`value`              | Weight in kilograms (scalar).
+
+**Returns:** 
+
+String with formatted weight and unit (Kg or t).
 
 ---
 

@@ -10,6 +10,7 @@ To use, add the following lines to the beginning of your file:
 
 1. [Section: Constants](#section-constants)
     - [`metaSpec()`](#function-metaspec) – Retrieves metadata specification for a given property.
+    - [`materialSpecs()`](#function-materialspecs) – Defines a material specification with properties like price and quantity.
     - [`retrieveInfo()`](#function-retrieveinfo) – Gathers metadata with specifications.
     - [`formatInfo()`](#function-formatinfo) – Formats metadata lines for display.
     - [`findMeta()`](#function-findmeta) – Finds a metadata entry by field name.
@@ -44,6 +45,39 @@ Returns the specification (label and unit) for a specified metadata property.
     spec = metaSpec("volume");  // Returns ["Volume", "Kg"]
 
 <br clear="all" /><br/>
+
+---
+
+### Function: materialSpecs()
+
+**Synopsis:** Defines a material specification with properties like price and quantity.
+
+**Topics:** [Materials](Topics#materials), [Cost Estimation](Topics#cost-estimation), [Architectural Modeling](Topics#architectural-modeling)
+
+**Description:** 
+
+Creates a material specification for use in architectural modeling, associating a material
+name with properties such as unit price, quantity, total value, material type, and units.
+This function is useful for defining materials in the context of the space module, such as
+specifying concrete for walls or glass for windows in a masterSuite setup. Returns a list
+with the material name and a sublist of properties, including calculated values like total
+cost (price * quantity) when applicable.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`name`               | The name of the material (required).
+`price`              | The unit price of the material (optional, must be a number if defined).
+`qty`                | The quantity of the material (optional).
+`type`               | The type of material (optional).
+`units`              | The units of measurement (optional).
+
+**Returns:** 
+
+A list of the form [name, [properties]], where properties include key-value pairs like
+["unit_price", price], ["qty", qty], ["value", price * qty], ["material", type], and
+["units", units], depending on which parameters are defined.
 
 ---
 

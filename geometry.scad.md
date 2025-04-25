@@ -9,6 +9,7 @@ To use, add the following lines to the beginning of your file:
 
 - [`centerPath()`](#function-centerpath) – Centers a 2D or 3D path around the origin.
 - [`boundingSize()`](#function-boundingsize) – Computes the total bounding size of a given path in 3D space.
+- [`circleArea()`](#function-circlearea) – Computes circle area using  radius or diameter
 
 
 ### Function: centerPath()
@@ -117,6 +118,12 @@ is the depth (Z axis size) of the bounding box. If a 2D path is provided
     triangle_centered 	= centerPath(triangle_path);
     %stroke(triangle_path, $color="red", $ls="--",closed=true);
     stroke(triangle_centered, $color="green", $lw=2,closed=true);
+
+---
+
+### Function: circleArea()
+
+**Synopsis:** Computes circle area using  radius or diameter
 
 ---
 

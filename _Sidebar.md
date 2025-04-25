@@ -10,9 +10,15 @@ Nervi list of module files :
 
 ## List of Files:
 
-**Architecture:** 
+**Interior Equipment:** 
+
+- [electronic.scad](electronic.scad)
+- [furniture.scad](furniture.scad)
+
+**Superstructure:** 
 
 - [space.scad](space.scad)
+- [wood-structure.scad](wood-structure.scad)
 
 **Core:** 
 
@@ -20,19 +26,26 @@ Nervi list of module files :
 - [constants.scad](constants.scad)
 - [utils.scad](utils.scad)
 
+**Currency:** 
+
+- [currency.scad](currency.scad)
+
 **Geometry:** 
 
 - [geometry.scad](geometry.scad)
 
-**Math:** 
+**Utils:** 
 
 - [math.scad](math.scad)
+- [strings.scad](strings.scad)
 
 **Metadata:** 
 
 - [metadata.scad](metadata.scad)
 
-**Strings:** 
+**Materials:** 
 
-- [strings.scad](strings.scad)
+- [\_common.scad](_common.scad)
+- [masonry.scad](masonry.scad)
+- [wood.scad](wood.scad)
 

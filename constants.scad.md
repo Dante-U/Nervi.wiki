@@ -17,6 +17,7 @@ To use, add the following lines to the beginning of your file:
 - [`EPSILON`](#constant-epsilon) – A tiny value to compare floating point values.  `1e-9`
 - [`meters()`](#function-meters) – Converts lengths from meters to millimeters.
 - [`millimeters()`](#function-millimeters) – Converts lengths from meters to millimeters.
+- [`mm3_to_m3()`](#function-mm3_to_m3) – Converts volume from cubic millimeters to cubic meters.
 - [`RENDER_SIMPLIFIED`](#constant-render_simplified)
 - [`RENDER_STANDARD`](#constant-render_standard)
 - [`RENDER_DETAILED`](#constant-render_detailed)
@@ -197,6 +198,45 @@ millimeter-based geometry to meter-based inputs for space module parameters.
     scalar_m = millimeters(1.500); // Returns 1500
 
 <br clear="all" /><br/>
+
+---
+
+### Function: mm3\_to\_m3()
+
+**Synopsis:** Converts volume from cubic millimeters to cubic meters.
+
+**Topics:** [Utilities](Topics#utilities), [Units](Topics#units), [Volume](Topics#volume)
+
+**Usage:** 
+
+- volume_m3 = mm3_to_m3(volume_mm3);
+
+**Description:** 
+
+Converts a volume from cubic millimeters (mm³) to cubic meters (m³) by dividing by 1,000,000,000.
+Useful for calculating material volumes in cost and weight estimations.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`volume_mm3`         | Volume in cubic millimeters (scalar).
+
+**Returns:** 
+
+Volume in cubic meters.
+
+**Example 1:** 
+
+<img align="left" alt="mm3\_to\_m3() Example 1" src="images/constants/mm3_to_m3.png" width="640" height="480">
+
+<br clear="all" />
+
+    include <_core/constants.scad>
+    volume_mm3 = 3000 * 3000 * 200; // 3m x 3m x 200mm slab
+    volume_m3 = mm3_to_m3(volume_mm3);
+    echo("Volume:", volume_m3, "m³"); // Outputs: Volume: 1.8 m³
+    cuboid([3000, 3000, 200]); // Visualize slab
 
 ---
 
