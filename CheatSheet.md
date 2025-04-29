@@ -1,5 +1,13 @@
 # Nervi Architecture Openscad Library Cheat Sheet
 
+## LibFile: space.scad
+
+### Section: 
+
+Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
+><code>[slab](./space.scad#module-slab)(length, width, wall, thickness, material, unit\_price, anchor, spin, info, ifc\_guid);</code>  
+
+
 ## LibFile: electronic.scad
 
 ### Section: 
@@ -15,12 +23,22 @@
 ><code>[placeFurniture](./furniture.scad#functionmodule-placefurniture)(anchors, inset, debug, info ) { children(); }</code>  
 
 
-## LibFile: space.scad
+## LibFile: metal-structure.scad
 
 ### Section: 
 
-Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
-><code>[slab](./space.scad#module-slab)(length, width, wall, thickness, material, unit\_price, anchor, spin, info, ifc\_guid);</code>  
+><code>[extrudeMetalProfile](./metal-structure.scad#module-extrudemetalprofile)(section\_name, length, args, [anchor], [spin], [orient])</code>  
+
+
+## LibFile: roof.scad
+
+### Section: 
+
+><code>[gableRoof](./roof.scad#module-gableroof)(pitch=45, axis=RIGHT) cuboid([10, 10, 5]);</code>  
+
+><code>[roofCut](./roof.scad#module-roofcut)(angle=30, rot\_axis=RIGHT) cuboid([10, 10, 10]);</code>  
+
+><code>[hippedRoof](./roof.scad#module-hippedroof)(pitch=30) cuboid([10, 10, 5]);</code>  
 
 
 ## LibFile: wood-structure.scad
@@ -32,6 +50,27 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 ><code>[deck](./wood-structure.scad#module-deck)(l=1, w=1.5, section=[100, 10], gap=10, dir=BACK);</code>  
 
 
+## LibFile: 2D.scad
+
+### Section: 
+
+><code>[arc](./_core/2D.scad#module-arc)(radius=50, thickness=10, start\_angle=0, end\_angle=180);</code>  
+
+><code>[goldenRectangle](./_core/2D.scad#module-goldenrectangle)(max\_width=100);</code>  
+><code>[goldenRectangle](./_core/2D.scad#module-goldenrectangle)(max\_height=80, center=true);</code>  
+
+><code>[vesicaPiscis](./_core/2D.scad#module-vesicapiscis)(r);</code>  
+
+><code>r = [radiusFromChord](./_core/2D.scad#function-radiusfromchord)(L=10, h=3); // Radius of circle with chord length 10 at y=3</code>  
+
+
+## LibFile: 3D.scad
+
+### Section: 
+
+><code>[gableShape](./_core/3D.scad#module-gableshape)(length=10, width=8, pitch=30, thickness=1);</code>  
+
+
 ## LibFile: constants.scad
 
 ### Section: 
@@ -40,6 +79,17 @@ Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad
 ><code>volume\_m3 = [mm3\_to\_m3](./_core/constants.scad#function-mm3_to_m3)(volume\_mm3);</code>  
 
 ><code>level = [rendering](./_core/constants.scad#function-rendering)(); // Get current [rendering](./_core/constants.scad#function-rendering) level</code>  
+
+
+## LibFile: curves.scad
+
+### Section: 
+
+><code>points = [sawtoothWave](./_core/curves.scad#function-sawtoothwave)(total\_length=100, amplitude=10, wavelength=20);</code>  
+><code>[sawtoothWave](./_core/curves.scad#function-sawtoothwave)(total\_length=50, amplitude=5, wavelength=15, render=true);</code>  
+
+><code>points = [fibonacciSpiral](./_core/curves.scad#function-fibonaccispiral)(max\_width=100);</code>  
+><code>[fibonacciSpiral](./_core/curves.scad#function-fibonaccispiral)(max\_height=80, render=true);</code>  
 
 
 ## LibFile: geometry.scad
@@ -87,6 +137,27 @@ Constants: [`MATERIAL_DENSITY`](./_materials/_common.scad#constant-material_dens
 ### Section: 
 
 ><code>specs = [masonrySpecs](./_materials/masonry.scad#function-masonryspecs)(material\_name, property);</code>  
+
+
+## LibFile: metal.scad
+
+### Section: 
+
+><code>path = [hssProfile](./_materials/metal.scad#function-hssprofile)(width, height, thickness,rounding, anchor);</code>  
+
+><code>path = [pipeProfile](./_materials/metal.scad#function-pipeprofile)(diam, wall,rounding, anchor);</code>  
+
+><code>path = [cornerProfile](./_materials/metal.scad#function-cornerprofile)(leg1, leg2, thickness, rounding, anchor);</code>  
+
+><code>path = [channelProfile](./_materials/metal.scad#function-channelprofile)(width, height, thickness,rounding, anchor);</code>  
+
+><code>path = [iBeamProfile](./_materials/metal.scad#function-ibeamprofile)(width, height, web\_thickness, flange\_thickness,rounding, anchor);</code>  
+
+><code>path = [tBeamProfile](./_materials/metal.scad#function-tbeamprofile)(width, height, flange\_thickness, web\_thickness,rounding, anchor);</code>  
+
+><code>path = [railProfile](./_materials/metal.scad#function-railprofile)(width, height, thickness, head\_width, head\_height, foot\_width, rounding, anchor);</code>  
+
+><code>vec = [resolveAnchor](./_materials/metal.scad#function-resolveanchor)(anchor, size);</code>  
 
 
 ## LibFile: wood.scad

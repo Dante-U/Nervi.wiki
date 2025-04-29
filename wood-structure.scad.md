@@ -221,11 +221,11 @@ efficient copying and positioning.
 <img align="left" alt="cladding() Example 1" src="images/wood-structure/cladding.png" width="320" height="240">
 
     include <wood-structure.scad>
-    include <spaces.scad>
+    include <space.scad>
     space(3,2,2.4,debug=true)
-    	attachWalls([FWD],inside=false)
+    	attachWalls([FWD],placement="outside")
           cladding();
-    include <spaces.scad>
+    include <space.scad>
     space(3,1,2.4,debug=true)
        attachWalls([FWD])
           studWallFrame()

@@ -320,6 +320,7 @@ metadata in $meta for BIM integration. In IFC, maps to IfcSlab with PredefinedTy
 
     include <Nervi/space.scad>
     space(3,3,2,debug=true,except=[FRONT,RIGHT])
+       color("IndianRed") slab();
 
 <br clear="all" /><br/>
 
@@ -390,7 +391,7 @@ $space_wall | Wall thickness (mm) from space module. Optional.
 
     include <Nervi/space.scad>
     space(4,3,2.2,debug=true,except=[FRONT,LEFT]){
-       addGround();
+       slab();
        align(BACK+BOT,inside=true)
           divider( l=2, h=1.5, wall=200,spin=-90,material="Brick" );
     }

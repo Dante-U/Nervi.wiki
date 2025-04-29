@@ -8,12 +8,37 @@ To use, add the following lines to the beginning of your file:
 
 ## File Contents
 
+- [`extrude()`](#module-extrude) – Extrudes a 2D path along a specified BOSL2 direction.
 - [`dirAsName()`](#function-dirasname) – Converts a direction vector or constant to its string name.
 - [`booleanDiff()`](#module-booleandiff) – Performs a boolean difference with tagged geometry.
 - [`unMutable()`](#functionmodule-unmutable) – Checks if rendering is in single-pass mode for immutable objects.
 - [`anchorInfo()`](#function-anchorinfo) – Retrieves a property or sub-property from $attach\_anchor.
 - [`stack()`](#module-stack) – Stacks a child geometry on top of a parent, centered in x-y.
+- [`miterCut()`](#module-mitercut) – Creates a miter cut for profiles,tubes or any geometry using BOSL2 attach
 
+
+### Module: extrude()
+
+**Synopsis:** Extrudes a 2D path along a specified BOSL2 direction.
+
+**Topics:** [Geometry](Topics#geometry), [Extrusion](Topics#extrusion)
+
+**Description:** 
+
+Extrudes a 2D path along a specified direction (using BOSL2 direction constants like RIGHT, LEFT, FWD, BACK, UP, DOWN)
+by a given length. The path is assumed to lie in a plane perpendicular to the extrusion direction.
+The module aligns the 2D path appropriately based on the direction and performs a linear extrusion along the specified axis.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`length`             | Length of the extrusion (in mm).
+`dir`                | BOSL2 direction vector (e.g., RIGHT, LEFT, FWD, BACK, UP, DOWN). Default: UP.
+`path`               | Optional 2D path (list of [x, y] points). If not provided, the children() geometry is used.
+`center`             | Center the geometry Default : false
+
+---
 
 ### Function: dirAsName()
 
@@ -148,6 +173,145 @@ and requires a parent geometry to be defined.
 -------------------- | ------------
 `No arguments are required; the module operates on the parent and child`
 `geometries directly.`
+
+**Example 1:** 
+
+<img align="left" alt="stack() Example 1" src="images/utils/stack.png" width="320" height="240">
+
+    include <Nervi/_core/utils.scad>
+    cuboid([20, 20, 10], anchor=CENTER)
+       stack() cuboid([10, 10, 5], anchor=CENTER);
+
+<br clear="all" /><br/>
+
+---
+
+### Module: miterCut()
+
+**Synopsis:** Creates a miter cut for profiles,tubes or any geometry using BOSL2 attach
+
+**Topics:** [Geometry](Topics#geometry)
+
+**Description:** 
+
+Generates a miter cut at a specified angle for use in profiles or tubes.
+Positive angle start the cut from the bottom while negative start by the top
+
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`section`            | Height and depth of the profile/tube
+`angle`              | Miter angle in degrees clock wize (default: 45).
+
+**Example 1:** Top angle clockwise
+
+<img align="left" alt="miterCut() Example 1" src="images/utils/mitercut.png" width="240" height="180">
+
+    include <Nervi/_core/utils.scad>
+    diff() cuboid([50,20,80]) attach(TOP) miterCut([20,50],angle=+20);
+
+<br clear="all" /><br/>
+
+**Example 2:** Top angle counter clockwise
+
+<img align="left" alt="miterCut() Example 2" src="images/utils/mitercut_2.png" width="240" height="180">
+
+    include <Nervi/_core/utils.scad>
+    diff() cuboid([50,20,80]) attach(TOP) miterCut([20,50],angle=-20);
+
+<br clear="all" /><br/>
+
+**Example 3:** Bottom angle clockwise
+
+<img align="left" alt="miterCut() Example 3" src="images/utils/mitercut_3.png" width="240" height="180">
+
+    include <Nervi/_core/utils.scad>
+    diff() cuboid([50,20,80]) attach(BOT) miterCut([20,50],angle=+20);
+
+<br clear="all" /><br/>
+
+**Example 4:** Bottom angle counter clockwise
+
+<img align="left" alt="miterCut() Example 4" src="images/utils/mitercut_4.png" width="240" height="180">
+
+    include <Nervi/_core/utils.scad>
+    diff() cuboid([50,20,80]) attach(BOT) miterCut([20,50],angle=-20);
+
+<br clear="all" /><br/>
+
+**Example 5:** Right angle clockwise
+
+<img align="left" alt="miterCut() Example 5" src="images/utils/mitercut_5.png" width="240" height="180">
+
+    include <Nervi/_core/utils.scad>
+    diff() cuboid([80,20,50]) attach(RIGHT) miterCut([20,50],angle=+20);
+
+<br clear="all" /><br/>
+
+**Example 6:** Right angle counter clockwise
+
+<img align="left" alt="miterCut() Example 6" src="images/utils/mitercut_6.png" width="240" height="180">
+
+    include <Nervi/_core/utils.scad>
+    diff() cuboid([80,20,50]) attach(RIGHT) miterCut([20,50],angle=-20);
+
+<br clear="all" /><br/>
+
+**Example 7:** Left angle clockwise
+
+<img align="left" alt="miterCut() Example 7" src="images/utils/mitercut_7.png" width="240" height="180">
+
+    include <Nervi/_core/utils.scad>
+    diff() cuboid([80,20,50]) attach(LEFT) miterCut([20,50],angle=+20);
+
+<br clear="all" /><br/>
+
+**Example 8:** Left angle counter clockwise
+
+<img align="left" alt="miterCut() Example 8" src="images/utils/mitercut_8.png" width="240" height="180">
+
+    include <Nervi/_core/utils.scad>
+    diff() cuboid([80,20,50]) attach(LEFT) miterCut([20,50],angle=-20);
+
+<br clear="all" /><br/>
+
+**Example 9:** Front angle clockwise
+
+<img align="left" alt="miterCut() Example 9" src="images/utils/mitercut_9.png" width="240" height="180">
+
+    include <Nervi/_core/utils.scad>
+    diff() cuboid([20,80,50]) attach(FRONT) miterCut([20,50],angle=+20);
+
+<br clear="all" /><br/>
+
+**Example 10:** Front angle counter clockwise
+
+<img align="left" alt="miterCut() Example 10" src="images/utils/mitercut_10.png" width="240" height="180">
+
+    include <Nervi/_core/utils.scad>
+    diff() cuboid([20,80,50]) attach(FRONT) miterCut([20,50],angle=-20);
+
+<br clear="all" /><br/>
+
+**Example 11:** Back angle clockwise
+
+<img align="left" alt="miterCut() Example 11" src="images/utils/mitercut_11.png" width="240" height="180">
+
+    include <Nervi/_core/utils.scad>
+    diff() cuboid([20,80,50]) attach(BACK) miterCut([20,50],angle=+20);
+
+<br clear="all" /><br/>
+
+**Example 12:** Back angle counter clockwise
+
+<img align="left" alt="miterCut() Example 12" src="images/utils/mitercut_12.png" width="240" height="180">
+
+    include <Nervi/_core/utils.scad>
+    diff() cuboid([20,80,50]) attach(BACK) miterCut([20,50],angle=-20);
+
+<br clear="all" /><br/>
 
 ---
 
