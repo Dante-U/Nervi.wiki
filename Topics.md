@@ -4,13 +4,13 @@ An index of topics, with related functions, modules, and constants.
 
 **0**: [2D Geometry](#2d-geometry), [2D Shapes](#2d-shapes), [3D Geometry](#3d-geometry)
 
-**A**: [Alignment](#alignment), [Anchoring](#anchoring), [Animation](#animation), [Architectural Modeling](#architectural-modeling), [Architecture](#architecture), [Attachment](#attachment)
+**A**: [Alignment](#alignment), [Anchoring](#anchoring), [Anchors](#anchors), [Animation](#animation), [Architectural Modeling](#architectural-modeling), [Architecture](#architecture), [Attachment](#attachment)
 
 **B**: [Bed](#bed), [Bezier Curves](#bezier-curves), [Boolean](#boolean), [Boolean Operations](#boolean-operations), [Bounding Box](#bounding-box), [Bounds](#bounds)
 
-**C**: [Chairs](#chairs), [Circle](#circle), [Cladding](#cladding), [Colors](#colors), [Comparison](#comparison), [Constants](#constants), [Construction](#construction), [Control Flow](#control-flow), [Cost Estimation](#cost-estimation), [Curves](#curves)
+**C**: [Chairs](#chairs), [Circle](#circle), [Cladding](#cladding), [Color](#color), [Colors](#colors), [Comparison](#comparison), [Constants](#constants), [Construction](#construction), [Control Flow](#control-flow), [Cost Estimation](#cost-estimation), [Costing](#costing), [Curves](#curves)
 
-**D**: [Data Structures](#data-structures), [Decoration](#decoration), [Directions](#directions), [Display](#display), [Dresser](#dresser)
+**D**: [Data Structures](#data-structures), [Decoration](#decoration), [Decorative](#decorative), [Dimensions](#dimensions), [Directions](#directions), [Display](#display), [Dresser](#dresser)
 
 **E**: [Electronics](#electronics), [Extrusion](#extrusion)
 
@@ -24,19 +24,19 @@ An index of topics, with related functions, modules, and constants.
 
 **M**: [Masonry Properties](#masonry-properties), [Material Efficiency](#material-efficiency), [Material Optimization](#material-optimization), [Material Planning](#material-planning), [Materials](#materials), [Math](#math), [Mathematics](#mathematics), [Measurement](#measurement), [Metadata](#metadata), [Metal](#metal), [Metal Profiles](#metal-profiles), [Modification](#modification), [Modular Design](#modular-design)
 
-**N**: [Number Display](#number-display), [Number Parsing](#number-parsing), [Number Theory](#number-theory), [Numerical Integration](#numerical-integration)
+**N**: [Number Display](#number-display), [Number Parsing](#number-parsing), [Number Theory](#number-theory), [Numbers](#numbers), [Numerical Integration](#numerical-integration)
 
 **O**: [Office](#office), [Openings](#openings)
 
-**P**: [Parametric Curves](#parametric-curves), [Path Generation](#path-generation), [Path Manipulation](#path-manipulation), [Paths](#paths), [Pattern Matching](#pattern-matching), [Patterns](#patterns), [Points](#points), [Positioning](#positioning), [Profiles](#profiles)
+**P**: [Parametric Curves](#parametric-curves), [Path Generation](#path-generation), [Path Manipulation](#path-manipulation), [Paths](#paths), [Pattern Matching](#pattern-matching), [Patterns](#patterns), [Pillars](#pillars), [Points](#points), [Positioning](#positioning), [Profiles](#profiles)
 
 **R**: [Radius](#radius), [Rectangle](#rectangle), [Rendering](#rendering), [Roofing](#roofing), [Rooms](#rooms)
 
-**S**: [Search](#search), [Shapes](#shapes), [Shelf](#shelf), [Size](#size), [Slab](#slab), [Spirals](#spirals), [Stools](#stools), [String Formatting](#string-formatting), [String Manipulation](#string-manipulation), [Structural](#structural), [Structures](#structures)
+**S**: [Search](#search), [Shapes](#shapes), [Shelf](#shelf), [Size](#size), [Slab](#slab), [Spirals](#spirals), [Stools](#stools), [String Formatting](#string-formatting), [String Manipulation](#string-manipulation), [Structural](#structural), [Structures](#structures), [Superstructure](#superstructure)
 
-**T**: [Tables](#tables), [Tagging](#tagging), [Text Formatting](#text-formatting), [Text Processing](#text-processing), [Transformation](#transformation), [Trigonometry](#trigonometry)
+**T**: [Tables](#tables), [Tagging](#tagging), [Text](#text), [Text Formatting](#text-formatting), [Text Processing](#text-processing), [Transformation](#transformation), [Trigonometry](#trigonometry)
 
-**U**: [Units](#units), [Utilities](#utilities)
+**U**: [Unit Conversion](#unit-conversion), [Units](#units), [Utilities](#utilities)
 
 **V**: [Validation](#validation), [Vectors](#vectors), [Visualization](#visualization), [Volume](#volume)
 
@@ -61,6 +61,10 @@ An index of topics, with related functions, modules, and constants.
 ### Anchoring
 
 - [`resolveAnchor()`](./_materials/metal.scad#function-resolveanchor) Func – Converts named or numeric anchors to 2D/3D vectors.
+
+### Anchors
+
+- [`corners()`](./_core/constants.scad#function-corners) Func – Returns the four corner anchors of a specified face.
 
 ### Animation
 
@@ -137,6 +141,10 @@ An index of topics, with related functions, modules, and constants.
 
 - [`cladding()`](./wood-structure.scad#module-cladding) Mod – Generates a cladding structure with battens and blades.
 
+### Color
+
+- [`apply_color()`](./_core/colors.scad#module-apply_color) Mod – Applies the $color special variable to geometry if defined.
+
 ### Colors
 
 - [`matColor()`](./_core/colors.scad#function-matcolor) Func – Returns the color corresponding to a given material.
@@ -162,12 +170,15 @@ An index of topics, with related functions, modules, and constants.
 
 - [`cladding()`](./wood-structure.scad#module-cladding) Mod – Generates a cladding structure with battens and blades.
 - [`deck()`](./wood-structure.scad#module-deck) Mod – Creates a deck with evenly spaced planks in a specified direction.
-- [`is_sheet_oriented_best()`](./_core/2D.scad#function-is_sheet_oriented_best) Func – Determines if the sheet orientation minimizes waste.
+- [`isSheetOrientedBest()`](./_core/2D.scad#function-issheetorientedbest) Func – Determines if the sheet orientation minimizes waste.
 - [`joist()`](./wood-structure.scad#module-joist) Mod – Creates a floor joist system with rim boards in a specified direction.
 - [`masonrySpecs()`](./_materials/masonry.scad#function-masonryspecs) Func – Retrieves masonry specifications by name and property.
+- [`mm2_to_m2()`](./_core/constants.scad#function-mm2_to_m2) Func – Converts an area from square millimeters to square meters.
+- [`plank()`](./wood-structure.scad#module-plank) Mod – Creates a rounded cuboid plank with optional indexed text.
 - [`sheet_count()`](./_core/2D.scad#function-sheet_count) Func – Calculates the number of sheets needed to cover an area.
-- [`sheet_waste_area_by_axis()`](./_core/2D.scad#function-sheet_waste_area_by_axis) Func – Calculates the effective edge waste when covering an area with sheets.
+- [`sheetWasteAreaByAxis()`](./_core/2D.scad#function-sheetwasteareabyaxis) Func – Calculates the effective edge waste when covering an area with sheets.
 - [`studWallFrame()`](./wood-structure.scad#module-studwallframe) Mod – Generates a wood-framed wall with vertical studs.
+- [`woodSheathing()`](./wood-structure.scad#module-woodsheathing) Mod – Creates a wall sheathing with oriented panels and optional metadata.
 - [`woodSpecs()`](./_materials/wood.scad#function-woodspecs) Func – Retrieves wood specifications by name and property.
 
 ### Control Flow
@@ -177,6 +188,10 @@ An index of topics, with related functions, modules, and constants.
 ### Cost Estimation
 
 - [`materialSpecs()`](./_core/metadata.scad#function-materialspecs) Func – Defines a material specification with properties like price and quantity.
+
+### Costing
+
+- [`woodSheathing()`](./wood-structure.scad#module-woodsheathing) Mod – Creates a wall sheathing with oriented panels and optional metadata.
 
 ### Curves
 
@@ -190,6 +205,14 @@ An index of topics, with related functions, modules, and constants.
 ### Decoration
 
 - [`curtain()`](./furniture.scad#module-curtain) Mod – Creates a 3D curtain with configurable draping and folds
+
+### Decorative
+
+- [`vPanels()`](./wood-structure.scad#module-vpanels) Mod – Creates a grid of V-shaped panels between horizontal beams.
+
+### Dimensions
+
+- [`is_dim_pair()`](./_core/assert.scad#function-is_dim_pair) Func – Checks if an array represents a valid pair of dimensions.
 
 ### Directions
 
@@ -263,6 +286,7 @@ An index of topics, with related functions, modules, and constants.
 ### Geometry
 
 - [`anchorInfo()`](./_core/utils.scad#function-anchorinfo) Func – Retrieves a property or sub-property from $attach\_anchor.
+- [`apply_color()`](./_core/colors.scad#module-apply_color) Mod – Applies the $color special variable to geometry if defined.
 - [`arc()`](./_core/2D.scad#module-arc) Mod – Creates a 2D arc with specified radius, thickness, and angle range.
 - [`attachWalls()`](./space.scad#module-attachwalls) Mod – Attaches geometry to walls of a space defined by the space module.
 - [`booleanDiff()`](./_core/utils.scad#module-booleandiff) Mod – Performs a boolean difference with tagged geometry.
@@ -271,6 +295,7 @@ An index of topics, with related functions, modules, and constants.
 - [`centerPath()`](./_core/geometry.scad#function-centerpath) Func – Centers a 2D or 3D path around the origin.
 - [`cladding()`](./wood-structure.scad#module-cladding) Mod – Generates a cladding structure with battens and blades.
 - [`clothoid()`](./_core/curves.scad#function-clothoid) Func – Generates a point on a clothoid (Euler spiral) curve.
+- [`corners()`](./_core/constants.scad#function-corners) Func – Returns the four corner anchors of a specified face.
 - [`deck()`](./wood-structure.scad#module-deck) Mod – Creates a deck with evenly spaced planks in a specified direction.
 - [`dirAsName()`](./_core/utils.scad#function-dirasname) Func – Converts a direction vector or constant to its string name.
 - [`divider()`](./space.scad#module-divider) Mod – Creates a divider wall within a space.
@@ -297,6 +322,7 @@ An index of topics, with related functions, modules, and constants.
 - [`miterCut()`](./_core/utils.scad#module-mitercut) Mod – Creates a miter cut for profiles,tubes or any geometry using BOSL2 attach
 - [`perimeter()`](./_core/2D.scad#function-perimeter) Func – Calculates the perimeter of a 2D rectangle.
 - [`placeOpening()`](./space.scad#module-placeopening) Mod – Places openings (e.g., doors, windows) on space walls.
+- [`plank()`](./wood-structure.scad#module-plank) Mod – Creates a rounded cuboid plank with optional indexed text.
 - [`radiusFromChord()`](./_core/2D.scad#function-radiusfromchord) Func – Calculates the radius of a circle from a chord length and y-coordinate.
 - [`radiusFromLineDistance()`](./_core/2D.scad#function-radiusfromlinedistance) Func – Computes the radius of a circle from a chord length and the sagitta (distance to the circle's perimeter).
 - [`rafter()`](./roof.scad#module-rafter) Mod – Creates a 3D rafter with optional pitched ends.
@@ -314,6 +340,7 @@ An index of topics, with related functions, modules, and constants.
 - [`vesicaPiscis()`](./_core/2D.scad#module-vesicapiscis) Mod – Creates a 2D Vesica Piscis shape.
 - [`wallAnchor()`](./space.scad#function-wallanchor) Func – Generates a wall anchor name.
 - [`wallGeometry()`](./space.scad#function-wallgeometry) Func – Generates 2D points for a wall's surface in a space.
+- [`woodSheathing()`](./wood-structure.scad#module-woodsheathing) Mod – Creates a wall sheathing with oriented panels and optional metadata.
 - [`xLine()`](./_core/geometry.scad#function-xline) Func – Generates a 2D path for a horizontal line segment.
 - [`yLine()`](./_core/geometry.scad#function-yline) Func – Generates a 2D path for a vertical line segment.
 - [`yMirrorPath()`](./_core/2D.scad#function-ymirrorpath) Func – Mirrors a 2D path across the Y-axis.
@@ -364,11 +391,11 @@ An index of topics, with related functions, modules, and constants.
 
 ### Material Efficiency
 
-- [`sheet_waste_area_by_axis()`](./_core/2D.scad#function-sheet_waste_area_by_axis) Func – Calculates the effective edge waste when covering an area with sheets.
+- [`sheetWasteAreaByAxis()`](./_core/2D.scad#function-sheetwasteareabyaxis) Func – Calculates the effective edge waste when covering an area with sheets.
 
 ### Material Optimization
 
-- [`is_sheet_oriented_best()`](./_core/2D.scad#function-is_sheet_oriented_best) Func – Determines if the sheet orientation minimizes waste.
+- [`isSheetOrientedBest()`](./_core/2D.scad#function-issheetorientedbest) Func – Determines if the sheet orientation minimizes waste.
 
 ### Material Planning
 
@@ -458,6 +485,15 @@ An index of topics, with related functions, modules, and constants.
 
 - [`decRound()`](./_core/math.scad#function-decround) Func – Rounds a number to a specified number of decimal places using a pre-adjustment step.
 
+### Numbers
+
+- [`clamp()`](./_core/math.scad#function-clamp) Func – Clamps a value to a specified range.
+- [`is_between()`](./_core/assert.scad#function-is_between) Func – Checks if a value is within a specified range.
+- [`is_greater_than()`](./_core/assert.scad#function-is_greater_than) Func – Checks if a value is greater than a threshold.
+- [`is_less_than()`](./_core/assert.scad#function-is_less_than) Func – Checks if a value is less than a threshold.
+- [`is_meters()`](./_core/assert.scad#function-is_meters) Func – Checks if a value is a positive number representing a plausible length in meters.
+- [`is_num_positive()`](./_core/assert.scad#function-is_num_positive) Func – Checks if a value is a positive number.
+
 ### Numerical Integration
 
 - [`generalized_clothoid()`](./_core/curves.scad#function-generalized_clothoid) Func – Generates a 2D path for a generalized clothoid curve.
@@ -502,6 +538,10 @@ An index of topics, with related functions, modules, and constants.
 ### Patterns
 
 - [`vPanels()`](./wood-structure.scad#module-vpanels) Mod – Creates a grid of V-shaped panels between horizontal beams.
+
+### Pillars
+
+- [`obliquePillar()`](./pillar.scad#module-obliquepillar) Mod – Creates an oblique pillar with customizable sections and tilt.
 
 ### Points
 
@@ -602,9 +642,15 @@ An index of topics, with related functions, modules, and constants.
 ### Structures
 
 - [`hipsBeam()`](./roof.scad#module-hipsbeam) Mod – Places rafters along hip edges of a roof structure.
+- [`rectPillar()`](./pillar.scad#module-rectpillar) Mod – Creates a rectangular pillar with customizable section and material.
 - [`ridgeBeam()`](./roof.scad#module-ridgebeam) Mod – Places a rafter along the ridge line of a roof structure.
 - [`roofFrame()`](./roof.scad#module-roofframe) Mod – Generates a roof frame with rafters along a 2D mask.
 - [`vPanels()`](./wood-structure.scad#module-vpanels) Mod – Creates a grid of V-shaped panels between horizontal beams.
+
+### Superstructure
+
+- [`obliquePillar()`](./pillar.scad#module-obliquepillar) Mod – Creates an oblique pillar with customizable sections and tilt.
+- [`rectPillar()`](./pillar.scad#module-rectpillar) Mod – Creates a rectangular pillar with customizable section and material.
 
 ### Tables
 
@@ -613,6 +659,10 @@ An index of topics, with related functions, modules, and constants.
 ### Tagging
 
 - [`unMutable()`](./_core/utils.scad#functionmodule-unmutable) Func/Mod – Checks if rendering is in single-pass mode for immutable objects.
+
+### Text
+
+- [`plank()`](./wood-structure.scad#module-plank) Mod – Creates a rounded cuboid plank with optional indexed text.
 
 ### Text Formatting
 
@@ -638,6 +688,10 @@ An index of topics, with related functions, modules, and constants.
 
 - [`sine_formula()`](./_core/curves.scad#function-sine_formula) Func – Calculates the y-value for a specific sine curve formula.
 
+### Unit Conversion
+
+- [`mm2_to_m2()`](./_core/constants.scad#function-mm2_to_m2) Func – Converts an area from square millimeters to square meters.
+
 ### Units
 
 - [`meters()`](./_core/constants.scad#function-meters) Func – Converts lengths from meters to millimeters.
@@ -646,6 +700,7 @@ An index of topics, with related functions, modules, and constants.
 
 ### Utilities
 
+- [`corners()`](./_core/constants.scad#function-corners) Func – Returns the four corner anchors of a specified face.
 - [`dirAsName()`](./_core/utils.scad#function-dirasname) Func – Converts a direction vector or constant to its string name.
 - [`evenOddSign()`](./_core/math.scad#function-evenoddsign) Func – Returns -1 for odd numbers and +1 for even numbers.
 - [`fallback_if()`](./_core/strings.scad#function-fallback_if) Func – Returns a fallback value if the input matches an error condition.
@@ -660,6 +715,13 @@ An index of topics, with related functions, modules, and constants.
 
 ### Validation
 
+- [`clamp()`](./_core/math.scad#function-clamp) Func – Clamps a value to a specified range.
+- [`is_between()`](./_core/assert.scad#function-is_between) Func – Checks if a value is within a specified range.
+- [`is_dim_pair()`](./_core/assert.scad#function-is_dim_pair) Func – Checks if an array represents a valid pair of dimensions.
+- [`is_greater_than()`](./_core/assert.scad#function-is_greater_than) Func – Checks if a value is greater than a threshold.
+- [`is_less_than()`](./_core/assert.scad#function-is_less_than) Func – Checks if a value is less than a threshold.
+- [`is_meters()`](./_core/assert.scad#function-is_meters) Func – Checks if a value is a positive number representing a plausible length in meters.
+- [`is_num_positive()`](./_core/assert.scad#function-is_num_positive) Func – Checks if a value is a positive number.
 - [`isLine()`](./_core/geometry.scad#function-isline) Func – Checks if a list represents a valid 2D line segment.
 - [`isPoint()`](./_core/geometry.scad#function-ispoint) Func – Checks if a value is a valid 2D point.
 

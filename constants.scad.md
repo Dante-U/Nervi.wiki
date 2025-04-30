@@ -10,6 +10,8 @@ To use, add the following lines to the beginning of your file:
 - [`X`](#constant-x)
 - [`Y`](#constant-y)
 - [`Z`](#constant-z)
+- [`HORIZONTAL`](#constant-horizontal)
+- [`VERTICAL`](#constant-vertical)
 - [`SIDES`](#constant-sides)
 - [`INCH`](#constant-inch) – A constant containing the  number of millimeters in an inch. `25.4`
 - [`OFFSET`](#constant-offset)
@@ -17,7 +19,9 @@ To use, add the following lines to the beginning of your file:
 - [`EPSILON`](#constant-epsilon) – A tiny value to compare floating point values.  `1e-9`
 - [`meters()`](#function-meters) – Converts lengths from meters to millimeters.
 - [`millimeters()`](#function-millimeters) – Converts lengths from meters to millimeters.
+- [`mm2_to_m2()`](#function-mm2_to_m2) – Converts an area from square millimeters to square meters.
 - [`mm3_to_m3()`](#function-mm3_to_m3) – Converts volume from cubic millimeters to cubic meters.
+- [`GRAVITY`](#constant-gravity)
 - [`RENDER_SIMPLIFIED`](#constant-render_simplified)
 - [`RENDER_STANDARD`](#constant-render_standard)
 - [`RENDER_DETAILED`](#constant-render_detailed)
@@ -25,6 +29,7 @@ To use, add the following lines to the beginning of your file:
 - [`VIEW_PLAN`](#constant-view_plan)
 - [`VIEW_ELEVATION`](#constant-view_elevation)
 - [`rendering()`](#function-rendering) – Returns the current rendering detail level.
+- [`corners()`](#function-corners) – Returns the four corner anchors of a specified face.
 
 
 ### Constant: X
@@ -69,6 +74,22 @@ Z index for vectors
     z = anchor[Z];
 
 <br clear="all" /><br/>
+
+---
+
+### Constant: HORIZONTAL
+
+**Description:** 
+
+Define a horizontal orientation
+
+---
+
+### Constant: VERTICAL
+
+**Description:** 
+
+Define a vertical orientation
 
 ---
 
@@ -201,6 +222,36 @@ millimeter-based geometry to meter-based inputs for space module parameters.
 
 ---
 
+### Function: mm2\_to\_m2()
+
+**Synopsis:** Converts an area from square millimeters to square meters.
+
+**Topics:** [Construction](Topics#construction), [Unit Conversion](Topics#unit-conversion)
+
+**Description:** 
+
+Converts a given area value from square millimeters (mm²) to square meters (m²).
+Uses the conversion factor 1 mm² = 1e-6 m² for precision.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`mm2`                | Area in square millimeters (mm²).
+
+**Example 1:** 
+
+<img align="left" alt="mm2\_to\_m2() Example 1" src="images/constants/mm2_to_m2.png" width="320" height="240">
+
+    include <_core/constants.scad>
+    area_mm2 = 1645578.24;
+    area_m2 = mm2_to_m2(area_mm2);
+    echo(area_m2); // Outputs: 1.64557824
+
+<br clear="all" /><br/>
+
+---
+
 ### Function: mm3\_to\_m3()
 
 **Synopsis:** Converts volume from cubic millimeters to cubic meters.
@@ -237,6 +288,14 @@ Volume in cubic meters.
     volume_m3 = mm3_to_m3(volume_mm3);
     echo("Volume:", volume_m3, "m³"); // Outputs: Volume: 1.8 m³
     cuboid([3000, 3000, 200]); // Visualize slab
+
+---
+
+### Constant: GRAVITY
+
+**Description:** 
+
+Gravity
 
 ---
 
@@ -385,6 +444,57 @@ RENDER_STANDARD if undefined. Use this to control rendering behavior in modules.
     }
 
 <br clear="all" /><br/>
+
+---
+
+### Function: corners()
+
+**Synopsis:** Returns the four corner anchors of a specified face.
+
+**Topics:** [Geometry](Topics#geometry), [Anchors](Topics#anchors), [Utilities](Topics#utilities)
+
+**Usage:** 
+
+- corners(face); // Returns bottom face corners
+
+**Description:** 
+
+Given a face anchor (e.g., BOT, TOP, FWD), returns a list of four corner anchors
+combining directional vectors (e.g., BACK+LEFT). Useful for attaching objects to
+the corners of a face on a 3D object. Returns undef for invalid faces.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`face`               | The face anchor (e.g., BOT, TOP, FWD, BACK, RIGHT, LEFT). No default.
+
+**Example 1:** Attaching cuboid to top corners
+
+<img align="left" alt="corners() Example 1" src="images/constants/corners.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <_core/constants.scad>
+    cuboid(50) attach(TOP, BOT,align=corners(TOP)) cuboid(10,$color="Blue");
+
+**Example 2:** Attaching cuboid to right corners
+
+<img align="left" alt="corners() Example 2" src="images/constants/corners_2.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <_core/constants.scad>
+    cuboid(50) attach(RIGHT,LEFT, align=corners(RIGHT)) cuboid(10,$color="Red");
+
+**Example 3:** Attaching cuboid to front corners
+
+<img align="left" alt="corners() Example 3" src="images/constants/corners_3.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <_core/constants.scad>
+    cuboid(50) attach(FRONT,BACK, align=corners(FRONT)) cuboid(10,$color="Green");
 
 ---
 

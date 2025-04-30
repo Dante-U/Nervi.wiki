@@ -64,7 +64,7 @@ Closed list of 2D points forming the HSS’s cross-section.
 
 **Usage:** 
 
-- path = pipeProfile(diam, wall,rounding, anchor);
+- path = pipeProfile(diameter, thickness,rounding, anchor);
 
 **Description:** 
 
@@ -75,8 +75,8 @@ wall thickness. The anchor point defines the path’s origin (e.g., center, edge
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`diam`               | Outer diameter in mm (default: 50).
-`wall`               | Wall thickness in mm (default: 5).
+`diameter`           | Outer diameter in mm.
+`thickness`          | Wall thickness in mm.
 `anchor`             | Anchor point for the path origin (default: CENTER).
 
 **Returns:** 
@@ -90,7 +90,7 @@ Closed list of 2D points forming the pipe’s cross-section.
 <br clear="all" />
 
     include <_materials/metal.scad>
-    region(pipeProfile(diam=50, wall=5, anchor=CENTER));
+    region(pipeProfile(diameter=50, thickness=5, anchor=CENTER));
 
 ---
 

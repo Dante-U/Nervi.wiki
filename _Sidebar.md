@@ -13,9 +13,10 @@ Nervi list of module files :
 **Superstructure:** 
 
 - [space.scad](space.scad)
-- [metal-structure.scad](metal-structure.scad)
 - [roof.scad](roof.scad)
 - [wood-structure.scad](wood-structure.scad)
+- [metal-structure.scad](metal-structure.scad)
+- [pillar.scad](pillar.scad)
 
 **Interior Equipment:** 
 
@@ -31,6 +32,7 @@ Nervi list of module files :
 
 **Core:** 
 
+- [assert.scad](assert.scad)
 - [colors.scad](colors.scad)
 - [constants.scad](constants.scad)
 - [utils.scad](utils.scad)

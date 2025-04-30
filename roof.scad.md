@@ -49,34 +49,34 @@ along the X or Y axis with a specified pitch angle.
 
 <img align="left" alt="gableRoof() Example 1" src="images/roof/gableroof.png" width="320" height="240">
 
-<br clear="all" />
-
     include <roof.scad>
     include <space.scad>
-    $space_length = 10; $space_width = 8; $space_height = 5; $space_wall = 1;
-    gableRoof(pitch=30, axis=RIGHT, debug=true);
+    space(10,8,5,debug=true)
+       gableRoof(pitch=30, axis=RIGHT, debug=true);
+
+<br clear="all" /><br/>
 
 **Example 2:** Gable along X-axis
 
 <img align="left" alt="gableRoof() Example 2" src="images/roof/gableroof_2.png" width="320" height="240">
 
-<br clear="all" />
-
     include <roof.scad>
     include <space.scad>
-    $space_length = 2; $space_width = 2; $space_height = 1.7; $space_wall = 180;
-    space(except=[LEFT,RIGHT],debug=true)
-        gableRoof(pitch=25,axis=BACK, closed = false);
+    space(2,2,1.7,except=[LEFT,RIGHT],debug=true)
+       gableRoof(pitch=25,axis=BACK, closed = false);
+
+<br clear="all" /><br/>
 
 **Example 3:** Gable roof closed
 
 <img align="left" alt="gableRoof() Example 3" src="images/roof/gableroof_3.png" width="320" height="240">
 
-<br clear="all" />
-
     include <roof.scad>
-    $space_length = 2; $space_width = 2; $space_height = 1.7; $space_wall = 180;
-    gableRoof( axis=BACK, pitch=25, closed = true);
+    include <space.scad>
+    space(2,2,1.7,except=[LEFT,RIGHT],debug=true)
+       gableRoof( axis=BACK, pitch=25, closed = true);
+
+<br clear="all" /><br/>
 
 ---
 
@@ -114,10 +114,12 @@ ensuring flexibility in architectural designs.
 
 <img align="left" alt="roofCut() Example 1" src="images/roof/roofcut.png" width="320" height="240">
 
+<br clear="all" />
+
     include <roof.scad>
     include <space.scad>
-
-<br clear="all" /><br/>
+    space(l=2,w=2,h=3,debug=true)
+        roofCut(angle=45, rot_axis=RIGHT) cuboid([10, 8, 5], chamfer=0.5);
 
 **Example 2:** 
 
@@ -153,15 +155,6 @@ ensuring flexibility in architectural designs.
        roofCut( angle = 20, rot_axis = LEFT,rot_anchor = BACK ) simpleRoof();
     };
 
-**Example 5:** Axis LEFT and Anchor BACK
-
-<img align="left" alt="roofCut() Example 5" src="images/roof/roofcut_5.png" width="320" height="240">
-
-    include <roof.scad>
-    include <space.scad>
-
-<br clear="all" /><br/>
-
 ---
 
 ### Module: hippedRoof()
@@ -172,7 +165,7 @@ ensuring flexibility in architectural designs.
 
 **Usage:** 
 
-- hippedRoof(pitch=30) cuboid([10, 10, 5]);
+- hippedRoof( pitch );
 
 **Description:** 
 
@@ -199,6 +192,12 @@ for defaults, supporting flexible architectural prototyping.
 <img align="left" alt="hippedRoof() Example 1" src="images/roof/hippedroof.png" width="320" height="240">
 
     include <roof.scad>
+    include <space.scad>
+    space(3,2,2.4,200,debug=true)
+       attach(TOP)
+          hippedRoof(pitch=30, debug=true)
+                attach("front-slope")
+                    cuboid([500,500,800],anchor=BOT);
 
 <br clear="all" /><br/>
 

@@ -3,7 +3,7 @@
 
 To use, add the following lines to the beginning of your file:
 
-    include <Nervi/_core/geometry.scad>
+    include <_core/geometry.scad>
 
 ## File Contents
 
@@ -49,7 +49,7 @@ or scaling. Requires BOSL2 library for path validation and movement.
 
 **Example 1:** 2D path centering
 
-    include <Nervi/_core/geometry.scad>
+    include <_core/geometry.scad>
     path = [[0, 0], [10, 0], [10, 10], [0, 10]];
     centered = centerPath(path);
     echo(centered);  // Outputs: [[-5, -5], [5, -5], [5, 5], [-5, 5]]
@@ -58,7 +58,7 @@ or scaling. Requires BOSL2 library for path validation and movement.
 
 **Example 2:** 3D path centering
 
-    include <Nervi/_core/geometry.scad>
+    include <_core/geometry.scad>
     path = [[0, 0, 0], [10, 0, 0], [5, 10, 5]];
     centered = centerPath(path);
     echo(centered);  // Outputs: shifted to center at [0, 0, 0]
@@ -71,7 +71,7 @@ or scaling. Requires BOSL2 library for path validation and movement.
 
 <br clear="all" />
 
-    include <Nervi/_core/geometry.scad>
+    include <_core/geometry.scad>
     triangle_path 	= [[5, 5], [15, 5], [10, 15]];       // Green triangle offset
     triangle_centered 	= centerPath(triangle_path);
     %stroke(triangle_path, $color="red", $ls="--",closed=true);
@@ -133,20 +133,20 @@ is the depth (Z axis size) of the bounding box. If a 2D path is provided
 
 **Example 1:** 
 
-    include <Nervi/_core/geometry.scad>
+    include <_core/geometry.scad>
     path = [[1, 2, 3], [4, 5, 6], [-1, -2, -3]];
     size = boundingSize(path);
     echo("Bounding Size: ", size);
 
 <br clear="all" /><br/>
 
-**Example 2:** Centering red square and green triangle
+**Example 2:** Centering triangle
 
 <img align="left" alt="boundingSize() Example 2" src="images/geometry/boundingsize_2.png" width="320" height="240">
 
 <br clear="all" />
 
-    include <Nervi/_core/geometry.scad>
+    include <_core/geometry.scad>
     triangle_path 	= [[5, 5], [15, 5], [10, 15]];       // Green triangle offset
     triangle_centered 	= centerPath(triangle_path);
     %stroke(triangle_path, $color="red", $ls="--",closed=true);
@@ -157,6 +157,17 @@ is the depth (Z axis size) of the bounding box. If a 2D path is provided
 ### Function: circleArea()
 
 **Synopsis:** Computes circle area using  radius or diameter
+
+**Example 1:** 
+
+<img align="left" alt="circleArea() Example 1" src="images/geometry/circlearea.png" width="320" height="240">
+
+    include <_core/geometry.scad>
+    r=50;
+    stroke(circle(r=r),closed=true);
+    text(str(circleArea(r=r)," mm2"),halign ="center");
+
+<br clear="all" /><br/>
 
 ---
 

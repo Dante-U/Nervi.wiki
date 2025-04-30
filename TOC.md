@@ -6,68 +6,72 @@
 
 - [space.scad](#1-spacescad) ([docs](space.scad))
 Architecture, Building, Furniture, BIM
+- [roof.scad](#2-roofscad) ([docs](roof.scad))
+Architecture, Roofs
+- [wood-structure.scad](#3-wood-structurescad) ([docs](wood-structure.scad))
+Architecture, Building, Project, Wood
 - [metal-structure.scad](#4-metal-structurescad) ([docs](metal-structure.scad))
 Architecture, Building, Project, Metal
-- [roof.scad](#5-roofscad) ([docs](roof.scad))
-Architecture, Roofs
-- [wood-structure.scad](#6-wood-structurescad) ([docs](wood-structure.scad))
-Architecture, Building, Project, Wood
+- [pillar.scad](#7-pillarscad) ([docs](pillar.scad))
+Architecture, Pillars
 
 **Interior Equipment:** 
 
-- [electronic.scad](#2-electronicscad) ([docs](electronic.scad))
+- [electronic.scad](#5-electronicscad) ([docs](electronic.scad))
 Architecture, Building, Furniture, BIM, Electronic, IfcElectricAppliance
-- [furniture.scad](#3-furniturescad) ([docs](furniture.scad))
+- [furniture.scad](#6-furniturescad) ([docs](furniture.scad))
 Architecture, Building, Furniture, BIM, Furniture, IfcFurniture
 
 **Geometry:** 
 
-- [2D.scad](#7-2dscad) ([docs](2D.scad))
+- [2D.scad](#8-2dscad) ([docs](2D.scad))
 2D, Geometry
-- [3D.scad](#8-3dscad) ([docs](3D.scad))
+- [3D.scad](#9-3dscad) ([docs](3D.scad))
 3D, Shapes
-- [curves.scad](#12-curvesscad) ([docs](curves.scad))
+- [curves.scad](#14-curvesscad) ([docs](curves.scad))
 Curves
-- [geometry.scad](#14-geometryscad) ([docs](geometry.scad))
+- [geometry.scad](#16-geometryscad) ([docs](geometry.scad))
 Geometry,3D,2D
 
 **Core:** 
 
-- [colors.scad](#9-colorsscad) ([docs](colors.scad))
+- [assert.scad](#10-assertscad) ([docs](assert.scad))
+Assertion, tests, validation
+- [colors.scad](#11-colorsscad) ([docs](colors.scad))
 Colors, Material
-- [constants.scad](#10-constantsscad) ([docs](constants.scad))
+- [constants.scad](#12-constantsscad) ([docs](constants.scad))
 Architecture constants
-- [utils.scad](#18-utilsscad) ([docs](utils.scad))
+- [utils.scad](#20-utilsscad) ([docs](utils.scad))
 Architecture, Clearing zone
 
 **Currency:** 
 
-- [currency.scad](#11-currencyscad) ([docs](currency.scad))
+- [currency.scad](#13-currencyscad) ([docs](currency.scad))
 Currency utilities
 
 **Utils:** 
 
-- [distribute.scad](#13-distributescad) ([docs](distribute.scad))
+- [distribute.scad](#15-distributescad) ([docs](distribute.scad))
 Architecture, Distribute
-- [math.scad](#15-mathscad) ([docs](math.scad))
+- [math.scad](#17-mathscad) ([docs](math.scad))
 Math library
-- [strings.scad](#17-stringsscad) ([docs](strings.scad))
+- [strings.scad](#19-stringsscad) ([docs](strings.scad))
 String utilities
 
 **Metadata:** 
 
-- [metadata.scad](#16-metadatascad) ([docs](metadata.scad))
+- [metadata.scad](#18-metadatascad) ([docs](metadata.scad))
 Architecture, Metadata
 
 **Materials:** 
 
-- [\_common.scad](#19-_commonscad) ([docs](_common.scad))
+- [\_common.scad](#21-_commonscad) ([docs](_common.scad))
 Material specs constants
-- [masonry.scad](#20-masonryscad) ([docs](masonry.scad))
+- [masonry.scad](#22-masonryscad) ([docs](masonry.scad))
 Material specs
-- [metal.scad](#21-metalscad) ([docs](metal.scad))
+- [metal.scad](#23-metalscad) ([docs](metal.scad))
 Architecture, Metal
-- [wood.scad](#22-woodscad) ([docs](wood.scad))
+- [wood.scad](#24-woodscad) ([docs](wood.scad))
 Material specs
 
 ## 1. [space.scad](./space.scad)
@@ -87,13 +91,44 @@ Architecture, Building, Furniture, BIM
     - [`graduatedWall()`](./space.scad#module-graduatedwall) Mod – Creates a wall with alternating colored segments.
     
 
-## 2. [electronic.scad](./electronic.scad)
+## 2. [roof.scad](./roof.scad)
+
+Architecture, Roofs  
+    - [`gableRoof()`](./roof.scad#module-gableroof) Mod – Creates a gabled roof structure with adjustable pitch and dimensions.
+    - [`roofCut()`](./roof.scad#module-roofcut) Mod – Creates a slanted roof cutout with configurable rotation and dimensions.
+    - [`hippedRoof()`](./roof.scad#module-hippedroof) Mod – Creates a hipped roof structure with adjustable dimensions and pitch.
+    - [`ridgeBeam()`](./roof.scad#module-ridgebeam) Mod – Places a rafter along the ridge line of a roof structure.
+    - [`hipsBeam()`](./roof.scad#module-hipsbeam) Mod – Places rafters along hip edges of a roof structure.
+    - [`roofFrame()`](./roof.scad#module-roofframe) Mod – Generates a roof frame with rafters along a 2D mask.
+    - [`rafter()`](./roof.scad#module-rafter) Mod – Creates a 3D rafter with optional pitched ends.
+    
+
+## 3. [wood-structure.scad](./wood-structure.scad)
+
+Architecture, Building, Project, Wood  
+    - [`studWallFrame()`](./wood-structure.scad#module-studwallframe) Mod – Generates a wood-framed wall with vertical studs.
+    - [`trunkPlatform()`](./wood-structure.scad#module-trunkplatform) Mod – Creates a foundational platform supported by vertical and horizontal logs.
+    - [`joist()`](./wood-structure.scad#module-joist) Mod – Creates a floor joist system with rim boards in a specified direction.
+    - [`deck()`](./wood-structure.scad#module-deck) Mod – Creates a deck with evenly spaced planks in a specified direction.
+    - [`cladding()`](./wood-structure.scad#module-cladding) Mod – Generates a cladding structure with battens and blades.
+    - [`vPanels()`](./wood-structure.scad#module-vpanels) Mod – Creates a grid of V-shaped panels between horizontal beams.
+    - [`woodSheathing()`](./wood-structure.scad#module-woodsheathing) Mod – Creates a wall sheathing with oriented panels and optional metadata.
+    - [`plank()`](./wood-structure.scad#module-plank) Mod – Creates a rounded cuboid plank with optional indexed text.
+    
+
+## 4. [metal-structure.scad](./metal-structure.scad)
+
+Architecture, Building, Project, Metal  
+    - [`extrudeMetalProfile()`](./metal-structure.scad#module-extrudemetalprofile) Mod – Extrudes a named metal profile to a specified length
+    
+
+## 5. [electronic.scad](./electronic.scad)
 
 Architecture, Building, Furniture, BIM, Electronic, IfcElectricAppliance  
     - [`television()`](./electronic.scad#module-television) Mod – Creates a parametric television with customizable size and height.
     
 
-## 3. [furniture.scad](./furniture.scad)
+## 6. [furniture.scad](./furniture.scad)
 
 Architecture, Building, Furniture, BIM, Furniture, IfcFurniture  
     - [`placeFurniture()`](./furniture.scad#functionmodule-placefurniture) Func/Mod – Positions furniture at specified anchor points within a space
@@ -107,36 +142,14 @@ Architecture, Building, Furniture, BIM, Furniture, IfcFurniture
     - [`shelf()`](./furniture.scad#module-shelf) Mod – Creates a parametric furniture
     
 
-## 4. [metal-structure.scad](./metal-structure.scad)
+## 7. [pillar.scad](./pillar.scad)
 
-Architecture, Building, Project, Metal  
-    - [`extrudeMetalProfile()`](./metal-structure.scad#module-extrudemetalprofile) Mod – Extrudes a named metal profile to a specified length
+Architecture, Pillars  
+    - [`rectPillar()`](./pillar.scad#module-rectpillar) Mod – Creates a rectangular pillar with customizable section and material.
+    - [`obliquePillar()`](./pillar.scad#module-obliquepillar) Mod – Creates an oblique pillar with customizable sections and tilt.
     
 
-## 5. [roof.scad](./roof.scad)
-
-Architecture, Roofs  
-    - [`gableRoof()`](./roof.scad#module-gableroof) Mod – Creates a gabled roof structure with adjustable pitch and dimensions.
-    - [`roofCut()`](./roof.scad#module-roofcut) Mod – Creates a slanted roof cutout with configurable rotation and dimensions.
-    - [`hippedRoof()`](./roof.scad#module-hippedroof) Mod – Creates a hipped roof structure with adjustable dimensions and pitch.
-    - [`ridgeBeam()`](./roof.scad#module-ridgebeam) Mod – Places a rafter along the ridge line of a roof structure.
-    - [`hipsBeam()`](./roof.scad#module-hipsbeam) Mod – Places rafters along hip edges of a roof structure.
-    - [`roofFrame()`](./roof.scad#module-roofframe) Mod – Generates a roof frame with rafters along a 2D mask.
-    - [`rafter()`](./roof.scad#module-rafter) Mod – Creates a 3D rafter with optional pitched ends.
-    
-
-## 6. [wood-structure.scad](./wood-structure.scad)
-
-Architecture, Building, Project, Wood  
-    - [`studWallFrame()`](./wood-structure.scad#module-studwallframe) Mod – Generates a wood-framed wall with vertical studs.
-    - [`trunkPlatform()`](./wood-structure.scad#module-trunkplatform) Mod – Creates a foundational platform supported by vertical and horizontal logs.
-    - [`joist()`](./wood-structure.scad#module-joist) Mod – Creates a floor joist system with rim boards in a specified direction.
-    - [`deck()`](./wood-structure.scad#module-deck) Mod – Creates a deck with evenly spaced planks in a specified direction.
-    - [`cladding()`](./wood-structure.scad#module-cladding) Mod – Generates a cladding structure with battens and blades.
-    - [`vPanels()`](./wood-structure.scad#module-vpanels) Mod – Creates a grid of V-shaped panels between horizontal beams.
-    
-
-## 7. [2D.scad](./_core/2D.scad)
+## 8. [2D.scad](./_core/2D.scad)
 
 2D, Geometry  
     - [`radius()`](./_core/2D.scad#function-radius) Func – Calculates radius of golden spiral at a given angle
@@ -149,13 +162,13 @@ Architecture, Building, Project, Wood
     - [`radiusFromChord()`](./_core/2D.scad#function-radiusfromchord) Func – Calculates the radius of a circle from a chord length and y-coordinate.
     - [`radiusFromLineDistance()`](./_core/2D.scad#function-radiusfromlinedistance) Func – Computes the radius of a circle from a chord length and the sagitta (distance to the circle's perimeter).
     - [`sheet_count()`](./_core/2D.scad#function-sheet_count) Func – Calculates the number of sheets needed to cover an area.
-    - [`sheet_waste_area_by_axis()`](./_core/2D.scad#function-sheet_waste_area_by_axis) Func – Calculates the effective edge waste when covering an area with sheets.
-    - [`is_sheet_oriented_best()`](./_core/2D.scad#function-is_sheet_oriented_best) Func – Determines if the sheet orientation minimizes waste.
+    - [`sheetWasteAreaByAxis()`](./_core/2D.scad#function-sheetwasteareabyaxis) Func – Calculates the effective edge waste when covering an area with sheets.
+    - [`isSheetOrientedBest()`](./_core/2D.scad#function-issheetorientedbest) Func – Determines if the sheet orientation minimizes waste.
     - [`yMirrorPath()`](./_core/2D.scad#function-ymirrorpath) Func – Mirrors a 2D path across the Y-axis.
     - [`perimeter()`](./_core/2D.scad#function-perimeter) Func – Calculates the perimeter of a 2D rectangle.
     
 
-## 8. [3D.scad](./_core/3D.scad)
+## 9. [3D.scad](./_core/3D.scad)
 
 3D, Shapes  
     - [`tracePoint()`](./_core/3D.scad#function-tracepoint) Func – Defines a point on a trace path with Bezier control information.
@@ -165,20 +178,34 @@ Architecture, Building, Project, Wood
     - [`gableShape()`](./_core/3D.scad#module-gableshape) Mod – Creates a gable-shaped prism with adjustable pitch and thickness.
     
 
-## 9. [colors.scad](./_core/colors.scad)
+## 10. [assert.scad](./_core/assert.scad)
+
+Assertion, tests, validation  
+    - [`is_num_positive()`](./_core/assert.scad#function-is_num_positive) Func – Checks if a value is a positive number.
+    - [`is_meters()`](./_core/assert.scad#function-is_meters) Func – Checks if a value is a positive number representing a plausible length in meters.
+    - [`is_between()`](./_core/assert.scad#function-is_between) Func – Checks if a value is within a specified range.
+    - [`is_greater_than()`](./_core/assert.scad#function-is_greater_than) Func – Checks if a value is greater than a threshold.
+    - [`is_less_than()`](./_core/assert.scad#function-is_less_than) Func – Checks if a value is less than a threshold.
+    - [`is_dim_pair()`](./_core/assert.scad#function-is_dim_pair) Func – Checks if an array represents a valid pair of dimensions.
+    
+
+## 11. [colors.scad](./_core/colors.scad)
 
 Colors, Material  
     - [`material()`](./_core/colors.scad#module-material) Mod – Applies the corresponding color to a given material.
     - [`matColor()`](./_core/colors.scad#function-matcolor) Func – Returns the color corresponding to a given material.
     - [`matColorSpec()`](./_core/colors.scad#function-matcolorspec) Func – Returns the color corresponding to a given material with the transparency.
+    - [`apply_color()`](./_core/colors.scad#module-apply_color) Mod – Applies the $color special variable to geometry if defined.
     
 
-## 10. [constants.scad](./_core/constants.scad)
+## 12. [constants.scad](./_core/constants.scad)
 
 Architecture constants  
     - [`X`](./_core/constants.scad#constant-x) Const
     - [`Y`](./_core/constants.scad#constant-y) Const
     - [`Z`](./_core/constants.scad#constant-z) Const
+    - [`HORIZONTAL`](./_core/constants.scad#constant-horizontal) Const
+    - [`VERTICAL`](./_core/constants.scad#constant-vertical) Const
     - [`SIDES`](./_core/constants.scad#constant-sides) Const
     - [`INCH`](./_core/constants.scad#constant-inch) Const – A constant containing the  number of millimeters in an inch. `25.4`
     - [`OFFSET`](./_core/constants.scad#constant-offset) Const
@@ -186,7 +213,9 @@ Architecture constants
     - [`EPSILON`](./_core/constants.scad#constant-epsilon) Const – A tiny value to compare floating point values.  `1e-9`
     - [`meters()`](./_core/constants.scad#function-meters) Func – Converts lengths from meters to millimeters.
     - [`millimeters()`](./_core/constants.scad#function-millimeters) Func – Converts lengths from meters to millimeters.
+    - [`mm2_to_m2()`](./_core/constants.scad#function-mm2_to_m2) Func – Converts an area from square millimeters to square meters.
     - [`mm3_to_m3()`](./_core/constants.scad#function-mm3_to_m3) Func – Converts volume from cubic millimeters to cubic meters.
+    - [`GRAVITY`](./_core/constants.scad#constant-gravity) Const
     - [`RENDER_SIMPLIFIED`](./_core/constants.scad#constant-render_simplified) Const
     - [`RENDER_STANDARD`](./_core/constants.scad#constant-render_standard) Const
     - [`RENDER_DETAILED`](./_core/constants.scad#constant-render_detailed) Const
@@ -194,16 +223,17 @@ Architecture constants
     - [`VIEW_PLAN`](./_core/constants.scad#constant-view_plan) Const
     - [`VIEW_ELEVATION`](./_core/constants.scad#constant-view_elevation) Const
     - [`rendering()`](./_core/constants.scad#function-rendering) Func – Returns the current rendering detail level.
+    - [`corners()`](./_core/constants.scad#function-corners) Func – Returns the four corner anchors of a specified face.
     
 
-## 11. [currency.scad](./_core/currency.scad)
+## 13. [currency.scad](./_core/currency.scad)
 
 Currency utilities  
     - [`add_thousands_separators()`](./_core/currency.scad#function-add_thousands_separators) Func – Adds thousands separators to an integer string.
     - [`split_by_decimal()`](./_core/currency.scad#function-split_by_decimal) Func – Splits a string into integer and decimal parts.
     
 
-## 12. [curves.scad](./_core/curves.scad)
+## 14. [curves.scad](./_core/curves.scad)
 
 Curves  
     - [`sineWave()`](./_core/curves.scad#function-sinewave) Func – Generates a 2D path for a sinusoidal wave.
@@ -215,13 +245,13 @@ Curves
     - [`generalized_clothoid()`](./_core/curves.scad#function-generalized_clothoid) Func – Generates a 2D path for a generalized clothoid curve.
     
 
-## 13. [distribute.scad](./_core/distribute.scad)
+## 15. [distribute.scad](./_core/distribute.scad)
 
 Architecture, Distribute  
     - [`segmentsCrossing`](./_core/distribute.scad#function-segmentscrossing) Func – Generates line segments intersecting a 2D polygon at regular intervals.
     
 
-## 14. [geometry.scad](./_core/geometry.scad)
+## 16. [geometry.scad](./_core/geometry.scad)
 
 Geometry,3D,2D  
     - [`centerPath()`](./_core/geometry.scad#function-centerpath) Func – Centers a 2D or 3D path around the origin.
@@ -239,16 +269,17 @@ Geometry,3D,2D
     - [`isPoint()`](./_core/geometry.scad#function-ispoint) Func – Checks if a value is a valid 2D point.
     
 
-## 15. [math.scad](./_core/math.scad)
+## 17. [math.scad](./_core/math.scad)
 
 Math library  
     - [`decRound()`](./_core/math.scad#function-decround) Func – Rounds a number to a specified number of decimal places using a pre-adjustment step.
     - [`adjustValue()`](./_core/math.scad#function-adjustvalue) Func – Slightly adjusts a value away from zero using EPSILON.
     - [`evenOddSign()`](./_core/math.scad#function-evenoddsign) Func – Returns -1 for odd numbers and +1 for even numbers.
     - [`bipolar()`](./_core/math.scad#function-bipolar) Func – Maps a boolean to a bipolar numeric value (true to 1, false to -1).
+    - [`clamp()`](./_core/math.scad#function-clamp) Func – Clamps a value to a specified range.
     
 
-## 16. [metadata.scad](./_core/metadata.scad)
+## 18. [metadata.scad](./_core/metadata.scad)
 
 Architecture, Metadata  
 - [Constants](./_core/metadata.scad#section-constants)  
@@ -262,7 +293,7 @@ Architecture, Metadata
     - [`printData()`](./_core/metadata.scad#module-printdata) Mod – Prints a formatted data block.
     
 
-## 17. [strings.scad](./_core/strings.scad)
+## 19. [strings.scad](./_core/strings.scad)
 
 String utilities  
     - [`CR`](./_core/strings.scad#constant-cr) Const
@@ -286,7 +317,7 @@ String utilities
     - [`formatWeight()`](./_core/strings.scad#function-formatweight) Func – Formats a weight in kilograms or tons with appropriate units.
     
 
-## 18. [utils.scad](./_core/utils.scad)
+## 20. [utils.scad](./_core/utils.scad)
 
 Architecture, Clearing zone  
     - [`extrude()`](./_core/utils.scad#module-extrude) Mod – Extrudes a 2D path along a specified BOSL2 direction.
@@ -298,7 +329,7 @@ Architecture, Clearing zone
     - [`miterCut()`](./_core/utils.scad#module-mitercut) Mod – Creates a miter cut for profiles,tubes or any geometry using BOSL2 attach
     
 
-## 19. [\_common.scad](./_materials/_common.scad)
+## 21. [\_common.scad](./_materials/_common.scad)
 
 Material specs constants  
     - [`MATERIAL_DENSITY`](./_materials/_common.scad#constant-material_density) Const
@@ -309,13 +340,13 @@ Material specs constants
     - [`MATERIAL_DESCRIPTION`](./_materials/_common.scad#constant-material_description) Const
     
 
-## 20. [masonry.scad](./_materials/masonry.scad)
+## 22. [masonry.scad](./_materials/masonry.scad)
 
 Material specs  
     - [`masonrySpecs()`](./_materials/masonry.scad#function-masonryspecs) Func – Retrieves masonry specifications by name and property.
     
 
-## 21. [metal.scad](./_materials/metal.scad)
+## 23. [metal.scad](./_materials/metal.scad)
 
 Architecture, Metal  
     - [`hssProfile()`](./_materials/metal.scad#function-hssprofile) Func – Generates a 2D path for a hollow structural section (HSS) profile.
@@ -328,7 +359,7 @@ Architecture, Metal
     - [`resolveAnchor()`](./_materials/metal.scad#function-resolveanchor) Func – Converts named or numeric anchors to 2D/3D vectors.
     
 
-## 22. [wood.scad](./_materials/wood.scad)
+## 24. [wood.scad](./_materials/wood.scad)
 
 Material specs  
     - [`woodSpecs()`](./_materials/wood.scad#function-woodspecs) Func – Retrieves wood specifications by name and property.

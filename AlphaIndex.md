@@ -10,6 +10,7 @@ An index of Functions, Modules, and Constants by name.
 - [`adjustValue()`](./_core/math.scad#function-adjustvalue) Func – Slightly adjusts a value away from zero using EPSILON.
 - [`after()`](./_core/strings.scad#function-after) Func
 - [`anchorInfo()`](./_core/utils.scad#function-anchorinfo) Func – Retrieves a property or sub-property from $attach\_anchor.
+- [`apply_color()`](./_core/colors.scad#module-apply_color) Mod – Applies the $color special variable to geometry if defined.
 - [`arc()`](./_core/2D.scad#module-arc) Mod – Creates a 2D arc with specified radius, thickness, and angle range.
 - [`ascii_code()`](./_core/strings.scad#function-ascii_code) Func
 - [`attachWalls()`](./space.scad#module-attachwalls) Mod – Attaches geometry to walls of a space defined by the space module.
@@ -30,9 +31,11 @@ An index of Functions, Modules, and Constants by name.
 - [`channelProfile()`](./_materials/metal.scad#function-channelprofile) Func – Generates a 2D path for a C-shaped channel profile.
 - [`circleArea()`](./_core/geometry.scad#function-circlearea) Func – Computes circle area using  radius or diameter
 - [`cladding()`](./wood-structure.scad#module-cladding) Mod – Generates a cladding structure with battens and blades.
+- [`clamp()`](./_core/math.scad#function-clamp) Func – Clamps a value to a specified range.
 - [`CLEARANCE`](./_core/constants.scad#constant-clearance) Const
 - [`clothoid()`](./_core/curves.scad#function-clothoid) Func – Generates a point on a clothoid (Euler spiral) curve.
 - [`cornerProfile()`](./_materials/metal.scad#function-cornerprofile) Func – Generates a 2D path for an L-shaped corner (angle) profile with optional rounding.
+- [`corners()`](./_core/constants.scad#function-corners) Func – Returns the four corner anchors of a specified face.
 - [`CR`](./_core/strings.scad#constant-cr) Const
 - [`curtain()`](./furniture.scad#module-curtain) Mod – Creates a 3D curtain with configurable draping and folds
 
@@ -72,12 +75,14 @@ An index of Functions, Modules, and Constants by name.
 - [`generalized_clothoid()`](./_core/curves.scad#function-generalized_clothoid) Func – Generates a 2D path for a generalized clothoid curve.
 - [`goldenRectangle()`](./_core/2D.scad#module-goldenrectangle) Mod – Creates a golden rectangle with an inscribed Fibonacci spiral.
 - [`graduatedWall()`](./space.scad#module-graduatedwall) Mod – Creates a wall with alternating colored segments.
+- [`GRAVITY`](./_core/constants.scad#constant-gravity) Const
 
 ## H
 
 - [`hasSpaceParent()`](./space.scad#function-hasspaceparent) Func – Checks if the space module is a direct parent in the call stack.
 - [`hippedRoof()`](./roof.scad#module-hippedroof) Mod – Creates a hipped roof structure with adjustable dimensions and pitch.
 - [`hipsBeam()`](./roof.scad#module-hipsbeam) Mod – Places rafters along hip edges of a roof structure.
+- [`HORIZONTAL`](./_core/constants.scad#constant-horizontal) Const
 - [`hssProfile()`](./_materials/metal.scad#function-hssprofile) Func – Generates a 2D path for a hollow structural section (HSS) profile.
 
 ## I
@@ -86,10 +91,16 @@ An index of Functions, Modules, and Constants by name.
 - [`INCH`](./_core/constants.scad#constant-inch) Const – A constant containing the  number of millimeters in an inch. `25.4`
 - [`index_of()`](./_core/strings.scad#function-index_of) Func – Finds the first occurrence of a pattern in a string.
 - [`info()`](./_core/metadata.scad#module-info) Mod – Displays formatted metadata information.
-- [`is_sheet_oriented_best()`](./_core/2D.scad#function-is_sheet_oriented_best) Func – Determines if the sheet orientation minimizes waste.
+- [`is_between()`](./_core/assert.scad#function-is_between) Func – Checks if a value is within a specified range.
+- [`is_dim_pair()`](./_core/assert.scad#function-is_dim_pair) Func – Checks if an array represents a valid pair of dimensions.
+- [`is_greater_than()`](./_core/assert.scad#function-is_greater_than) Func – Checks if a value is greater than a threshold.
+- [`is_less_than()`](./_core/assert.scad#function-is_less_than) Func – Checks if a value is less than a threshold.
+- [`is_meters()`](./_core/assert.scad#function-is_meters) Func – Checks if a value is a positive number representing a plausible length in meters.
+- [`is_num_positive()`](./_core/assert.scad#function-is_num_positive) Func – Checks if a value is a positive number.
 - [`isLine()`](./_core/geometry.scad#function-isline) Func – Checks if a list represents a valid 2D line segment.
 - [`isLineIntersectsPolygon()`](./_core/geometry.scad#function-islineintersectspolygon) Func – Checks if a 2D line segment intersects a polygon.
 - [`isPoint()`](./_core/geometry.scad#function-ispoint) Func – Checks if a value is a valid 2D point.
+- [`isSheetOrientedBest()`](./_core/2D.scad#function-issheetorientedbest) Func – Determines if the sheet orientation minimizes waste.
 
 ## J
 
@@ -122,10 +133,12 @@ An index of Functions, Modules, and Constants by name.
 - [`midpoint()`](./_core/geometry.scad#function-midpoint) Func – Calculates the midpoint between two points.
 - [`millimeters()`](./_core/constants.scad#function-millimeters) Func – Converts lengths from meters to millimeters.
 - [`miterCut()`](./_core/utils.scad#module-mitercut) Mod – Creates a miter cut for profiles,tubes or any geometry using BOSL2 attach
+- [`mm2_to_m2()`](./_core/constants.scad#function-mm2_to_m2) Func – Converts an area from square millimeters to square meters.
 - [`mm3_to_m3()`](./_core/constants.scad#function-mm3_to_m3) Func – Converts volume from cubic millimeters to cubic meters.
 
 ## O
 
+- [`obliquePillar()`](./pillar.scad#module-obliquepillar) Mod – Creates an oblique pillar with customizable sections and tilt.
 - [`OFFSET`](./_core/constants.scad#constant-offset) Const
 
 ## P
@@ -137,6 +150,7 @@ An index of Functions, Modules, and Constants by name.
 - [`pipeProfile()`](./_materials/metal.scad#function-pipeprofile) Func – Generates a 2D path for a circular pipe profile.
 - [`placeFurniture()`](./furniture.scad#functionmodule-placefurniture) Func/Mod – Positions furniture at specified anchor points within a space
 - [`placeOpening()`](./space.scad#module-placeopening) Mod – Places openings (e.g., doors, windows) on space walls.
+- [`plank()`](./wood-structure.scad#module-plank) Mod – Creates a rounded cuboid plank with optional indexed text.
 - [`printData()`](./_core/metadata.scad#module-printdata) Mod – Prints a formatted data block.
 
 ## R
@@ -146,6 +160,7 @@ An index of Functions, Modules, and Constants by name.
 - [`radiusFromLineDistance()`](./_core/2D.scad#function-radiusfromlinedistance) Func – Computes the radius of a circle from a chord length and the sagitta (distance to the circle's perimeter).
 - [`rafter()`](./roof.scad#module-rafter) Mod – Creates a 3D rafter with optional pitched ends.
 - [`railProfile()`](./_materials/metal.scad#function-railprofile) Func – Generates a 2D path for a rail profile (T-shaped with wider head).
+- [`rectPillar()`](./pillar.scad#module-rectpillar) Mod – Creates a rectangular pillar with customizable section and material.
 - [`RENDER_DETAILED`](./_core/constants.scad#constant-render_detailed) Const
 - [`RENDER_SIMPLIFIED`](./_core/constants.scad#constant-render_simplified) Const
 - [`RENDER_STANDARD`](./_core/constants.scad#constant-render_standard) Const
@@ -164,7 +179,7 @@ An index of Functions, Modules, and Constants by name.
 - [`search_index()`](./_core/strings.scad#function-search_index) Func
 - [`segmentsCrossing`](./_core/distribute.scad#function-segmentscrossing) Func – Generates line segments intersecting a 2D polygon at regular intervals.
 - [`sheet_count()`](./_core/2D.scad#function-sheet_count) Func – Calculates the number of sheets needed to cover an area.
-- [`sheet_waste_area_by_axis()`](./_core/2D.scad#function-sheet_waste_area_by_axis) Func – Calculates the effective edge waste when covering an area with sheets.
+- [`sheetWasteAreaByAxis()`](./_core/2D.scad#function-sheetwasteareabyaxis) Func – Calculates the effective edge waste when covering an area with sheets.
 - [`shelf()`](./furniture.scad#module-shelf) Mod – Creates a parametric furniture
 - [`SIDES`](./_core/constants.scad#constant-sides) Const
 - [`sine_formula()`](./_core/curves.scad#function-sine_formula) Func – Calculates the y-value for a specific sine curve formula.
@@ -198,6 +213,7 @@ An index of Functions, Modules, and Constants by name.
 
 ## V
 
+- [`VERTICAL`](./_core/constants.scad#constant-vertical) Const
 - [`vesicaPiscis()`](./_core/2D.scad#module-vesicapiscis) Mod – Creates a 2D Vesica Piscis shape.
 - [`VIEW_3D`](./_core/constants.scad#constant-view_3d) Const
 - [`VIEW_ELEVATION`](./_core/constants.scad#constant-view_elevation) Const
@@ -209,6 +225,7 @@ An index of Functions, Modules, and Constants by name.
 - [`WALL_DEFAULT`](./space.scad#constant-wall_default) Const
 - [`wallAnchor()`](./space.scad#function-wallanchor) Func – Generates a wall anchor name.
 - [`wallGeometry()`](./space.scad#function-wallgeometry) Func – Generates 2D points for a wall's surface in a space.
+- [`woodSheathing()`](./wood-structure.scad#module-woodsheathing) Mod – Creates a wall sheathing with oriented panels and optional metadata.
 - [`woodSpecs()`](./_materials/wood.scad#function-woodspecs) Func – Retrieves wood specifications by name and property.
 
 ## X

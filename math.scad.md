@@ -12,6 +12,7 @@ To use, add the following lines to the beginning of your file:
 - [`adjustValue()`](#function-adjustvalue) – Slightly adjusts a value away from zero using EPSILON.
 - [`evenOddSign()`](#function-evenoddsign) – Returns -1 for odd numbers and +1 for even numbers.
 - [`bipolar()`](#function-bipolar) – Maps a boolean to a bipolar numeric value (true to 1, false to -1).
+- [`clamp()`](#function-clamp) – Clamps a value to a specified range.
 
 
 ### Function: decRound()
@@ -161,6 +162,37 @@ Transforms a boolean input into a bipolar output where `true` becomes `1` and
     value_false = bipolar(false); // Returns -1
 
 <br clear="all" /><br/>
+
+---
+
+### Function: clamp()
+
+**Synopsis:** Clamps a value to a specified range.
+
+**Topics:** [Validation](Topics#validation), [Numbers](Topics#numbers)
+
+**Usage:** 
+
+- result = clamp(value, min_val, max_val);
+
+**Description:** 
+
+Clamps the input value to the range [min_val, max_val], returning min_val if value is below
+the range, max_val if above, or value if within the range. Returns undef if any input is
+non-numeric or undef. Relies on BOSL2's is_num() for number validation. Ensures min_val
+does not exceed max_val.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`value`              | The value to clamp. No default.
+`min_val`            | The minimum value of the range. No default.
+`max_val`            | The maximum value of the range. No default.
+
+**Returns:** 
+
+Number or undef: The clamped value if inputs are valid, undef if any input is non-numeric or undef.
 
 ---
 

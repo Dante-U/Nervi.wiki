@@ -13,6 +13,8 @@ To use, add the following lines to the beginning of your file:
 - [`deck()`](#module-deck) – Creates a deck with evenly spaced planks in a specified direction.
 - [`cladding()`](#module-cladding) – Generates a cladding structure with battens and blades.
 - [`vPanels()`](#module-vpanels) – Creates a grid of V-shaped panels between horizontal beams.
+- [`woodSheathing()`](#module-woodsheathing) – Creates a wall sheathing with oriented panels and optional metadata.
+- [`plank()`](#module-plank) – Creates a rounded cuboid plank with optional indexed text.
 
 
 ### Module: studWallFrame()
@@ -39,6 +41,27 @@ wall length. Uses 2x4 lumber dimensions by default, with options for customizati
 `stud_spacing`       | Spacing between studs in mm [default: 406.4 mm (16")].
 `stud_size`          | Stud dimensions [width, depth] in mm [default: [38.1, 88.9] (2x4)].
 `plate_size`         | Plate dimensions [width, depth] in mm [default: [38.1, 88.9] (2x4)].
+
+**Example 1:** 
+
+<img align="left" alt="studWallFrame() Example 1" src="images/wood-structure/studwallframe.png" width="320" height="240">
+
+    include <wood-structure.scad>
+    studWallFrame(l=4, h=2.438, stud_spacing=16*INCH);
+
+<br clear="all" /><br/>
+
+**Example 2:** Wood framed attached to space wall
+
+<img align="left" alt="studWallFrame() Example 2" src="images/wood-structure/studwallframe_2.png" width="320" height="240">
+
+    include <wood-structure.scad>
+    include <space.scad>
+    space (3,1,2,debug=true)
+       attachWalls([FWD],placement="outside")
+           studWallFrame();
+
+<br clear="all" /><br/>
 
 ---
 
@@ -218,21 +241,15 @@ efficient copying and positioning.
 
 **Example 1:** Space with front cladding
 
-<img align="left" alt="cladding() Example 1" src="images/wood-structure/cladding.png" width="320" height="240">
+<img align="left" alt="cladding() Example 1" src="images/wood-structure/cladding.png" width="800" height="600">
+
+<br clear="all" />
 
     include <wood-structure.scad>
     include <space.scad>
     space(3,2,2.4,debug=true)
     	attachWalls([FWD],placement="outside")
           cladding();
-    include <space.scad>
-    space(3,1,2.4,debug=true)
-       attachWalls([FWD])
-          studWallFrame()
-             attach(CENTER)
-                cladding();
-
-<br clear="all" /><br/>
 
 ---
 
@@ -240,7 +257,7 @@ efficient copying and positioning.
 
 **Synopsis:** Creates a grid of V-shaped panels between horizontal beams.
 
-**Topics:** [Structures](Topics#structures), [Patterns](Topics#patterns)
+**Topics:** [Structures](Topics#structures), [Patterns](Topics#patterns), [Decorative](Topics#decorative)
 
 **Description:** 
 
@@ -263,6 +280,163 @@ The structure is customizable in size, grid density, and material.
 `anchor`             | Anchor point for positioning. [default: BOT]
 `orient`             | Orientation of the structure. [default: UP]
 `spin`               | Rotation around the orientation axis. [default: 0]
+
+**Example 1:** 
+
+<img align="left" alt="vPanels() Example 1" src="images/wood-structure/vpanels.png" width="320" height="240">
+
+    include <wood-structure.scad>
+    vPanels(l=6, h=4, grid=[5,3]);
+
+<br clear="all" /><br/>
+
+---
+
+### Module: woodSheathing()
+
+**Synopsis:** Creates a wall sheathing with oriented panels and optional metadata.
+
+**Topics:** [Geometry](Topics#geometry), [Construction](Topics#construction), [Costing](Topics#costing)
+
+**See Also:** [plank()](#module-plank), [isSheetOrientedBest()](./_core/2D.scad#function-issheetorientedbest)
+
+**Usage:** 
+
+- woodSheathing([l], [h], [wall], [panel=[2440,1220]], [thickness=18], [direction=LEFT], [material="OSB"], [info=false], [square_price], [unit_price], [anchor=BOT], [numbering=true], [indexed=false], [orient], [spin]);
+
+**Description:** 
+
+Generates a wall sheathing composed of oriented panels (e.g., 4x8 ft) arranged to cover a wall of
+specified length and height. Panels are created using the plank module, with optional numbering or
+indexing. The material color is applied via apply_color, falling back to $color or the default color.
+Supports metadata output (e.g., cost, volume, weight) if info is true. Length, height, and thickness
+default to $wall_length, $wall_height, and $plank_thickness if defined. All dimensions must be positive
+numbers, and panel must be a valid [width, height] pair. Spacing between panels is configurable.
+Orientation of panels is optimized to reduce material waste
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`l`                  | Wall length (meters). Default: $wall_length or 2.440
+`h`                  | Wall height (meters). Default: $wall_height or 1.220
+`wall`               | Wall identifier or spacing. Default: $space_wall or 0
+`panel`              | Panel dimensions [width, height] (mm). Default: [2440, 1220] (8x4 ft)
+`thickness`          | Panel thickness (mm). Default: 18
+`direction`          | Panel orientation direction (e.g., LEFT). Default: LEFT
+`material`           | Material or color name (e.g., "OSB"). Default: "OSB"
+`info`               | If true, outputs metadata (cost, volume, etc.). Default: false
+`square_price`       | Price per square meter ($/m²). Default: undef
+`unit_price`         | Price per panel ($/unit). Default: undef
+`anchor`             | Anchor point for positioning. Default: BOT
+`numbering`          | If true, numbers panels sequentially. Default: true
+`indexed`            | If true, uses unique indices for panels. Default: false
+`orient`             | Orientation of the sheathing. Default: undef
+`spin`               | Rotation of the sheathing. Default: undef
+
+**Example 1:** Sheathing with indexed panels
+
+<img align="left" alt="woodSheathing() Example 1" src="images/wood-structure/woodsheathing.png" width="320" height="240">
+
+    include <wood-structure.scad>
+    woodSheathing(l=3, h=2, indexed=true);
+
+<br clear="all" /><br/>
+
+**Example 2:** Plywood with panels of 1x1m
+
+<img align="left" alt="woodSheathing() Example 2" src="images/wood-structure/woodsheathing_2.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <wood-structure.scad>
+    woodSheathing(l=2, h=1.220,panel=[1000,1000], material="Plywood");
+
+**Example 3:** Sheathing with metadata output
+
+<img align="left" alt="woodSheathing() Example 3" src="images/wood-structure/woodsheathing_3.png" width="320" height="240">
+
+    include <wood-structure.scad>
+    woodSheathing(l=2, h=1.5, info=true);
+
+<br clear="all" /><br/>
+
+---
+
+### Module: plank()
+
+**Synopsis:** Creates a rounded cuboid plank with optional indexed text.
+
+**Topics:** [Geometry](Topics#geometry), [Text](Topics#text), [Construction](Topics#construction)
+
+**Usage:** 
+
+- plank(length, width, thickness, [index], [rounding=5], [material], [textSize], [textDepth=1], [textColor="White"]);
+
+**Description:** 
+
+Generates a cuboid plank with specified dimensions and optional rounded edges, using BOSL2's cuboid().
+If index is provided, centered text is extruded on the top face. The plank's color is set by
+the material parameter, falling back to $color or the default color. Text color is set by textColor.
+Dimensions default to special variables $plank_length, $plank_width, $plank_thickness, and
+$plank_rounding if not provided. All dimensions must be positive numbers, and rounding must be
+non-negative and smaller than half the smallest dimension. If textSize is not provided, it defaults
+to 0.75 * width.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`length`             | The length of the plank (x-axis). Default: $plank_length or 100
+`width`              | The width of the plank (y-axis). Default: $plank_width or 20
+`thickness`          | The thickness of the plank (z-axis). Default: $plank_thickness or 10
+`index`              | The index number or string to display as text. Default: undef (no text)
+`rounding`           | The radius for edge rounding. Default: $ JHplank_rounding or 5
+`material`           | The color or material name for the plank (e.g., "Wood"). Default: undef (uses $color or default)
+`textSize`           | The size of the text. Default: 0.75 * width
+`textDepth`          | The extrusion depth of the text. Default: 1
+`textColor`          | The color of the text. Default: "White"
+
+**Example 1:** 
+
+<img align="left" alt="plank() Example 1" src="images/wood-structure/plank.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <wood-structure.scad>
+    plank(100, 20, 10, index=1);  // Plank with rounded edges and text "1"
+
+**Example 2:** 
+
+<img align="left" alt="plank() Example 2" src="images/wood-structure/plank_2.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <wood-structure.scad>
+    $color = "Blue";
+    plank(80, 15, 8, material="Wood", index="A");  // Wood-colored plank with text "A"
+
+**Example 3:** 
+
+<img align="left" alt="plank() Example 3" src="images/wood-structure/plank_3.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <wood-structure.scad>
+    plank(60, 10, 5, rounding=0);  // Plank without rounding or text
+
+**Example 4:** Using scope variables
+
+<img align="left" alt="plank() Example 4" src="images/wood-structure/plank_4.png" width="320" height="240">
+
+    include <wood-structure.scad>
+    $plank_length 	= 1000;
+    $plank_width 	= 200;
+    $plank_thickness = 29;
+    $plank_rounding = 2;
+    plank();
+
+<br clear="all" /><br/>
 
 ---
 
