@@ -5,18 +5,18 @@
 ### Section: 
 
 Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
-><code>[slab](./space.scad#module-slab)(length, width, wall, thickness, material, unit\_price, anchor, spin, info, ifc\_guid);</code>  
+><code>[space](./space.scad#module-space)(l, w, h, wall,[except], [wall\_material], [debug], [spin], [info], [name]);</code>  
 
 
 ## LibFile: roof.scad
 
 ### Section: 
 
-><code>[gableRoof](./roof.scad#module-gableroof)(pitch=45, axis=RIGHT) cuboid([10, 10, 5]);</code>  
+><code>[gableRoof](./roof.scad#module-gableroof)(pitch,axis,l,w,h,wall,thickness);</code>  
 
-><code>[roofCut](./roof.scad#module-roofcut)(angle=30, rot\_axis=RIGHT) cuboid([10, 10, 10]);</code>  
+><code>[roofCut](./roof.scad#module-roofcut)(angle,rot\_axis,rot\_anchor,axis,[height\_cut]);</code>  
 
-><code>[hippedRoof](./roof.scad#module-hippedroof)( pitch );</code>  
+><code>[hippedRoof](./roof.scad#module-hippedroof)(pitch, l, w, h, wall, extension, debug, anchor, spin, orient);</code>  
 
 
 ## LibFile: wood-structure.scad
@@ -27,9 +27,17 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 
 ><code>[deck](./wood-structure.scad#module-deck)(l=1, w=1.5, section=[100, 10], gap=10, dir=BACK);</code>  
 
+><code>[vPanels](./wood-structure.scad#module-vpanels)( l, h, beam\_section, cross\_section, grid );</code>  
+
 ><code>[woodSheathing](./wood-structure.scad#module-woodsheathing)([l], [h], [wall], [panel=[2440,1220]], [thickness=18], [direction=LEFT], [material="OSB"], [info=false], [square\_price], [unit\_price], [anchor=BOT], [numbering=true], [indexed=false], [orient], [spin]);</code>  
 
-><code>[plank](./wood-structure.scad#module-plank)(length, width, thickness, [index], [rounding=5], [material], [textSize], [textDepth=1], [textColor="White"]);</code>  
+><code>[plank](./wood-structure.scad#module-plank)(length, width, thickness, index, rounding, material, textSize, textDepth, textColor, info, anchor, spin, orient);</code>  
+
+><code>[rectPillar](./wood-structure.scad#module-rectpillar)(l,section);</code>  
+
+><code>[pillar](./wood-structure.scad#module-pillar)(l, section, diameter, path, material, linear\_price, volume\_price, rounding, info, anchor, spin);</code>  
+
+><code>[obliquePillar](./wood-structure.scad#module-obliquepillar)(l, section1,section2,angle,offset);</code>  
 
 
 ## LibFile: metal-structure.scad
@@ -46,6 +54,13 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 ><code>[television](./electronic.scad#module-television)(size, height, anchor, spin, orient, info, ifc\_guid);</code>  
 
 
+## LibFile: equipment.scad
+
+### Section: 
+
+><code>[waterTank](./equipment.scad#module-watertank)(d, h, capacity, material, unit\_price, weight, anchor, spin, info);</code>  
+
+
 ## LibFile: furniture.scad
 
 ### Section: 
@@ -54,13 +69,21 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 ><code>[placeFurniture](./furniture.scad#functionmodule-placefurniture)(anchors, inset, debug, info ) { children(); }</code>  
 
 
-## LibFile: pillar.scad
+## LibFile: masonry-structure.scad
 
 ### Section: 
 
-><code>[rectPillar](./pillar.scad#module-rectpillar)(l,section);</code>  
+><code>[slab](./masonry-structure.scad#module-slab)(length, width, wall, thickness, material, unit\_price, anchor, spin, info, ifc\_guid);</code>  
 
-><code>[obliquePillar](./pillar.scad#module-obliquepillar)(l, section1,section2,angle,offset);</code>  
+><code>footingStrip(length, width, thickness, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
+
+><code>[footingPad](./masonry-structure.scad#module-footingpad)(length, width, thickness, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
+
+><code>[footingPileCap](./masonry-structure.scad#module-footingpilecap)(length, width, thickness, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
+
+><code>[footingCaisson](./masonry-structure.scad#module-footingcaisson)(diam, depth, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
+
+><code>[pile](./masonry-structure.scad#module-pile)(diam, depth, type, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
 
 
 ## LibFile: 2D.scad
@@ -69,8 +92,7 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 
 ><code>[arc](./_core/2D.scad#module-arc)(radius=50, thickness=10, start\_angle=0, end\_angle=180);</code>  
 
-><code>[goldenRectangle](./_core/2D.scad#module-goldenrectangle)(max\_width=100);</code>  
-><code>[goldenRectangle](./_core/2D.scad#module-goldenrectangle)(max\_height=80, center=true);</code>  
+><code>[goldenRectangle](./_core/2D.scad#module-goldenrectangle)(max\_width, max\_height,[center],[spiral\_thickness],[rect\_thickness],[anchor],[spin]);</code>  
 
 ><code>[vesicaPiscis](./_core/2D.scad#module-vesicapiscis)(r);</code>  
 
@@ -100,10 +122,16 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 
 ><code>result = [is\_dim\_pair](./_core/assert.scad#function-is_dim_pair)(dims);</code>  
 
+><code>result = [isLine](./_core/assert.scad#function-isline)(path);</code>  
+
+><code>result = [isPoint](./_core/assert.scad#function-ispoint)(pt); // 2D or 3D point return true</code>  
+
 
 ## LibFile: colors.scad
 
 ### Section: 
+
+><code>spec = [matColorSpec](./_core/colors.scad#function-matcolorspec)(material, fallBack);</code>  
 
 ><code>[apply\_color](./_core/colors.scad#module-apply_color)() { &lt;geometry&gt; }</code>  
 
@@ -150,6 +178,13 @@ Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad
 ><code>result = [clamp](./_core/math.scad#function-clamp)(value, min\_val, max\_val);</code>  
 
 
+## LibFile: metadata.scad
+
+### Section: Constants
+
+><code>result = [parseMetricUnit](./_core/metadata.scad#function-parsemetricunit)(str);</code>  
+
+
 ## LibFile: strings.scad
 
 ### Section: 
@@ -162,9 +197,13 @@ Constants: [`CR`](./_core/strings.scad#constant-cr)
 
 ### Section: 
 
+><code>[extrude](./_core/utils.scad#module-extrude)(length,[dir],[path],[center]);</code>  
+
 ><code>[unMutable](./_core/utils.scad#functionmodule-unmutable)() { ...  };</code>  &nbsp; &nbsp; <code>if ([unMutable](./_core/utils.scad#functionmodule-unmutable)) { ...};</code>  
 
 ><code>parent\_geometry() [stack](./_core/utils.scad#module-stack)() child\_geometry();</code>  
+
+><code>[alignWith](./_core/utils.scad#module-alignwith)( segment, twist ) { ...  };</code>  
 
 
 ## LibFile: \_common.scad

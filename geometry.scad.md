@@ -18,8 +18,6 @@ To use, add the following lines to the beginning of your file:
 - [`lineIntersection()`](#function-lineintersection) – Computes the intersection point of two 2D line segments.
 - [`linePolygonIntersection()`](#function-linepolygonintersection) – Finds all intersection points between a 2D line segment and a polygon.
 - [`isLineIntersectsPolygon()`](#function-islineintersectspolygon) – Checks if a 2D line segment intersects a polygon.
-- [`isLine()`](#function-isline) – Checks if a list represents a valid 2D line segment.
-- [`isPoint()`](#function-ispoint) – Checks if a value is a valid 2D point.
 
 
 ### Function: centerPath()
@@ -321,43 +319,6 @@ otherwise. Optimized to stop checking after the first intersection is found.
 `line`               | Line segment as a list of two 2D points.
 `path`               | List of 2D points defining a closed polygon.
 `eps`                | Tolerance for point comparison in intersection checks [default: 1e-6].
-
----
-
-### Function: isLine()
-
-**Synopsis:** Checks if a list represents a valid 2D line segment.
-
-**Topics:** [Geometry](Topics#geometry), [Validation](Topics#validation)
-
-**Description:** 
-
-Determines if the input is a valid 2D line segment, defined as a list of exactly two distinct points,
-where each point is a valid 2D point (checked via isValidPoint).
-
-**Arguments:** 
-
-<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
--------------------- | ------------
-`l`                  | List representing a line segment, expected to contain two 2D points ([x1, y1], [x2, y2]).
-
----
-
-### Function: isPoint()
-
-**Synopsis:** Checks if a value is a valid 2D point.
-
-**Topics:** [Geometry](Topics#geometry), [Validation](Topics#validation)
-
-**Description:** 
-
-Determines if the input is a valid 2D point, defined as a list of exactly two numeric coordinates [x, y].
-
-**Arguments:** 
-
-<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
--------------------- | ------------
-`pt`                 | Value to check, expected to be a list of two numbers representing a 2D point.
 
 ---
 

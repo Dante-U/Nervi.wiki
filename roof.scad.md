@@ -24,7 +24,7 @@ To use, add the following lines to the beginning of your file:
 
 **Usage:** 
 
-- gableRoof(pitch=45, axis=RIGHT) cuboid([10, 10, 5]);
+- gableRoof(pitch,axis,l,w,h,wall,thickness);
 
 **Description:** 
 
@@ -88,7 +88,7 @@ along the X or Y axis with a specified pitch angle.
 
 **Usage:** 
 
-- roofCut(angle=30, rot_axis=RIGHT) cuboid([10, 10, 10]);
+- roofCut(angle,rot_axis,rot_anchor,axis,[height_cut]);
 
 **Description:** 
 
@@ -165,27 +165,36 @@ ensuring flexibility in architectural designs.
 
 **Usage:** 
 
-- hippedRoof( pitch );
+- hippedRoof(pitch, l, w, h, wall, extension, debug, anchor, spin, orient);
 
 **Description:** 
 
-Generates a hipped roof by forming a prismoid with four sloping faces.
-The module uses global variables ($space_length, $space_width, $space_height, $space_wall)
-for defaults, supporting flexible architectural prototyping.
+Generates a hipped roof with four sloping faces, formed as a prismoid. Supports global variables
+($space_length, $space_width, $space_height, $space_wall) for defaults. Named anchors allow
+attachment to slopes (front-slope, back-slope, left-slope, right-slope) and standard positions
+(CENTER, TOP, BOTTOM, etc.). Stores metadata in $meta for BIM integration, mapping to IfcRoof
+with PredefinedType=HIP_ROOF.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`pitch`              | Roof pitch angle in degrees [default: 30].
-`l`                  | Length of the roof base [default: $space_length].
-`w`                  | Width of the roof base [default: $space_width].
-`h`                  | Height of the base structure [default: $space_height].
-`wall`               | Wall thickness [default: $space_wall].
-`debug`              | Enable debug mode for visualization [default: false].
-`anchor`             | Anchor point for attachment [default: BOT].
-`spin`               | Spin angle for orientation [default: 0].
-`orient`             | Orientation direction [default: UP].
+`pitch`              | Roof pitch angle in degrees (default: 30).
+`l`                  | Length of the roof base in meters (default: $space_length).
+`w`                  | Width of the roof base in meters (default: $space_width).
+`h`                  | Height of the base structure in meters (default: $space_height).
+`wall`               | Wall thickness in mm (default: $space_wall).
+`extension`          | Overhang extension in mm (default: 0).
+`debug`              | Enable debug mode for wireframe visualization (default: false).
+`anchor`             | Anchor point for attachment (default: BOTTOM).
+`spin`               | Spin angle for orientation in degrees (default: 0).
+`orient`             | Orientation direction (default: UP).
+
+**Side Effects:** 
+
+- $roof_type = Set to "hipped".
+- $roof_pitch = Set to pitch value.
+- $roof_edges = Stores ridge and hip edges for external use.
 
 **Example 1:** 
 
@@ -194,7 +203,19 @@ for defaults, supporting flexible architectural prototyping.
     include <roof.scad>
     include <space.scad>
     space(3,2,2.4,200,debug=true)
-       attach(TOP)
+       attach(TOP) highlight()
+          hippedRoof(pitch=30, debug=true);
+
+<br clear="all" /><br/>
+
+**Example 2:** Attach to a named anchor
+
+<img align="left" alt="hippedRoof() Example 2" src="images/roof/hippedroof_2.png" width="320" height="240">
+
+    include <roof.scad>
+    include <space.scad>
+    space(3,2,2.4,200,debug=true)
+       attach(TOP) highlight_this()
           hippedRoof(pitch=30, debug=true)
                 attach("front-slope")
                     cuboid([500,500,800],anchor=BOT);
@@ -286,6 +307,25 @@ architectural designs with customizable rafter placement and cost estimation.
 `dir`                | Direction of rafter alignment: VERTICAL or HORIZONTAL [default: VERTICAL].
 `info`               | If true, computes and stores metadata in $meta [default: true].
 `unit_price`         | Cost per linear meter of rafter [default: 100].
+
+**Example 1:** 
+
+<img align="left" alt="roofFrame() Example 1" src="images/roof/roofframe.png" width="800" height="600">
+
+<br clear="all" />
+
+    include <roof.scad>
+    include <space.scad>
+    space(2,3,2,200,debug=true)
+       attach(TOP)
+          hippedRoof(pitch=30, extension=400, debug=false) {
+               attach("front-slope")	roofFrame();
+               attach("back-slope"	) 	roofFrame();
+               attach("left-slope"	) 	roofFrame();
+               attach("right-slope") 	roofFrame();
+               ridgeBeam();
+               hipsBeam();
+          }
 
 ---
 

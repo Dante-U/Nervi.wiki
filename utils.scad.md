@@ -15,6 +15,7 @@ To use, add the following lines to the beginning of your file:
 - [`anchorInfo()`](#function-anchorinfo) – Retrieves a property or sub-property from $attach\_anchor.
 - [`stack()`](#module-stack) – Stacks a child geometry on top of a parent, centered in x-y.
 - [`miterCut()`](#module-mitercut) – Creates a miter cut for profiles,tubes or any geometry using BOSL2 attach
+- [`alignWith`](#module-alignwith) – Aligns child geometry along a line segment between two 3D points.
 
 
 ### Module: extrude()
@@ -22,6 +23,10 @@ To use, add the following lines to the beginning of your file:
 **Synopsis:** Extrudes a 2D path along a specified BOSL2 direction.
 
 **Topics:** [Geometry](Topics#geometry), [Extrusion](Topics#extrusion)
+
+**Usage:** 
+
+- extrude(length,[dir],[path],[center]);
 
 **Description:** 
 
@@ -37,6 +42,29 @@ The module aligns the 2D path appropriately based on the direction and performs 
 `dir`                | BOSL2 direction vector (e.g., RIGHT, LEFT, FWD, BACK, UP, DOWN). Default: UP.
 `path`               | Optional 2D path (list of [x, y] points). If not provided, the children() geometry is used.
 `center`             | Center the geometry Default : false
+
+**Example 1:** 
+
+<img align="left" alt="extrude() Example 1" src="images/utils/extrude.png" width="320" height="240">
+
+    include <_core/utils.scad>
+    path 		= square([10, 5], center=true);
+    extrude(length=20, dir=RIGHT, path=path);
+    // Extrudes a 10x5 square 20 mm along the X-axis
+
+<br clear="all" /><br/>
+
+**Example 2:** 
+
+<img align="left" alt="extrude() Example 2" src="images/utils/extrude_2.png" width="320" height="240">
+
+    include <_core/utils.scad>
+    extrude(length=15, dir=FWD) {
+      circle(r=5, $fn=32);
+    }
+    // Extrudes a circle 15 mm along the negative Y-axis
+
+<br clear="all" /><br/>
 
 ---
 
@@ -310,6 +338,59 @@ Positive angle start the cut from the bottom while negative start by the top
 
     include <_core/utils.scad>
     diff() cuboid([20,80,50]) attach(BACK) miterCut([20,50],angle=-20);
+
+<br clear="all" /><br/>
+
+---
+
+### Module: alignWith
+
+**Synopsis:** Aligns child geometry along a line segment between two 3D points.
+
+**Topics:** [Transformations](Topics#transformations), [Geometry](Topics#geometry), [Alignment](Topics#alignment)
+
+**Usage:** 
+
+- alignWith( segment, twist ) { ...  };
+
+**Description:** 
+
+Positions and orients child geometry along the line from p1 to p2, with the
+geometry’s local X-axis aligned to the line direction. The length of the line
+is stored in $align_length for use by children (e.g., to set a cuboid’s length).
+The twist parameter controls the cross-section’s orientation:
+- twist=true: Applies minimal rotation, which may result in arbitrary rotation
+  of the Y-Z plane (twist).
+- twist=false: Orients the local Z-axis toward the global up direction [0,0,1],
+  preventing twist in the cross-section.
+The module translates the geometry to p1, ensuring the start of the line is at
+the geometry’s local origin (e.g., LEFT anchor for cuboids).
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`p1`                 | Starting point of the line segment [x, y, z].
+`p2`                 | Ending point of the line segment [x, y, z].
+`twist`              | Boolean to allow cross-section twist [default: false].
+
+**Example 1:** 
+
+<img align="left" alt="alignWith Example 1" src="images/utils/alignwith.png" width="320" height="240">
+
+    include <_core/utils.scad>
+    alignWith([[0,0,0], [10,5,5]], twist=false)
+        cuboid([$align_length, 2, 3], anchor=LEFT);
+
+<br clear="all" /><br/>
+
+**Example 2:** 
+
+<img align="left" alt="alignWith Example 2" src="images/utils/alignwith_2.png" width="320" height="240">
+
+    include <_core/utils.scad>
+    alignWith([[0,0,0], [0,10,0]], twist=true)
+        cylinder(h=$align_length, r=1);
 
 <br clear="all" /><br/>
 

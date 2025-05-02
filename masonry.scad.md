@@ -41,8 +41,8 @@ If property is not defined, returns the complete specification structure for the
 **Example 1:** 
 
     include <_materials/masonry.scad>
-    brick_density = woodSpecs("Brick", MATERIAL_DENSITY);
-    brick_specs = woodSpecs("Brick");
+    brick_density = masonrySpecs("Brick", MATERIAL_DENSITY);
+    brick_specs = masonrySpecs("Brick");
 
 <br clear="all" /><br/>
 

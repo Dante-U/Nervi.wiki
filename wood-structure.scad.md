@@ -15,6 +15,9 @@ To use, add the following lines to the beginning of your file:
 - [`vPanels()`](#module-vpanels) – Creates a grid of V-shaped panels between horizontal beams.
 - [`woodSheathing()`](#module-woodsheathing) – Creates a wall sheathing with oriented panels and optional metadata.
 - [`plank()`](#module-plank) – Creates a rounded cuboid plank with optional indexed text.
+- [`rectPillar()`](#module-rectpillar) – Creates a rectangular pillar with customizable section and material.
+- [`pillar()`](#module-pillar) – Creates a parametric pillar with rectangular or circular cross-section.
+- [`obliquePillar()`](#module-obliquepillar) – Creates an oblique pillar with customizable sections and tilt.
 
 
 ### Module: studWallFrame()
@@ -239,18 +242,6 @@ efficient copying and positioning.
 `spin`               | Rotation angle in degrees (BOSL2 style) [default: undef].
 `debug`              | If true, renders ghost geometry [default: false].
 
-**Example 1:** Space with front cladding
-
-<img align="left" alt="cladding() Example 1" src="images/wood-structure/cladding.png" width="800" height="600">
-
-<br clear="all" />
-
-    include <wood-structure.scad>
-    include <space.scad>
-    space(3,2,2.4,debug=true)
-    	attachWalls([FWD],placement="outside")
-          cladding();
-
 ---
 
 ### Module: vPanels()
@@ -258,6 +249,10 @@ efficient copying and positioning.
 **Synopsis:** Creates a grid of V-shaped panels between horizontal beams.
 
 **Topics:** [Structures](Topics#structures), [Patterns](Topics#patterns), [Decorative](Topics#decorative)
+
+**Usage:** 
+
+- vPanels( l, h, beam_section, cross_section, grid );
 
 **Description:** 
 
@@ -367,74 +362,263 @@ Orientation of panels is optimized to reduce material waste
 
 **Synopsis:** Creates a rounded cuboid plank with optional indexed text.
 
-**Topics:** [Geometry](Topics#geometry), [Text](Topics#text), [Construction](Topics#construction)
+**Topics:** [Geometry](Topics#geometry), [Text](Topics#text), [Construction](Topics#construction), [IFC](Topics#ifc)
 
 **Usage:** 
 
-- plank(length, width, thickness, [index], [rounding=5], [material], [textSize], [textDepth=1], [textColor="White"]);
+- plank(length, width, thickness, index, rounding, material, textSize, textDepth, textColor, info, anchor, spin, orient);
 
 **Description:** 
 
-Generates a cuboid plank with specified dimensions and optional rounded edges, using BOSL2's cuboid().
-If index is provided, centered text is extruded on the top face. The plank's color is set by
-the material parameter, falling back to $color or the default color. Text color is set by textColor.
-Dimensions default to special variables $plank_length, $plank_width, $plank_thickness, and
-$plank_rounding if not provided. All dimensions must be positive numbers, and rounding must be
-non-negative and smaller than half the smallest dimension. If textSize is not provided, it defaults
-to 0.75 * width.
+Generates a cuboid plank with specified dimensions and optional rounded edges using BOSL2's cuboid().
+If index is provided, centered text is extruded on the top face. The plank's color is set by material,
+falling back to $color or "SaddleBrown". Text color is set by textColor. Dimensions default to special
+variables ($plank_length, $plank_width, $plank_thickness, $plank_rounding) if not provided. All
+dimensions must be positive, and rounding must be non-negative and less than half the smallest dimension.
+Metadata is stored in $meta for BIM integration, mapping to IfcMember with PredefinedType=USERDEFINED
+and ObjectType=Plank.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`length`             | The length of the plank (x-axis). Default: $plank_length or 100
-`width`              | The width of the plank (y-axis). Default: $plank_width or 20
-`thickness`          | The thickness of the plank (z-axis). Default: $plank_thickness or 10
-`index`              | The index number or string to display as text. Default: undef (no text)
-`rounding`           | The radius for edge rounding. Default: $ JHplank_rounding or 5
-`material`           | The color or material name for the plank (e.g., "Wood"). Default: undef (uses $color or default)
-`textSize`           | The size of the text. Default: 0.75 * width
-`textDepth`          | The extrusion depth of the text. Default: 1
-`textColor`          | The color of the text. Default: "White"
+`length`             | Length of the plank (x-axis) in mm. Default: $plank_length or 1000
+`width`              | Width of the plank (y-axis) in mm. Default: $plank_width or 200
+`thickness`          | Thickness of the plank (z-axis) in mm. Default: $plank_thickness or 20
+`index`              | Index number or string to display as text. Default: undef (no text)
+`rounding`           | Radius for edge rounding in mm. Default: $plank_rounding or 5
+`material`           | Color or material name (e.g., "Pine"). Default: undef (uses $color or "SaddleBrown")
+`textSize`           | Size of the text in mm. Default: 0.75 * width
+`textDepth`          | Extrusion depth of the text in mm. Default: 1
+`textColor`          | Color of the text. Default: "White"
+`info`               | If true, generates metadata. Default: false
+`anchor`             | Anchor point for positioning. Default: BOTTOM
+`spin`               | Rotation around Z-axis in degrees. Default: 0
+`orient`             | Orientation vector. Default: UP
 
 **Example 1:** 
 
-<img align="left" alt="plank() Example 1" src="images/wood-structure/plank.png" width="320" height="240">
+<img align="left" alt="plank() Example 1" src="images/wood-structure/plank.png" width="640" height="480">
 
 <br clear="all" />
 
     include <wood-structure.scad>
-    plank(100, 20, 10, index=1);  // Plank with rounded edges and text "1"
+    plank(length=1000, width=200, thickness=30, material="Pine");
 
-**Example 2:** 
+**Example 2:** Provide Tnfo
 
-<img align="left" alt="plank() Example 2" src="images/wood-structure/plank_2.png" width="320" height="240">
-
-<br clear="all" />
-
-    include <wood-structure.scad>
-    $color = "Blue";
-    plank(80, 15, 8, material="Wood", index="A");  // Wood-colored plank with text "A"
-
-**Example 3:** 
-
-<img align="left" alt="plank() Example 3" src="images/wood-structure/plank_3.png" width="320" height="240">
+<img align="left" alt="plank() Example 2" src="images/wood-structure/plank_2.png" width="640" height="480">
 
 <br clear="all" />
 
     include <wood-structure.scad>
-    plank(60, 10, 5, rounding=0);  // Plank without rounding or text
+    plank(length=1000, width=200, thickness=20, material="Pine", info = true,cubic_price=600  );
 
-**Example 4:** Using scope variables
+---
 
-<img align="left" alt="plank() Example 4" src="images/wood-structure/plank_4.png" width="320" height="240">
+### Module: rectPillar()
+
+**Status:** DEPRECATED use pillar
+
+
+**Synopsis:** Creates a rectangular pillar with customizable section and material.
+
+**Topics:** [Structures](Topics#structures), [Superstructure](Topics#superstructure)
+
+**See Also:** [obliquePillar()](#module-obliquepillar)
+
+**Usage:** 
+
+- rectPillar(l,section);
+
+**Description:** 
+
+Generates a vertical rectangular pillar with a specified length and cross-section.
+Supports material assignment, corner rounding, and attachment of child geometry.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`l`                  | Length of the pillar (in meters). No default.
+`section`            | [width, depth] of the pillar’s cross-section. No default.
+`material`           | Material name for rendering. [default: "Wood"]
+`rounding`           | Corner rounding radius. [default: 0]
+`anchor`             | Anchor point for attachment. [default: CENTER]
+`spin`               | Rotation around Z-axis (degrees). [default: 0]
+
+**Example 1:** Simple pillar with rounding
+
+<img align="left" alt="rectPillar() Example 1" src="images/wood-structure/rectpillar.png" width="320" height="240">
 
     include <wood-structure.scad>
-    $plank_length 	= 1000;
-    $plank_width 	= 200;
-    $plank_thickness = 29;
-    $plank_rounding = 2;
-    plank();
+    rectPillar(l=1, section=[150, 200], rounding=5);
+
+<br clear="all" /><br/>
+
+---
+
+### Module: pillar()
+
+**Synopsis:** Creates a parametric pillar with rectangular or circular cross-section.
+
+**Topics:** [Architecture](Topics#architecture), [Structural](Topics#structural), [IFC](Topics#ifc)
+
+**Usage:** 
+
+- pillar(l, section, diameter, path, material, linear_price, volume_price, rounding, info, anchor, spin);
+
+**Description:** 
+
+Generates a pillar with a rectangular or circular cross-section, defined by length (l) or a path.
+Supports material properties from woods.scad and cost calculation (linear or volumetric).
+Stores metadata in $meta for BIM integration, mapping to IfcColumn with PredefinedType=COLUMN.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`l`                  | Length in meters (alternative to path).
+`section`            | [width, height] for rectangular cross-section in mm.
+`diameter`           | Diameter for circular cross-section in mm.
+`path`               | 2D or 3D line segment defining pillar orientation.
+`material`           | Material name from woods.scad (default: "Pine").
+`linear_price`       | Cost per meter in currency units.
+`volume_price`       | Cost per cubic meter in currency units.
+`rounding`           | Fillet radius for edges in mm.
+`info`               | If true, generates metadata (default: false).
+`anchor`             | Anchor point for positioning (default: BOTTOM).
+`spin`               | Rotation around Z-axis in degrees (optional).
+
+**Example 1:** Rectangular section pillar
+
+<img align="left" alt="pillar() Example 1" src="images/wood-structure/pillar.png" width="640" height="480">
+
+<br clear="all" />
+
+    include <wood-structure.scad>
+    pillar(l=3, section=[200, 200], info=true, volume_price=600, material="Pine");
+
+**Example 2:** Circular section pillar
+
+<img align="left" alt="pillar() Example 2" src="images/wood-structure/pillar_2.png" width="640" height="480">
+
+<br clear="all" />
+
+    include <wood-structure.scad>
+    pillar(l=3, diameter=200, info=true, linear_price=40, material="Pine");
+
+**Example 3:** Rectangular section pillar following a path
+
+<img align="left" alt="pillar() Example 3" src="images/wood-structure/pillar_3.png" width="640" height="480">
+
+<br clear="all" />
+
+    include <wood-structure.scad>
+    pillar(path=[[-800, 800, -1500], [800, -800, 1500]], section=[200, 300], material="Pine");
+
+**Example 4:** Circular section pillar following a path
+
+<img align="left" alt="pillar() Example 4" src="images/wood-structure/pillar_4.png" width="640" height="480">
+
+<br clear="all" />
+
+    include <wood-structure.scad>
+    pillar(path=[[-800, 800, -1500], [800, -800, 1500]], diameter=200, material="Pine");
+
+---
+
+### Module: obliquePillar()
+
+**Synopsis:** Creates an oblique pillar with customizable sections and tilt.
+
+**Topics:** [Pillars](Topics#pillars), [Superstructure](Topics#superstructure)
+
+**See Also:** [rectPillar()](#module-rectpillar)
+
+**Usage:** 
+
+- obliquePillar(l, section1,section2,angle,offset);
+
+**Description:** 
+
+Generates a slanted pillar connecting two rectangular sections over a specified length,
+with optional rounding, material, and offset. The pillar tilts at an angle, adjustable via
+explicit offset or derived from the angle and length. Supports attachment of children.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`l`                  | Length of the pillar along its vertical axis (in meters). No default.
+`section1`           | [width, depth] of the bottom section. No default.
+`section2`           | [width, depth] of the top section. [default: section1]
+`angle`              | Angle of slant (degrees) from vertical. No default.
+`offset`             | Horizontal offset between sections. [default: derived from l and angle]
+`spin`               | Rotation around Z-axis (degrees). [default: 0]
+`material`           | Material name for rendering. [default: "Wood"]
+`rounding`           | Corner rounding radius. [default: 0]
+`anchor`             | Anchor point for attachment. [default: CENTER]
+`debug`              | If true, shows bounding box as ghost. [default: false]
+
+**Example 1:** Oblique pillar using angleX
+
+<img align="left" alt="obliquePillar() Example 1" src="images/wood-structure/obliquepillar.png" width="320" height="240">
+
+    include <wood-structure.scad>
+    obliquePillar(l=1, section1=[100, 100], angleX=20);
+
+<br clear="all" /><br/>
+
+**Example 2:** Oblique pillar using offsetX
+
+<img align="left" alt="obliquePillar() Example 2" src="images/wood-structure/obliquepillar_2.png" width="320" height="240">
+
+    include <wood-structure.scad>
+    obliquePillar(l=1, section1=[100, 100], offsetX=300);
+
+<br clear="all" /><br/>
+
+**Example 3:** Oblique pillar using angleY and different sections
+
+<img align="left" alt="obliquePillar() Example 3" src="images/wood-structure/obliquepillar_3.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <wood-structure.scad>
+    obliquePillar(l=1, section1=[200, 200], section2=[150, 150],angleY=25);
+
+**Example 4:** Test with TOP attachments
+
+<img align="left" alt="obliquePillar() Example 4" src="images/wood-structure/obliquepillar_4.png" width="320" height="240">
+
+    include <wood-structure.scad>
+    cuboid([800,800,100])
+       attach(TOP,BOT,align=corners(BOT))
+          obliquePillar(
+             l=1.5,
+             section1=[100,100],
+             offsetX=$align[X] * 300,
+             offsetY=$align[Y] * 300,
+             anchor=BOT+$align
+          );
+
+<br clear="all" /><br/>
+
+**Example 5:** Test with BOTTOM attachments
+
+<img align="left" alt="obliquePillar() Example 5" src="images/wood-structure/obliquepillar_5.png" width="320" height="240">
+
+    include <wood-structure.scad>
+    cuboid([800,800,100])
+       attach(BOT,TOP,align=corners(BOT))
+          obliquePillar(
+             l=1.5,
+             section1=[100,100],
+             offsetX=$align[X] * 300,
+             offsetY=$align[Y] * 300,
+             anchor=TOP+$align
+          );
 
 <br clear="all" /><br/>
 

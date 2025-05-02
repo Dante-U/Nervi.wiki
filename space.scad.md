@@ -3,18 +3,17 @@
 
 To use, add the following lines to the beginning of your file:
 
-    include <Nervi/space.scad>
+    include <space.scad>
 
 ## File Contents
 
 - [`WALL_DEFAULT`](#constant-wall_default)
-- [`space()`](#module-space) – Creates a 3D architectural space with walls and optional metadata.
+- [`space()`](#module-space) – Creates a 3D architectural space with walls and optional metadata. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
 - [`attachWalls()`](#module-attachwalls) – Attaches geometry to walls of a space defined by the space module.
 - [`wallAnchor()`](#function-wallanchor) – Generates a wall anchor name.
 - [`wallGeometry()`](#function-wallgeometry) – Generates 2D points for a wall's surface in a space.
 - [`spaceWrapper()`](#module-spacewrapper) – Wraps a space with attachment capabilities.
 - [`placeOpening()`](#module-placeopening) – Places openings (e.g., doors, windows) on space walls.
-- [`slab()`](#module-slab) – Creates a parametric slab with customizable dimensions
 - [`hasSpaceParent()`](#function-hasspaceparent) – Checks if the space module is a direct parent in the call stack.
 - [`divider()`](#module-divider) – Creates a divider wall within a space.
 - [`roomBound()`](#function-roombound) – Calculates the bounding box of a room including wall thickness.
@@ -31,11 +30,17 @@ Wall default thickness
 
 ### Module: space()
 
-**Synopsis:** Creates a 3D architectural space with walls and optional metadata.
+**Synopsis:** Creates a 3D architectural space with walls and optional metadata. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
 
 **Topics:** [Architecture](Topics#architecture), [Geometry](Topics#geometry), [IFC](Topics#ifc)
 
+**See Also:** [slab()](./masonry-structure.scad#module-slab), [hasSpaceParent()](#function-hasspaceparent)
+
 **See Also:** [wallGeometry()](#function-wallgeometry)
+
+**Usage:** 
+
+- space(l, w, h, wall,[except], [wall_material], [debug], [spin], [info], [name]);
 
 **Description:** 
 
@@ -43,6 +48,7 @@ Generates a rectangular space defined by length, width, height, and wall thickne
 Supports custom anchors, exclusions, and IFC metadata for architectural modeling.
 Renders walls in 3D views or outlines in 2D plan views, with optional room name
 and area text. Uses context variables for defaults and supports attachments.
+ifcWall
 
 **Arguments:** 
 
@@ -76,7 +82,7 @@ $space_wall | Default wall thickness (m). Optional.
 
 <br clear="all" />
 
-    include <Nervi/space.scad>
+    include <space.scad>
     space(l=3, w=2, h=2.5, wall=200, name="Room", except=["FRONT"],debug=true);
 
 ---
@@ -124,7 +130,7 @@ $space_wall | Wall thickness (m). Required.
 
 <img align="left" alt="attachWalls() Example 1" src="images/space/attachwalls.png" width="320" height="240">
 
-    include <Nervi/space.scad>
+    include <space.scad>
     space(3,2,2.5,debug=true)
        attachWalls(faces=[LEFT,FRONT], placement="outside")
           material("Brick") cuboid(500,anchor=DOWN);
@@ -135,7 +141,7 @@ $space_wall | Wall thickness (m). Required.
 
 <img align="left" alt="attachWalls() Example 2" src="images/space/attachwalls_2.png" width="320" height="240">
 
-    include <Nervi/space.scad>
+    include <space.scad>
     space(3,2,2.5,debug=true,except=[FRONT,LEFT])
        attachWalls(faces=[BACK,RIGHT], placement="inside")
           material("Brick") cuboid(500,anchor=DOWN);
@@ -163,7 +169,7 @@ Creates a string name for a wall anchor based on side and inside flag.
 
 **Example 1:** 
 
-    include <Nervi/space.scad>
+    include <space.scad>
     name = wallAnchor(BACK, true); // Returns "BACK_INSIDE"
 
 <br clear="all" /><br/>
@@ -248,6 +254,7 @@ Positions a cuboidal opening (e.g., for doors or windows) on specified wall anch
 of a space, with optional inset and debug visualization. Applies a boolean difference
 to cut the opening from the wall and supports child geometry (e.g., door frames).
 Requires space module's context variables and works with attachWalls.
+ifcOpening
 
 **Arguments:** 
 
@@ -274,55 +281,11 @@ $wall_orient | Wall orientation vector. Required.
 
 <br clear="all" />
 
-    include <Nervi/space.scad>
+    include <space.scad>
     space(3,3,2.3,debug=true)
        attachWalls(faces=[FRONT], placement="both")
           cuboid(meters([$wall_length,$wall_height,0.10]))
              placeOpening(anchors=[CENTER], w=1.2, h=1.8, opening=0.5);
-
----
-
-### Module: slab()
-
-**Synopsis:** Creates a parametric slab with customizable dimensions
-
-**Topics:** [Architecture](Topics#architecture), [Rooms](Topics#rooms), [Ground](Topics#ground), [Slab](Topics#slab), [Interior Design](Topics#interior-design), [IFC](Topics#ifc)
-
-**Usage:** 
-
-- slab(length, width, wall, thickness, material, unit_price, anchor, spin, info, ifc_guid);
-
-**Description:** 
-
-Generates a concrete slab with dimensions matching the parent space’s footprint, auto-positioned
-at the bottom (anchor=TOP) when a direct child of the space module. Calculates volume, weight,
-and cost using material properties from masonrySpecs and unit_price (cost per m³). Stores
-metadata in $meta for BIM integration. In IFC, maps to IfcSlab with PredefinedType=BASESLAB.
-
-**Arguments:** 
-
-<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
--------------------- | ------------
-`length`             | Length in meters (default: $space_length or 1).
-`width`              | Width in meters (default: $space_width or 1).
-`wall`               | Wall thickness in mm (default: $space_wall or 0).
-`thickness`          | Slab thickness in mm (default: 180).
-`material`           | Material name from masonry.scad (default: "Concrete").
-`unit_price`         | Cost per cubic meter in currency units (default: 100).
-`anchor`             | Anchor point (default: TOP if child of space, else BOTTOM).
-`spin`               | Rotation around Z-axis in degrees (optional).
-`info`               | If true, generates metadata (default: true).
-`ifc_guid`           | IFC global unique identifier (optional).
-
-**Example 1:** Automatic sizing slab with parent space
-
-<img align="left" alt="slab() Example 1" src="images/space/slab.png" width="320" height="240">
-
-    include <Nervi/space.scad>
-    space(3,3,2,debug=true,except=[FRONT,RIGHT])
-       color("IndianRed") slab();
-
-<br clear="all" /><br/>
 
 ---
 
@@ -347,7 +310,7 @@ Boolean indicating if space is the parent.
 
 <br clear="all" />
 
-    include <Nervi/space.scad>
+    include <space.scad>
     space(l=3, w=3, h=2, debug=true, except=[FRONT, RIGHT]) {
       if (hasSpaceParent()) cuboid([1000, 1000, 100], anchor=BOT);
     }
@@ -389,7 +352,8 @@ $space_wall | Wall thickness (mm) from space module. Optional.
 
 <br clear="all" />
 
-    include <Nervi/space.scad>
+    include <space.scad>
+    include <masonry-structure.scad>
     space(4,3,2.2,debug=true,except=[FRONT,LEFT]){
        slab();
        align(BACK+BOT,inside=true)
@@ -433,7 +397,7 @@ $space_wall | Default wall thickness (m). Optional.
 
 **Example 1:** 
 
-    include <Nervi/space.scad>
+    include <space.scad>
     $space_length = 3;
     $space_width  = 2;
     $space_height = 2.5;
@@ -471,7 +435,7 @@ the remaining height, continuing the color alternation. All dimensions are in mi
 
 <img align="left" alt="graduatedWall() Example 1" src="images/space/graduatedwall.png" width="320" height="240">
 
-    include <Nervi/space.scad>
+    include <space.scad>
     graduatedWall(h=1, l=0.8, mark=200, thickness=100);
 
 <br clear="all" /><br/>

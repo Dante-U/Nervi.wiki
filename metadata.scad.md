@@ -17,6 +17,7 @@ To use, add the following lines to the beginning of your file:
     - [`findMetaValue()`](#function-findmetavalue) – Retrieves the value of a metadata field.
     - [`info()`](#module-info) – Displays formatted metadata information.
     - [`printData()`](#module-printdata) – Prints a formatted data block.
+    - [`parseMetricUnit()`](#function-parsemetricunit) – Parses a string to extract metric and unit components.
 
 
 ## Section: Constants
@@ -207,6 +208,43 @@ Outputs a block of text with a centered title and data lines, framed by asterisk
 -------------------- | ------------
 `title`              | The title of the block.
 `data`               | List of strings to display.
+
+---
+
+### Function: parseMetricUnit()
+
+**Synopsis:** Parses a string to extract metric and unit components.
+
+**Topics:** [String](Topics#string), [Parsing](Topics#parsing), [Metadata](Topics#metadata)
+
+**Usage:** 
+
+- result = parseMetricUnit(str);
+
+**Description:** 
+
+Parses a string of the form "metric,unit" (e.g., "volume,l") to extract the metric name and unit.
+If no comma is present (e.g., "volume"), returns the metric with an undefined unit.
+Trims whitespace from both metric and unit. Returns undef for invalid input.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`str`                | Input string to parse (e.g., "volume,l", "volume"). No default
+
+**Returns:** 
+
+A list [metric, unit] (e.g., ["volume", "l"], ["volume", undef]), or undef if input is invalid.
+
+**Example 1:** 
+
+    include <Nervi/_core/metadata.scad>
+    result = parseMetricUnit("volume,l"); // ["volume", "l"]
+    result = parseMetricUnit("volume");   // ["volume", undef]
+    result = parseMetricUnit("");         // undef
+
+<br clear="all" /><br/>
 
 ---
 

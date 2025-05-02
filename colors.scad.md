@@ -9,7 +9,7 @@ To use, add the following lines to the beginning of your file:
 
 - [`material()`](#module-material) – Applies the corresponding color to a given material.
 - [`matColor()`](#function-matcolor) – Returns the color corresponding to a given material.
-- [`matColorSpec()`](#function-matcolorspec) – Returns the color corresponding to a given material with the transparency.
+- [`matColorSpec()`](#function-matcolorspec) – Returns the color specification for a given material.
 - [`apply_color()`](#module-apply_color) – Applies the $color special variable to geometry if defined.
 
 
@@ -89,21 +89,39 @@ If the material is not found, it returns "default" as a default color.
 
 ### Function: matColorSpec()
 
-**Synopsis:** Returns the color corresponding to a given material with the transparency.
+**Synopsis:** Returns the color specification for a given material.
 
 **Topics:** [Materials](Topics#materials), [Colors](Topics#colors)
 
+**Usage:** 
+
+- spec = matColorSpec(material, fallBack);
+
 **Description:** 
 
-This function performs a lookup in the `material_colors` table
-and returns the corresponding color for the given material name.
-If the material is not found, it returns "default" as a default color.
+Looks up the color specification (color name, RGB vector, transparency) for a given material in the
+material_colors structure. If the material is not found or undefined, it attempts to use the fallBack
+material. Returns undef if both material and fallBack are invalid.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`material`           | A string representing the material name (e.g., "Wood", "Metal").
+`material`           | Material name (e.g., "Polyethylene", "Wood"). No default.
+`fallBack`           | Optional fallback material name if material is not found. Default: undef
+
+**Returns:** 
+
+A list [color_name, rgb_vector, transparency] (e.g., ["LightGray", [0.827, 0.827, 0.827], 1]), or undef.
+
+**Example 1:** 
+
+    include <_core/colors.scad>;
+    spec = matColorSpec("Polyethylene"); // ["LightGray", [0.827, 0.827, 0.827], 1]
+    spec = matColorSpec("Unknown", "Wood"); // ["#DEB887", [0.871, 0.722, 0.529], 1]
+    spec = matColorSpec("Unknown"); // undef
+
+<br clear="all" /><br/>
 
 ---
 

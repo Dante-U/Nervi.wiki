@@ -13,6 +13,8 @@ To use, add the following lines to the beginning of your file:
 - [`is_greater_than()`](#function-is_greater_than) – Checks if a value is greater than a threshold.
 - [`is_less_than()`](#function-is_less_than) – Checks if a value is less than a threshold.
 - [`is_dim_pair()`](#function-is_dim_pair) – Checks if an array represents a valid pair of dimensions.
+- [`isLine()`](#function-isline) – Checks if a list represents a valid 2D line segment.
+- [`isPoint()`](#function-ispoint) – Checks if a value is a valid 2D or 3D point.
 
 
 ### Function: is\_num\_positive()
@@ -204,6 +206,102 @@ or non-numeric values. Relies on BOSL2's is_num() for number validation.
 **Returns:** 
 
 Boolean: true if dims is a two-element array of positive numbers, false otherwise.
+
+**Example 1:** 
+
+    include <_core/assert.scad>;
+    // Valid dimension pair
+    dims = [10, 20];
+    if (is_dim_pair(dims)) {
+      cuboid([dims[1], 5, dims[0]]);  // Creates a cuboid with width=20, height=10
+    }
+
+<br clear="all" /><br/>
+
+**Example 2:** 
+
+    include <_core/assert.scad>;
+    // Invalid dimension pair (negative value)
+    dims = [10, -5];
+    if (is_dim_pair(dims)) {
+      cuboid([dims[1], 5, dims[0]]);  // No cuboid created
+    }
+
+<br clear="all" /><br/>
+
+**Example 3:** 
+
+    include <_core/assert.scad>;
+    // Undefined input
+    dims = undef;
+    if (is_dim_pair(dims)) {
+      cuboid([10, 5, 10]);  // No cuboid created
+    }
+
+<br clear="all" /><br/>
+
+---
+
+### Function: isLine()
+
+**Synopsis:** Checks if a list represents a valid 2D line segment.
+
+**Topics:** [Geometry](Topics#geometry), [Validation](Topics#validation)
+
+**Usage:** 
+
+- result = isLine(path);
+
+**Description:** 
+
+Determines if the input is a valid 2D line segment, defined as a list of exactly two distinct points,
+where each point is a valid 2D point (checked via isValidPoint).
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`l`                  | List representing a line segment, expected to contain two 2D points ([x1, y1], [x2, y2]).
+
+**Example 1:** 
+
+    include <_core/assert.scad>;
+    line = [[0, 0], [1, 1]];
+    echo(isLine(line)); // Outputs: true
+    echo(isLine([[0, 0], [0, 0]])); // Outputs: false
+
+<br clear="all" /><br/>
+
+---
+
+### Function: isPoint()
+
+**Synopsis:** Checks if a value is a valid 2D or 3D point.
+
+**Topics:** [Geometry](Topics#geometry), [Validation](Topics#validation)
+
+**Usage:** 
+
+- result = isPoint(pt); // 2D or 3D point return true
+
+**Description:** 
+
+Determines if the input is a valid 2D/3D point, defined as a list of exactly two numeric coordinates [x, y].
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`pt`                 | Value to check, expected to be a list of two numbers representing a 2D point.
+
+**Example 1:** 
+
+    include <_core/assert.scad>;
+    point = [1, 2];
+    echo(isPoint(point)); // Outputs: true
+    echo(isPoint([1, "2"])); // Outputs: false
+
+<br clear="all" /><br/>
 
 ---
 

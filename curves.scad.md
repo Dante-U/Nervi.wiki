@@ -13,7 +13,7 @@ To use, add the following lines to the beginning of your file:
 - [`fibonacciSpiral()`](#function-fibonaccispiral) – Generates a Fibonacci (golden) spiral path with optional bounds and centering.
 - [`dropletWave()`](#function-dropletwave) – Calculates the height of a damped sinusoidal wave emanating from a point.
 - [`clothoid()`](#function-clothoid) – Generates a point on a clothoid (Euler spiral) curve.
-- [`generalized_clothoid()`](#function-generalized_clothoid) – Generates a 2D path for a generalized clothoid curve.
+- [`generalizedClothoid()`](#function-generalizedclothoid) – Generates a 2D path for a generalized clothoid curve.
 
 
 ### Function: sineWave()
@@ -223,6 +223,8 @@ The wave height at the specified distance and time, or 0 if the wave hasn't arri
 
 **Topics:** [Geometry](Topics#geometry), [Parametric Curves](Topics#parametric-curves)
 
+**See Also:** [generalizedClothoid()](#function-generalizedclothoid)
+
 **Description:** 
 
 Computes the coordinates of a point on a clothoid curve (Euler spiral) based on a parameter t,
@@ -239,11 +241,13 @@ approximated by power series, scaled by the clothoid parameter A = sqrt(r * l).
 
 ---
 
-### Function: generalized\_clothoid()
+### Function: generalizedClothoid()
 
 **Synopsis:** Generates a 2D path for a generalized clothoid curve.
 
 **Topics:** [Geometry](Topics#geometry), [Parametric Curves](Topics#parametric-curves), [Numerical Integration](Topics#numerical-integration)
+
+**See Also:** [clothoid()](#function-clothoid)
 
 **Description:** 
 

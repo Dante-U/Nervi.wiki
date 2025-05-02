@@ -16,7 +16,8 @@ Nervi list of module files :
 - [roof.scad](roof.scad)
 - [wood-structure.scad](wood-structure.scad)
 - [metal-structure.scad](metal-structure.scad)
-- [pillar.scad](pillar.scad)
+- [equipment.scad](equipment.scad)
+- [masonry-structure.scad](masonry-structure.scad)
 
 **Interior Equipment:** 
 
