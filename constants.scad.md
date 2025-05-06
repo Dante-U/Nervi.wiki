@@ -18,7 +18,7 @@ To use, add the following lines to the beginning of your file:
 - [`CLEARANCE`](#constant-clearance)
 - [`EPSILON`](#constant-epsilon) – A tiny value to compare floating point values.  `1e-9`
 - [`meters()`](#function-meters) – Converts lengths from meters to millimeters.
-- [`millimeters()`](#function-millimeters) – Converts lengths from meters to millimeters.
+- [`asMeters()`](#function-asmeters) – Converts lengths from meters to millimeters.
 - [`mm2_to_m2()`](#function-mm2_to_m2) – Converts an area from square millimeters to square meters.
 - [`mm3_to_m3()`](#function-mm3_to_m3) – Converts volume from cubic millimeters to cubic meters.
 - [`GRAVITY`](#constant-gravity)
@@ -29,6 +29,7 @@ To use, add the following lines to the beginning of your file:
 - [`VIEW_PLAN`](#constant-view_plan)
 - [`VIEW_ELEVATION`](#constant-view_elevation)
 - [`rendering()`](#function-rendering) – Returns the current rendering detail level.
+- [`valueByRendering()`](#function-valuebyrendering) – Returns a value based on the current rendering level.
 - [`corners()`](#function-corners) – Returns the four corner anchors of a specified face.
 
 
@@ -165,7 +166,7 @@ A really small value useful in comparing floating point numbers.  ie: abs(a-b)<E
 
 **Topics:** [Units](Topics#units), [Geometry](Topics#geometry)
 
-**See Also:** [millimeters()](#function-millimeters)
+**See Also:** [asMeters()](#function-asmeters)
 
 **Description:** 
 
@@ -192,7 +193,7 @@ with OpenSCAD's millimeter-based rendering.
 
 ---
 
-### Function: millimeters()
+### Function: asMeters()
 
 **Synopsis:** Converts lengths from meters to millimeters.
 
@@ -216,7 +217,7 @@ millimeter-based geometry to meter-based inputs for space module parameters.
 **Example 1:** 
 
     include <_core/constants.scad>
-    scalar_m = millimeters(1.500); // Returns 1500
+    scalar_m = asMeters(1500); // Returns 1.5
 
 <br clear="all" /><br/>
 
@@ -240,8 +241,6 @@ Uses the conversion factor 1 mm² = 1e-6 m² for precision.
 `mm2`                | Area in square millimeters (mm²).
 
 **Example 1:** 
-
-<img align="left" alt="mm2\_to\_m2() Example 1" src="images/constants/mm2_to_m2.png" width="320" height="240">
 
     include <_core/constants.scad>
     area_mm2 = 1645578.24;
@@ -279,15 +278,15 @@ Volume in cubic meters.
 
 **Example 1:** 
 
-<img align="left" alt="mm3\_to\_m3() Example 1" src="images/constants/mm3_to_m3.png" width="640" height="480">
-
-<br clear="all" />
+<img align="left" alt="mm3\_to\_m3() Example 1" src="images/constants/mm3_to_m3.png" width="240" height="180">
 
     include <_core/constants.scad>
     volume_mm3 = 3000 * 3000 * 200; // 3m x 3m x 200mm slab
     volume_m3 = mm3_to_m3(volume_mm3);
     echo("Volume:", volume_m3, "m³"); // Outputs: Volume: 1.8 m³
-    cuboid([3000, 3000, 200]); // Visualize slab
+    highlight() cuboid([3000, 3000, 200]); // Visualize slab
+
+<br clear="all" /><br/>
 
 ---
 
@@ -419,7 +418,7 @@ Rendering view in elevation
 
 **Topics:** [Rendering](Topics#rendering), [Functions](Topics#functions)
 
-**See Also:** [RENDER\_SIMPLIFIED](#constant-render_simplified), [RENDER\_STANDARD](#constant-render_standard), [RENDER\_DETAILED](#constant-render_detailed)
+**See Also:** [RENDER\_SIMPLIFIED](#constant-render_simplified), [RENDER\_STANDARD](#constant-render_standard), [RENDER\_DETAILED](#constant-render_detailed), [valueByRendering()](#function-valuebyrendering)
 
 **Usage:** 
 
@@ -444,6 +443,77 @@ RENDER_STANDARD if undefined. Use this to control rendering behavior in modules.
     }
 
 <br clear="all" /><br/>
+
+---
+
+### Function: valueByRendering()
+
+**Synopsis:** Returns a value based on the current rendering level.
+
+**Topics:** [Rendering](Topics#rendering), [Geometry](Topics#geometry)
+
+**See Also:** [RENDER\_SIMPLIFIED](#constant-render_simplified), [RENDER\_STANDARD](#constant-render_standard), [RENDER\_DETAILED](#constant-render_detailed)
+
+**Usage:** 
+
+- value = valueByRendering(simple, standard, detailed);
+
+**Description:** 
+
+Selects a value based on the rendering level returned by rendering(), typically used to adjust geometric detail
+(e.g., $fn for circular geometry or text). Returns 'simple' for RENDER_SIMPLIFIED, 'standard' for RENDER_STANDARD,
+and 'detailed' (falling back to 'standard' if undefined) for RENDER_DETAILED. Assumes rendering() returns one of
+RENDER_SIMPLIFIED, RENDER_STANDARD, or RENDER_DETAILED. Commonly used to balance rendering performance and quality
+in modules like pillar() or beam().
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`simple`             | Value for simplified rendering (e.g., low $fn like 16).
+`standard`           | Value for standard rendering (e.g., moderate $fn like 32).
+`detailed`           | Value for detailed rendering (e.g., high $fn like 64). Default: undef (falls back to standard)
+
+**Returns:** 
+
+The selected value based on the rendering level.
+
+**Example 1:** 
+
+    include <_core/constants.scad>
+    fn = valueByRendering(simple=16, standard=32, detailed=64); // Returns 16, 32, or 64 based on rendering()
+
+<br clear="all" /><br/>
+
+**Example 2:** Simplified rendered cylinder
+
+<img align="left" alt="valueByRendering() Example 2" src="images/constants/valuebyrendering_2.png" width="240" height="180">
+
+<br clear="all" />
+
+    include <_core/constants.scad>
+    $RD = RENDER_SIMPLIFIED;
+    cyl(d=100,length=100,$fn=valueByRendering(simple=16, standard=32, detailed=64));
+
+**Example 3:** Standard rendered cylinder
+
+<img align="left" alt="valueByRendering() Example 3" src="images/constants/valuebyrendering_3.png" width="240" height="180">
+
+<br clear="all" />
+
+    include <_core/constants.scad>
+    $RD = RENDER_STANDARD;
+    cyl(d=100,length=100,$fn=valueByRendering(simple=16, standard=32, detailed=64));
+
+**Example 4:** Detailes rendered cylinder
+
+<img align="left" alt="valueByRendering() Example 4" src="images/constants/valuebyrendering_4.png" width="240" height="180">
+
+<br clear="all" />
+
+    include <_core/constants.scad>
+    $RD = RENDER_DETAILED;
+    cyl(d=100,length=100,$fn=valueByRendering(simple=16, standard=32, detailed=64));
 
 ---
 

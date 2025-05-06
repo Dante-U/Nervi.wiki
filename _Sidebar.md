@@ -14,15 +14,19 @@ Nervi list of module files :
 
 - [space.scad](space.scad)
 - [roof.scad](roof.scad)
+- [masonry-structure.scad](masonry-structure.scad)
 - [wood-structure.scad](wood-structure.scad)
 - [metal-structure.scad](metal-structure.scad)
-- [equipment.scad](equipment.scad)
-- [masonry-structure.scad](masonry-structure.scad)
+- [structure.scad](structure.scad)
 
 **Interior Equipment:** 
 
 - [electronic.scad](electronic.scad)
 - [furniture.scad](furniture.scad)
+
+**Equipment:** 
+
+- [equipment.scad](equipment.scad)
 
 **Geometry:** 
 
@@ -57,5 +61,6 @@ Nervi list of module files :
 - [\_common.scad](_common.scad)
 - [masonry.scad](masonry.scad)
 - [metal.scad](metal.scad)
+- [multi\_material.scad](multi_material.scad)
 - [wood.scad](wood.scad)
 

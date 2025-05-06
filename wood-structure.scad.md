@@ -13,11 +13,10 @@ To use, add the following lines to the beginning of your file:
 - [`deck()`](#module-deck) – Creates a deck with evenly spaced planks in a specified direction.
 - [`cladding()`](#module-cladding) – Generates a cladding structure with battens and blades.
 - [`vPanels()`](#module-vpanels) – Creates a grid of V-shaped panels between horizontal beams.
-- [`woodSheathing()`](#module-woodsheathing) – Creates a wall sheathing with oriented panels and optional metadata.
-- [`plank()`](#module-plank) – Creates a rounded cuboid plank with optional indexed text.
-- [`rectPillar()`](#module-rectpillar) – Creates a rectangular pillar with customizable section and material.
-- [`pillar()`](#module-pillar) – Creates a parametric pillar with rectangular or circular cross-section.
-- [`obliquePillar()`](#module-obliquepillar) – Creates an oblique pillar with customizable sections and tilt.
+- [`woodSheathing()`](#module-woodsheathing) – Creates a wall sheathing with oriented panels and optional metadata. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
+- [`plank()`](#module-plank) – Creates a rounded cuboid plank with optional indexed text. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
+- [`rectPillar()`](#module-rectpillar) – Creates a rectangular pillar with customizable section and material. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
+- [`obliquePillar()`](#module-obliquepillar) – Creates an oblique pillar with customizable sections and tilt. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
 
 
 ### Module: studWallFrame()
@@ -289,7 +288,7 @@ The structure is customizable in size, grid density, and material.
 
 ### Module: woodSheathing()
 
-**Synopsis:** Creates a wall sheathing with oriented panels and optional metadata.
+**Synopsis:** Creates a wall sheathing with oriented panels and optional metadata. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
 
 **Topics:** [Geometry](Topics#geometry), [Construction](Topics#construction), [Costing](Topics#costing)
 
@@ -297,7 +296,7 @@ The structure is customizable in size, grid density, and material.
 
 **Usage:** 
 
-- woodSheathing([l], [h], [wall], [panel=[2440,1220]], [thickness=18], [direction=LEFT], [material="OSB"], [info=false], [square_price], [unit_price], [anchor=BOT], [numbering=true], [indexed=false], [orient], [spin]);
+- woodSheathing([l], [h], [wall], [panel], [thickness], [direction], [material], [info], [square_price], [unit_price], [anchor], [numbering], [indexed], [orient], [spin]);
 
 **Description:** 
 
@@ -360,7 +359,7 @@ Orientation of panels is optimized to reduce material waste
 
 ### Module: plank()
 
-**Synopsis:** Creates a rounded cuboid plank with optional indexed text.
+**Synopsis:** Creates a rounded cuboid plank with optional indexed text. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
 
 **Topics:** [Geometry](Topics#geometry), [Text](Topics#text), [Construction](Topics#construction), [IFC](Topics#ifc)
 
@@ -398,16 +397,16 @@ and ObjectType=Plank.
 
 **Example 1:** 
 
-<img align="left" alt="plank() Example 1" src="images/wood-structure/plank.png" width="640" height="480">
-
-<br clear="all" />
+<img align="left" alt="plank() Example 1" src="images/wood-structure/plank.png" width="320" height="240">
 
     include <wood-structure.scad>
     plank(length=1000, width=200, thickness=30, material="Pine");
 
-**Example 2:** Provide Tnfo
+<br clear="all" /><br/>
 
-<img align="left" alt="plank() Example 2" src="images/wood-structure/plank_2.png" width="640" height="480">
+**Example 2:** Provide Info
+
+<img align="left" alt="plank() Example 2" src="images/wood-structure/plank_2.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -421,7 +420,7 @@ and ObjectType=Plank.
 **Status:** DEPRECATED use pillar
 
 
-**Synopsis:** Creates a rectangular pillar with customizable section and material.
+**Synopsis:** Creates a rectangular pillar with customizable section and material. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
 
 **Topics:** [Structures](Topics#structures), [Superstructure](Topics#superstructure)
 
@@ -458,79 +457,9 @@ Supports material assignment, corner rounding, and attachment of child geometry.
 
 ---
 
-### Module: pillar()
-
-**Synopsis:** Creates a parametric pillar with rectangular or circular cross-section.
-
-**Topics:** [Architecture](Topics#architecture), [Structural](Topics#structural), [IFC](Topics#ifc)
-
-**Usage:** 
-
-- pillar(l, section, diameter, path, material, linear_price, volume_price, rounding, info, anchor, spin);
-
-**Description:** 
-
-Generates a pillar with a rectangular or circular cross-section, defined by length (l) or a path.
-Supports material properties from woods.scad and cost calculation (linear or volumetric).
-Stores metadata in $meta for BIM integration, mapping to IfcColumn with PredefinedType=COLUMN.
-
-**Arguments:** 
-
-<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
--------------------- | ------------
-`l`                  | Length in meters (alternative to path).
-`section`            | [width, height] for rectangular cross-section in mm.
-`diameter`           | Diameter for circular cross-section in mm.
-`path`               | 2D or 3D line segment defining pillar orientation.
-`material`           | Material name from woods.scad (default: "Pine").
-`linear_price`       | Cost per meter in currency units.
-`volume_price`       | Cost per cubic meter in currency units.
-`rounding`           | Fillet radius for edges in mm.
-`info`               | If true, generates metadata (default: false).
-`anchor`             | Anchor point for positioning (default: BOTTOM).
-`spin`               | Rotation around Z-axis in degrees (optional).
-
-**Example 1:** Rectangular section pillar
-
-<img align="left" alt="pillar() Example 1" src="images/wood-structure/pillar.png" width="640" height="480">
-
-<br clear="all" />
-
-    include <wood-structure.scad>
-    pillar(l=3, section=[200, 200], info=true, volume_price=600, material="Pine");
-
-**Example 2:** Circular section pillar
-
-<img align="left" alt="pillar() Example 2" src="images/wood-structure/pillar_2.png" width="640" height="480">
-
-<br clear="all" />
-
-    include <wood-structure.scad>
-    pillar(l=3, diameter=200, info=true, linear_price=40, material="Pine");
-
-**Example 3:** Rectangular section pillar following a path
-
-<img align="left" alt="pillar() Example 3" src="images/wood-structure/pillar_3.png" width="640" height="480">
-
-<br clear="all" />
-
-    include <wood-structure.scad>
-    pillar(path=[[-800, 800, -1500], [800, -800, 1500]], section=[200, 300], material="Pine");
-
-**Example 4:** Circular section pillar following a path
-
-<img align="left" alt="pillar() Example 4" src="images/wood-structure/pillar_4.png" width="640" height="480">
-
-<br clear="all" />
-
-    include <wood-structure.scad>
-    pillar(path=[[-800, 800, -1500], [800, -800, 1500]], diameter=200, material="Pine");
-
----
-
 ### Module: obliquePillar()
 
-**Synopsis:** Creates an oblique pillar with customizable sections and tilt.
+**Synopsis:** Creates an oblique pillar with customizable sections and tilt. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
 
 **Topics:** [Pillars](Topics#pillars), [Superstructure](Topics#superstructure)
 

@@ -19,6 +19,23 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 ><code>[hippedRoof](./roof.scad#module-hippedroof)(pitch, l, w, h, wall, extension, debug, anchor, spin, orient);</code>  
 
 
+## LibFile: masonry-structure.scad
+
+### Section: 
+
+><code>[slab](./masonry-structure.scad#module-slab)(length, width, wall, thickness, material, unit\_price, anchor, spin, info, ifc\_guid);</code>  
+
+><code>footingStrip(length, width, thickness, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
+
+><code>[footingPad](./masonry-structure.scad#module-footingpad)(length, width, thickness, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
+
+><code>[footingPileCap](./masonry-structure.scad#module-footingpilecap)(length, width, thickness, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
+
+><code>[footingCaisson](./masonry-structure.scad#module-footingcaisson)(diam, depth, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
+
+><code>[pile](./masonry-structure.scad#module-pile)(diam, depth, type, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
+
+
 ## LibFile: wood-structure.scad
 
 ### Section: 
@@ -29,13 +46,11 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 
 ><code>[vPanels](./wood-structure.scad#module-vpanels)( l, h, beam\_section, cross\_section, grid );</code>  
 
-><code>[woodSheathing](./wood-structure.scad#module-woodsheathing)([l], [h], [wall], [panel=[2440,1220]], [thickness=18], [direction=LEFT], [material="OSB"], [info=false], [square\_price], [unit\_price], [anchor=BOT], [numbering=true], [indexed=false], [orient], [spin]);</code>  
+><code>[woodSheathing](./wood-structure.scad#module-woodsheathing)([l], [h], [wall], [panel], [thickness], [direction], [material], [info], [square\_price], [unit\_price], [anchor], [numbering], [indexed], [orient], [spin]);</code>  
 
 ><code>[plank](./wood-structure.scad#module-plank)(length, width, thickness, index, rounding, material, textSize, textDepth, textColor, info, anchor, spin, orient);</code>  
 
 ><code>[rectPillar](./wood-structure.scad#module-rectpillar)(l,section);</code>  
-
-><code>[pillar](./wood-structure.scad#module-pillar)(l, section, diameter, path, material, linear\_price, volume\_price, rounding, info, anchor, spin);</code>  
 
 ><code>[obliquePillar](./wood-structure.scad#module-obliquepillar)(l, section1,section2,angle,offset);</code>  
 
@@ -69,21 +84,13 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 ><code>[placeFurniture](./furniture.scad#functionmodule-placefurniture)(anchors, inset, debug, info ) { children(); }</code>  
 
 
-## LibFile: masonry-structure.scad
+## LibFile: structure.scad
 
 ### Section: 
 
-><code>[slab](./masonry-structure.scad#module-slab)(length, width, wall, thickness, material, unit\_price, anchor, spin, info, ifc\_guid);</code>  
+><code>[beam](./structure.scad#module-beam)(l, section, family, material, index, rounding, textSize, textDepth, textColor, info, cubic\_price, anchor, spin, orient);</code>  
 
-><code>footingStrip(length, width, thickness, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
-
-><code>[footingPad](./masonry-structure.scad#module-footingpad)(length, width, thickness, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
-
-><code>[footingPileCap](./masonry-structure.scad#module-footingpilecap)(length, width, thickness, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
-
-><code>[footingCaisson](./masonry-structure.scad#module-footingcaisson)(diam, depth, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
-
-><code>[pile](./masonry-structure.scad#module-pile)(diam, depth, type, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
+><code>[pillar](./structure.scad#module-pillar)(l, section, diameter, family, material, index, rounding, textSize, textDepth, textColor, info, cubic\_price, anchor, spin, orient);</code>  
 
 
 ## LibFile: 2D.scad
@@ -145,6 +152,8 @@ Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad
 
 ><code>level = [rendering](./_core/constants.scad#function-rendering)(); // Get current [rendering](./_core/constants.scad#function-rendering) level</code>  
 
+><code>value = [valueByRendering](./_core/constants.scad#function-valuebyrendering)(simple, standard, detailed);</code>  
+
 ><code>[corners](./_core/constants.scad#function-corners)(face); // Returns bottom face [corners](./_core/constants.scad#function-corners)</code>  
 
 
@@ -157,6 +166,13 @@ Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad
 
 ><code>points = [fibonacciSpiral](./_core/curves.scad#function-fibonaccispiral)(max\_width=100);</code>  
 ><code>[fibonacciSpiral](./_core/curves.scad#function-fibonaccispiral)(max\_height=80, render=true);</code>  
+
+
+## LibFile: distribute.scad
+
+### Section: 
+
+><code>[rectangularFrame](./_core/distribute.scad#module-rectangularframe)(iSize,oSize,section,[prioritize],[material],[anchor],[spin],[debug],[info])</code>  
 
 
 ## LibFile: geometry.scad
@@ -237,7 +253,16 @@ Constants: [`MATERIAL_DENSITY`](./_materials/_common.scad#constant-material_dens
 
 ><code>path = [railProfile](./_materials/metal.scad#function-railprofile)(width, height, thickness, head\_width, head\_height, foot\_width, rounding, anchor);</code>  
 
+><code>specs = [metalSpecs](./_materials/metal.scad#function-metalspecs)(metal\_name, property);</code>  
+
 ><code>vec = [resolveAnchor](./_materials/metal.scad#function-resolveanchor)(anchor, size);</code>  
+
+
+## LibFile: multi\_material.scad
+
+### Section: 
+
+><code>density = [materialSpec](./_materials/multi_material.scad#function-materialspec)(family,material,property);</code>  
 
 
 ## LibFile: wood.scad
