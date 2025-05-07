@@ -38,8 +38,8 @@ metadata in $meta for BIM integration. In IFC, maps to IfcSlab with PredefinedTy
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`length`             | Length in meters (default: $space_length or 1).
-`width`              | Width in meters (default: $space_width or 1).
+`l`                  | Length in meters (default: $space_length or 1).
+`w`                  | Width in meters (default: $space_width or 1).
 `wall`               | Wall thickness in mm (default: $space_wall or 0).
 `thickness`          | Slab thickness in mm (default: 180).
 `material`           | Material name from masonry.scad (default: "Concrete").

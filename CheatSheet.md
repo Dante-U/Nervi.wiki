@@ -19,6 +19,13 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 ><code>[hippedRoof](./roof.scad#module-hippedroof)(pitch, l, w, h, wall, extension, debug, anchor, spin, orient);</code>  
 
 
+## LibFile: stairs.scad
+
+### Section: 
+
+><code>[handrail](./stairs.scad#module-handrail)( total\_rise=2.8 );</code>  
+
+
 ## LibFile: masonry-structure.scad
 
 ### Section: 
@@ -34,6 +41,26 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 ><code>[footingCaisson](./masonry-structure.scad#module-footingcaisson)(diam, depth, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
 
 ><code>[pile](./masonry-structure.scad#module-pile)(diam, depth, type, material, unit\_price, anchor, spin, orient, info, ifc\_guid);</code>  
+
+
+## LibFile: structure.scad
+
+### Section: 
+
+><code>[beam](./structure.scad#module-beam)(l, section, family, material, index, rounding, textSize, textDepth, textColor, info, cubic\_price, anchor, spin, orient);</code>  
+
+><code>[pillar](./structure.scad#module-pillar)(l, section, diameter, family, material, index, rounding, textSize, textDepth, textColor, info, cubic\_price, anchor, spin, orient);</code>  
+
+
+## LibFile: roof.scad
+
+### Section: 
+
+><code>[gableRoof](./roof.scad#module-gableroof)(pitch,axis,l,w,h,wall,thickness);</code>  
+
+><code>[roofCut](./roof.scad#module-roofcut)(angle,rot\_axis,rot\_anchor,axis,[height\_cut]);</code>  
+
+><code>[hippedRoof](./roof.scad#module-hippedroof)(pitch, l, w, h, wall, extension, debug, anchor, spin, orient);</code>  
 
 
 ## LibFile: wood-structure.scad
@@ -62,6 +89,14 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 ><code>[extrudeMetalProfile](./metal-structure.scad#module-extrudemetalprofile)(section\_name, length, args, [anchor], [spin], [orient])</code>  
 
 
+## LibFile: furniture.scad
+
+### Section: 
+
+><code>shifts = [placeFurniture](./furniture.scad#functionmodule-placefurniture)(anchors, inset, vAlign);</code>  
+><code>[placeFurniture](./furniture.scad#functionmodule-placefurniture)(anchors, inset, debug, info ) { children(); }</code>  
+
+
 ## LibFile: electronic.scad
 
 ### Section: 
@@ -74,23 +109,6 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 ### Section: 
 
 ><code>[waterTank](./equipment.scad#module-watertank)(d, h, capacity, material, unit\_price, weight, anchor, spin, info);</code>  
-
-
-## LibFile: furniture.scad
-
-### Section: 
-
-><code>shifts = [placeFurniture](./furniture.scad#functionmodule-placefurniture)(anchors, inset, vAlign);</code>  
-><code>[placeFurniture](./furniture.scad#functionmodule-placefurniture)(anchors, inset, debug, info ) { children(); }</code>  
-
-
-## LibFile: structure.scad
-
-### Section: 
-
-><code>[beam](./structure.scad#module-beam)(l, section, family, material, index, rounding, textSize, textDepth, textColor, info, cubic\_price, anchor, spin, orient);</code>  
-
-><code>[pillar](./structure.scad#module-pillar)(l, section, diameter, family, material, index, rounding, textSize, textDepth, textColor, info, cubic\_price, anchor, spin, orient);</code>  
 
 
 ## LibFile: 2D.scad

@@ -49,11 +49,12 @@ Closed list of 2D points forming the HSS’s cross-section.
 
 **Example 1:** 
 
-<img align="left" alt="hssProfile() Example 1" src="images/metal/hssprofile.png" width="320" height="240">
+<img align="left" alt="hssProfile() Example 1" src="images/metal/hssprofile.png" width="640" height="480">
+
+<br clear="all" />
 
     include <_materials/metal.scad>
-
-<br clear="all" /><br/>
+    region(hssProfile(width = 50,height=50,thickness=3,rounding=1));
 
 ---
 
@@ -126,7 +127,7 @@ Closed list of 2D points forming the corner’s cross-section.
 
 **Example 1:** 
 
-<img align="left" alt="cornerProfile() Example 1" src="images/metal/cornerprofile.png" width="320" height="240">
+<img align="left" alt="cornerProfile() Example 1" src="images/metal/cornerprofile.png" width="640" height="480">
 
 <br clear="all" />
 
@@ -166,7 +167,7 @@ Closed list of 2D points forming the channel’s cross-section.
 
 **Example 1:** 
 
-<img align="left" alt="channelProfile() Example 1" src="images/metal/channelprofile.png" width="320" height="240">
+<img align="left" alt="channelProfile() Example 1" src="images/metal/channelprofile.png" width="640" height="480">
 
 <br clear="all" />
 
@@ -207,7 +208,7 @@ Closed list of 2D points forming the I-beam’s cross-section.
 
 **Example 1:** 
 
-<img align="left" alt="iBeamProfile() Example 1" src="images/metal/ibeamprofile.png" width="320" height="240">
+<img align="left" alt="iBeamProfile() Example 1" src="images/metal/ibeamprofile.png" width="640" height="480">
 
 <br clear="all" />
 
@@ -248,7 +249,7 @@ Closed list of 2D points forming the T-beam’s cross-section.
 
 **Example 1:** 
 
-<img align="left" alt="tBeamProfile() Example 1" src="images/metal/tbeamprofile.png" width="320" height="240">
+<img align="left" alt="tBeamProfile() Example 1" src="images/metal/tbeamprofile.png" width="640" height="480">
 
 <br clear="all" />
 
@@ -291,7 +292,7 @@ Closed list of 2D points forming the rail's cross-section.
 
 **Example 1:** 
 
-<img align="left" alt="railProfile() Example 1" src="images/metal/railprofile.png" width="320" height="240">
+<img align="left" alt="railProfile() Example 1" src="images/metal/railprofile.png" width="640" height="480">
 
 <br clear="all" />
 
@@ -330,7 +331,7 @@ If property is not defined, returns the complete specification structure for the
 **Example 1:** 
 
     include <_materials/metal.scad>
-    steel_density = metalSpecs("Steel", MATERIAL_DENSITY);
+    steel_density  = metalSpecs("Steel", MATERIAL_DENSITY);
     aluminum_specs = metalSpecs("Aluminum");
 
 <br clear="all" /><br/>

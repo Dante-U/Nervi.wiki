@@ -126,7 +126,7 @@ and +1 for even numbers. Works with integers only.
 **Example 1:** Test odd and even numbers
 
     include <_core/math.scad>
-    ColorScheme=Nature
+    ColorScheme=Tomorrow
     echo(evenOddSign(5)); // ECHO: -1
     echo(evenOddSign(6)); // ECHO: 1
 

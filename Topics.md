@@ -2,13 +2,13 @@
 
 An index of topics, with related functions, modules, and constants.
 
-**0**: [2D Geometry](#2d-geometry), [2D Shapes](#2d-shapes), [3D Geometry](#3d-geometry)
+**0**: [2D Geometry](#2d-geometry), [2D Shapes](#2d-shapes), [3D](#3d), [3D Geometry](#3d-geometry)
 
 **A**: [Alignment](#alignment), [Anchoring](#anchoring), [Anchors](#anchors), [Animation](#animation), [Architectural Modeling](#architectural-modeling), [Architecture](#architecture), [Attachment](#attachment)
 
 **B**: [Beams](#beams), [Bed](#bed), [Bezier Curves](#bezier-curves), [Boolean](#boolean), [Boolean Operations](#boolean-operations), [Bounding Box](#bounding-box), [Bounds](#bounds)
 
-**C**: [Chairs](#chairs), [Circle](#circle), [Cladding](#cladding), [Color](#color), [Colors](#colors), [Comparison](#comparison), [Constants](#constants), [Construction](#construction), [Control Flow](#control-flow), [Cost Estimation](#cost-estimation), [Costing](#costing), [Curves](#curves)
+**C**: [Chairs](#chairs), [Circle](#circle), [Cladding](#cladding), [Color](#color), [Colors](#colors), [Comparison](#comparison), [Constants](#constants), [Construction](#construction), [Control Flow](#control-flow), [Cost Estimation](#cost-estimation), [Costing](#costing), [Curves](#curves), [Cylinders](#cylinders)
 
 **D**: [Data Structures](#data-structures), [Decoration](#decoration), [Decorative](#decorative), [Dimensions](#dimensions), [Directions](#directions), [Display](#display), [Dresser](#dresser)
 
@@ -32,7 +32,7 @@ An index of topics, with related functions, modules, and constants.
 
 **R**: [Radius](#radius), [Rectangle](#rectangle), [Rendering](#rendering), [Roofing](#roofing), [Rooms](#rooms)
 
-**S**: [Search](#search), [Shapes](#shapes), [Shelf](#shelf), [Size](#size), [Slab](#slab), [Specifications](#specifications), [Spirals](#spirals), [Stools](#stools), [String](#string), [String Formatting](#string-formatting), [String Manipulation](#string-manipulation), [Structural](#structural), [Structures](#structures), [Superstructure](#superstructure)
+**S**: [Safety](#safety), [Search](#search), [Shapes](#shapes), [Shelf](#shelf), [Size](#size), [Slab](#slab), [Specifications](#specifications), [Spirals](#spirals), [Stairs](#stairs), [Stools](#stools), [String](#string), [String Formatting](#string-formatting), [String Manipulation](#string-manipulation), [Structural](#structural), [Structures](#structures), [Superstructure](#superstructure)
 
 **T**: [Tables](#tables), [Tagging](#tagging), [Tanks](#tanks), [Text](#text), [Text Formatting](#text-formatting), [Text Processing](#text-processing), [Transformation](#transformation), [Transformations](#transformations), [Trigonometry](#trigonometry)
 
@@ -49,6 +49,10 @@ An index of topics, with related functions, modules, and constants.
 ### 2D Shapes
 
 - [`vesicaPiscis()`](./_core/2D.scad#module-vesicapiscis) Mod – Creates a 2D Vesica Piscis shape.
+
+### 3D
+
+- [`pieSlice()`](./_core/3D.scad#module-pieslice) Mod – Creates a 3D pie slice (cylindrical sector) with specified dimensions
 
 ### 3D Geometry
 
@@ -85,6 +89,7 @@ An index of topics, with related functions, modules, and constants.
 - [`gableRoof()`](./roof.scad#module-gableroof) Mod – Creates a gabled roof structure with adjustable pitch and dimensions.
 - [`gableShape()`](./_core/3D.scad#module-gableshape) Mod – Creates a gable-shaped prism with adjustable pitch and thickness.
 - [`graduatedWall()`](./space.scad#module-graduatedwall) Mod – Creates a wall with alternating colored segments.
+- [`handrail()`](./stairs.scad#module-handrail) Mod – Creates a parametric handrail for staircases.
 - [`hasSpaceParent()`](./space.scad#function-hasspaceparent) Func – Checks if the space module is a direct parent in the call stack.
 - [`hippedRoof()`](./roof.scad#module-hippedroof) Mod – Creates a hipped roof structure with adjustable dimensions and pitch.
 - [`hipsBeam()`](./roof.scad#module-hipsbeam) Mod – Places rafters along hip edges of a roof structure.
@@ -100,7 +105,9 @@ An index of topics, with related functions, modules, and constants.
 - [`slab()`](./masonry-structure.scad#module-slab) Mod – Creates a parametric slab with customizable dimensions
 - [`space()`](./space.scad#module-space) Mod – Creates a 3D architectural space with walls and optional metadata. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
 - [`spaceWrapper()`](./space.scad#module-spacewrapper) Mod – Wraps a space with attachment capabilities.
+- [`spiralStairs()`](./stairs.scad#module-spiralstairs) Mod – Creates a parametric spiral staircase.
 - [`stack()`](./_core/utils.scad#module-stack) Mod – Stacks a child geometry on top of a parent, centered in x-y.
+- [`stairs()`](./stairs.scad#module-stairs) Mod – Creates a parametric staircase with customizable dimensions.
 - [`trunkPlatform()`](./wood-structure.scad#module-trunkplatform) Mod – Creates a foundational platform supported by vertical and horizontal logs.
 - [`wallFooting()`](./masonry-structure.scad#module-wallfooting) Mod – Creates a parametric strip footing for walls.
 - [`wallGeometry()`](./space.scad#function-wallgeometry) Func – Generates 2D points for a wall's surface in a space.
@@ -209,6 +216,10 @@ An index of topics, with related functions, modules, and constants.
 
 - [`arc()`](./_core/2D.scad#module-arc) Mod – Creates a 2D arc with specified radius, thickness, and angle range.
 - [`sine_formula()`](./_core/curves.scad#function-sine_formula) Func – Calculates the y-value for a specific sine curve formula.
+
+### Cylinders
+
+- [`pieSlice()`](./_core/3D.scad#module-pieslice) Mod – Creates a 3D pie slice (cylindrical sector) with specified dimensions
 
 ### Data Structures
 
@@ -348,6 +359,7 @@ An index of topics, with related functions, modules, and constants.
 - [`midpoint()`](./_core/geometry.scad#function-midpoint) Func – Calculates the midpoint between two points.
 - [`miterCut()`](./_core/utils.scad#module-mitercut) Mod – Creates a miter cut for profiles,tubes or any geometry using BOSL2 attach
 - [`perimeter()`](./_core/2D.scad#function-perimeter) Func – Calculates the perimeter of a 2D rectangle.
+- [`pieSlice()`](./_core/3D.scad#module-pieslice) Mod – Creates a 3D pie slice (cylindrical sector) with specified dimensions
 - [`placeOpening()`](./space.scad#module-placeopening) Mod – Places openings (e.g., doors, windows) on space walls.
 - [`plank()`](./wood-structure.scad#module-plank) Mod – Creates a rounded cuboid plank with optional indexed text. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
 - [`radiusFromChord()`](./_core/2D.scad#function-radiusfromchord) Func – Calculates the radius of a circle from a chord length and y-coordinate.
@@ -409,6 +421,8 @@ An index of topics, with related functions, modules, and constants.
 
 - [`bed()`](./furniture.scad#module-bed) Mod – Creates a parametric bed with adjustable size and features.
 - [`slab()`](./masonry-structure.scad#module-slab) Mod – Creates a parametric slab with customizable dimensions
+- [`spiralStairs()`](./stairs.scad#module-spiralstairs) Mod – Creates a parametric spiral staircase.
+- [`stairs()`](./stairs.scad#module-stairs) Mod – Creates a parametric staircase with customizable dimensions.
 
 ### Interior Systems
 
@@ -631,6 +645,10 @@ An index of topics, with related functions, modules, and constants.
 
 - [`slab()`](./masonry-structure.scad#module-slab) Mod – Creates a parametric slab with customizable dimensions
 
+### Safety
+
+- [`handrail()`](./stairs.scad#module-handrail) Mod – Creates a parametric handrail for staircases.
+
 ### Search
 
 - [`findMeta()`](./_core/metadata.scad#function-findmeta) Func – Finds a metadata entry by field name.
@@ -641,6 +659,7 @@ An index of topics, with related functions, modules, and constants.
 - [`arc()`](./_core/2D.scad#module-arc) Mod – Creates a 2D arc with specified radius, thickness, and angle range.
 - [`parallelepiped()`](./_core/3D.scad#module-parallelepiped) Mod – Extrudes a parallelogram into a 3D parallelepiped with specified depth.
 - [`parallelogram()`](./_core/2D.scad#function-parallelogram) Func – Generates a 2D parallelogram path with optional skew and rounded corners.
+- [`pieSlice()`](./_core/3D.scad#module-pieslice) Mod – Creates a 3D pie slice (cylindrical sector) with specified dimensions
 
 ### Shelf
 
@@ -663,6 +682,12 @@ An index of topics, with related functions, modules, and constants.
 - [`fibonacciSpiral()`](./_core/curves.scad#function-fibonaccispiral) Func – Generates a Fibonacci (golden) spiral path with optional bounds and centering.
 - [`goldenRectangle()`](./_core/2D.scad#module-goldenrectangle) Mod – Creates a golden rectangle with an inscribed Fibonacci spiral.
 - [`radius()`](./_core/2D.scad#function-radius) Func – Calculates radius of golden spiral at a given angle
+
+### Stairs
+
+- [`handrail()`](./stairs.scad#module-handrail) Mod – Creates a parametric handrail for staircases.
+- [`spiralStairs()`](./stairs.scad#module-spiralstairs) Mod – Creates a parametric spiral staircase.
+- [`stairs()`](./stairs.scad#module-stairs) Mod – Creates a parametric staircase with customizable dimensions.
 
 ### Stools
 

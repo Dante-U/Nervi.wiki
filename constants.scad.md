@@ -432,7 +432,7 @@ RENDER_STANDARD if undefined. Use this to control rendering behavior in modules.
 **Example 1:** Conditional rendering based on level
 
     include <_core/constants.scad>
-    ColorScheme=Nature
+    ColorScheme=Tomorrow
     level = rendering();
     if (level == RENDER_SIMPLIFIED) {
         cube(10, center=true);
