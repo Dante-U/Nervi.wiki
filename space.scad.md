@@ -47,8 +47,6 @@ Wall default thickness
 
 **See Also:** [slab()](./masonry-structure.scad#module-slab), [hasSpaceParent()](#function-hasspaceparent)
 
-**See Also:** [wallGeometry()](#function-wallgeometry)
-
 **Usage:** 
 
 - space(l, w, h, wall,[except], [wall_material], [debug], [spin], [info], [name]);
@@ -94,7 +92,7 @@ $space_wall | Default wall thickness (m). Optional.
 <br clear="all" />
 
     include <space.scad>
-    space(l=3, w=2, h=2.5, wall=200, name="Room", except=["FRONT"],debug=true);
+    space(l=3, w=2, h=2.5, wall=200, name="Room", except=[FRONT],debug=true);
 
 ---
 

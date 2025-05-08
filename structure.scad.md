@@ -1,5 +1,10 @@
 # LibFile: structure.scad
 
+A library for creating parametric structural components in OpenSCAD, designed for BIM and superstructure design.
+Provides modules to generate beams and pillars with configurable materials (wood, metal, concrete), cross-sections
+(rectangular or circular for pillars), and optional indexed text. Leverages BOSL2 for geometry, attachments, and
+rendering. Supports IFC metadata for BIM integration, with material-specific properties and cost calculations.
+Uses meters for lengths and millimeters for cross-sectional dimensions, with robust assertions for validation.
 
 To use, add the following lines to the beginning of your file:
 

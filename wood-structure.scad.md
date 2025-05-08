@@ -1,5 +1,10 @@
 # LibFile: wood-structure.scad
 
+A library for creating parametric wood-based structural components in OpenSCAD, designed for
+superstructure and architectural applications. Provides modules for wood-framed walls, platforms,
+joist systems, decking, cladding, V-shaped panel grids, sheathing, and pillars (rectangular and oblique).
+Supports customizable materials, BIM metadata, and BOSL2 for geometry, attachments, and rendering.
+Uses meters for large dimensions, millimeters for small ones, with robust assertions for validation.
 
 To use, add the following lines to the beginning of your file:
 

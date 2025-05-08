@@ -43,26 +43,23 @@ The module aligns the 2D path appropriately based on the direction and performs 
 `path`               | Optional 2D path (list of [x, y] points). If not provided, the children() geometry is used.
 `center`             | Center the geometry Default : false
 
-**Example 1:** 
+**Example 1:** Extrudes a 10x5 square 20 mm along the X-axis
 
 <img align="left" alt="extrude() Example 1" src="images/utils/extrude.png" width="320" height="240">
 
     include <_core/utils.scad>
     path 		= square([10, 5], center=true);
-    extrude(length=20, dir=RIGHT, path=path);
-    // Extrudes a 10x5 square 20 mm along the X-axis
+    extrude(height=20, dir=RIGHT, path=path);
 
 <br clear="all" /><br/>
 
-**Example 2:** 
+**Example 2:** Extrudes a circle 15 mm along the negative Y-axis
 
 <img align="left" alt="extrude() Example 2" src="images/utils/extrude_2.png" width="320" height="240">
 
     include <_core/utils.scad>
-    extrude(length=15, dir=FWD) {
+    extrude(height=15, dir=FWD)
       circle(r=5, $fn=32);
-    }
-    // Extrudes a circle 15 mm along the negative Y-axis
 
 <br clear="all" /><br/>
 

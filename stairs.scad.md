@@ -1,5 +1,10 @@
 # LibFile: stairs.scad
 
+A library for creating parametric staircases in OpenSCAD, designed for superstructure and interior design.
+Provides modules for straight, L-shaped, U-shaped, and spiral staircases, with configurable steps, handrails,
+and materials (wood, metal, masonry). Supports BOSL2 for geometry, attachments, and rendering. Includes
+a standalone handrail module for custom configurations. Uses meters for large dimensions, millimeters for
+small ones, with robust assertions for validation.
 
 To use, add the following lines to the beginning of your file:
 
@@ -30,13 +35,15 @@ and optional handrails.
 -------------------- | ------------
 `type`               | Type of stairs ("straight", "l_shaped", "u_shaped") (default: "straight").
 `w`                  | Total width of the staircase in meters (default: 0.9).
-`total_rise`         | Total height of the staircase (required or uses $room_height).
+`total_rise`         | Total height of the staircase in meters (required or uses $space_height).
 `l`                  | Total horizontal length of the staircase in meters (calculated from run*steps if not provided).
 `steps`              | Number of steps (calculated from height/rise if not provided).
 `rise`               | Theoretical Height of each step (default: 170).
 `run`                | Depth of each step (default: 250).
+`mount`              | 
 `family`             | Material family
 `thickness`          | Thickness of each step (default: 40).
+`slab_thickness`     | Slab thickness when family is "Masonry"
 `handrails`          | Include handrails (default: no). Could be empty , [LEFT] or [RIGHT] or both [ LEFT , RIGHT ]
 `rail_height`        | Height of handrail from step (default: 900).
 `rail_width`         | Width of handrail (default: 40).
@@ -49,7 +56,7 @@ and optional handrails.
 <img align="left" alt="stairs() Example 1" src="images/stairs/stairs.png" width="320" height="240">
 
     include <stairs.scad>
-    stairs(w=1, total_rise=2800, handrails=[RIGHT]);
+    stairs(w=1, total_rise=2.8, handrails=[RIGHT]);
 
 <br clear="all" /><br/>
 
@@ -58,7 +65,7 @@ and optional handrails.
 <img align="left" alt="stairs() Example 2" src="images/stairs/stairs_2.png" width="320" height="240">
 
     include <stairs.scad>
-    stairs(w=.9, total_rise=2600, type="l_shaped", steps=15);
+    stairs(w=.9, total_rise=2.6, type="l_shaped", steps=15);
 
 <br clear="all" /><br/>
 
@@ -67,7 +74,7 @@ and optional handrails.
 <img align="left" alt="stairs() Example 3" src="images/stairs/stairs_3.png" width="320" height="240">
 
     include <stairs.scad>
-    stairs(w=1.2, total_rise=3000, type="u_shaped");
+    stairs(w=1.2, total_rise=3, type="u_shaped");
 
 <br clear="all" /><br/>
 
