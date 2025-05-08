@@ -23,7 +23,7 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 
 ### Section: 
 
-><code>[handrail](./stairs.scad#module-handrail)( total\_rise=2.8 );</code>  
+><code>[handrail](./stairs.scad#module-handrail)( w,total\_rise,[l],[rise],[run],[sides],mount,[rail\_height],[rail\_diam],[post\_diam],[post\_interval],[material\_rail],[material\_post] );</code>  
 
 
 ## LibFile: masonry-structure.scad
@@ -50,17 +50,6 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 ><code>[beam](./structure.scad#module-beam)(l, section, family, material, index, rounding, textSize, textDepth, textColor, info, cubic\_price, anchor, spin, orient);</code>  
 
 ><code>[pillar](./structure.scad#module-pillar)(l, section, diameter, family, material, index, rounding, textSize, textDepth, textColor, info, cubic\_price, anchor, spin, orient);</code>  
-
-
-## LibFile: roof.scad
-
-### Section: 
-
-><code>[gableRoof](./roof.scad#module-gableroof)(pitch,axis,l,w,h,wall,thickness);</code>  
-
-><code>[roofCut](./roof.scad#module-roofcut)(angle,rot\_axis,rot\_anchor,axis,[height\_cut]);</code>  
-
-><code>[hippedRoof](./roof.scad#module-hippedroof)(pitch, l, w, h, wall, extension, debug, anchor, spin, orient);</code>  
 
 
 ## LibFile: wood-structure.scad

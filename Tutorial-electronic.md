@@ -39,6 +39,7 @@ Place a 75-inch television on the back wall of a space
 
 ```openscad
 include <Nervi/space.scad>
+include <Nervi/masonry-structure.scad>
 include <Nervi/electronic.scad>
 
 space(3,2,2,debug=true,except=[FRONT,RIGHT]){

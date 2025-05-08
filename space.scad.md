@@ -1,5 +1,16 @@
 # LibFile: space.scad
 
+A library for defining and manipulating architectural spaces in OpenSCAD,
+tailored for building information modeling (BIM) and superstructure design.
+Provides modules and functions to create 3D spaces with walls, attach geometry,
+place openings (e.g., doors, windows), and manage metadata for IFC (Industry
+Foundation Classes) integration. Leverages BOSL2 for attachment mechanisms,
+geometric operations, and efficient rendering. The library supports both 3D
+visualizations and 2D plan views, with context-aware behavior for walls,
+dividers, and openings. Units are handled consistently (meters for large
+dimensions, millimeters for small ones), with robust assertions for validation.
+Includes utilities for calculating bounding boxes, generating wall geometry,
+and checking parent modules in the call stack.
 
 To use, add the following lines to the beginning of your file:
 

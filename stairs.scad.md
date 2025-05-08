@@ -35,6 +35,7 @@ and optional handrails.
 `steps`              | Number of steps (calculated from height/rise if not provided).
 `rise`               | Theoretical Height of each step (default: 170).
 `run`                | Depth of each step (default: 250).
+`family`             | Material family
 `thickness`          | Thickness of each step (default: 40).
 `handrails`          | Include handrails (default: no). Could be empty , [LEFT] or [RIGHT] or both [ LEFT , RIGHT ]
 `rail_height`        | Height of handrail from step (default: 900).
@@ -129,7 +130,7 @@ and rotation. Supports optional central column and handrails.
 
 **Usage:** 
 
-- handrail( total_rise=2.8 );
+- handrail( w,total_rise,[l],[rise],[run],[sides],mount,[rail_height],[rail_diam],[post_diam],[post_interval],[material_rail],[material_post] );
 
 **Description:** 
 
@@ -142,9 +143,9 @@ U-shaped extensions.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`width`              | Width of the staircase in meters (default: 0).
+`w`                  | Width of the staircase in meters (default: 0).
 `total_rise`         | Total height of the staircase (required or uses $room_height).
-`length`             | Length of the rail when total_rise is 0.
+`l`                  | Length of the rail when total_rise is 0 in meters.
 `length`             | Total horizontal length of the staircase (required).
 `steps`              | Number of steps (required).
 `rise`               | Height of each step (default: 170).
