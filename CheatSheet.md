@@ -23,6 +23,7 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 
 ### Section: 
 
+Constants: [`STANDARD_MOUNT`](./stairs.scad#constant-standard_mount) [`FLUSH_MOUNT`](./stairs.scad#constant-flush_mount) [`STRAIGHT`](./stairs.scad#constant-straight) [`L_SHAPED`](./stairs.scad#constant-l_shaped) [`U_SHAPED`](./stairs.scad#constant-u_shaped)
 ><code>[handrail](./stairs.scad#module-handrail)( w,total\_rise,[l],[rise],[run],[sides],mount,[rail\_height],[rail\_diam],[post\_diam],[post\_interval],[material\_rail],[material\_post] );</code>  
 
 
@@ -50,6 +51,8 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 ><code>[beam](./structure.scad#module-beam)(l, section, family, material, index, rounding, textSize, textDepth, textColor, info, cubic\_price, anchor, spin, orient);</code>  
 
 ><code>[pillar](./structure.scad#module-pillar)(l, section, diameter, family, material, index, rounding, textSize, textDepth, textColor, info, cubic\_price, anchor, spin, orient);</code>  
+
+><code>[rectangularFrame](./structure.scad#module-rectangularframe)(iSize,oSize,section,[prioritize],[material],[anchor],[spin],[debug],[info])</code>  
 
 
 ## LibFile: wood-structure.scad
@@ -113,13 +116,6 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 ><code>r = [radiusFromChord](./_core/2D.scad#function-radiusfromchord)(L=10, h=3); // Radius of circle with chord length 10 at y=3</code>  
 
 
-## LibFile: 3D.scad
-
-### Section: 
-
-><code>[gableShape](./_core/3D.scad#module-gableshape)(length=10, width=8, pitch=30, thickness=1);</code>  
-
-
 ## LibFile: assert.scad
 
 ### Section: 
@@ -147,14 +143,14 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 
 ><code>spec = [matColorSpec](./_core/colors.scad#function-matcolorspec)(material, fallBack);</code>  
 
-><code>[apply\_color](./_core/colors.scad#module-apply_color)() { &lt;geometry&gt; }</code>  
+><code>[applyColor](./_core/colors.scad#module-applycolor)() { &lt;geometry&gt; }</code>  
 
 
 ## LibFile: constants.scad
 
 ### Section: 
 
-Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad#constant-y) [`Z`](./_core/constants.scad#constant-z) [`HORIZONTAL`](./_core/constants.scad#constant-horizontal) [`VERTICAL`](./_core/constants.scad#constant-vertical) [`SIDES`](./_core/constants.scad#constant-sides) [`INCH`](./_core/constants.scad#constant-inch) [`OFFSET`](./_core/constants.scad#constant-offset) [`CLEARANCE`](./_core/constants.scad#constant-clearance) [`EPSILON`](./_core/constants.scad#constant-epsilon) [`GRAVITY`](./_core/constants.scad#constant-gravity) [`RENDER_SIMPLIFIED`](./_core/constants.scad#constant-render_simplified) [`RENDER_STANDARD`](./_core/constants.scad#constant-render_standard) [`RENDER_DETAILED`](./_core/constants.scad#constant-render_detailed) [`VIEW_3D`](./_core/constants.scad#constant-view_3d) [`VIEW_PLAN`](./_core/constants.scad#constant-view_plan) [`VIEW_ELEVATION`](./_core/constants.scad#constant-view_elevation)
+Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad#constant-y) [`Z`](./_core/constants.scad#constant-z) [`HORIZONTAL`](./_core/constants.scad#constant-horizontal) [`VERTICAL`](./_core/constants.scad#constant-vertical) [`SIDES`](./_core/constants.scad#constant-sides) [`INCH`](./_core/constants.scad#constant-inch) [`OFFSET`](./_core/constants.scad#constant-offset) [`CLEARANCE`](./_core/constants.scad#constant-clearance) [`CR`](./_core/constants.scad#constant-cr) [`EPSILON`](./_core/constants.scad#constant-epsilon) [`GRAVITY`](./_core/constants.scad#constant-gravity) [`RENDER_SIMPLIFIED`](./_core/constants.scad#constant-render_simplified) [`RENDER_STANDARD`](./_core/constants.scad#constant-render_standard) [`RENDER_DETAILED`](./_core/constants.scad#constant-render_detailed) [`VIEW_3D`](./_core/constants.scad#constant-view_3d) [`VIEW_PLAN`](./_core/constants.scad#constant-view_plan) [`VIEW_ELEVATION`](./_core/constants.scad#constant-view_elevation) [`MATERIAL_DENSITY`](./_core/constants.scad#constant-material_density) [`MATERIAL_COMPRESSIVE_STRENGTH`](./_core/constants.scad#constant-material_compressive_strength) [`MATERIAL_ELASTICITY`](./_core/constants.scad#constant-material_elasticity) [`MATERIAL_STRENGTH_CLASS`](./_core/constants.scad#constant-material_strength_class) [`MATERIAL_APPLICATION`](./_core/constants.scad#constant-material_application) [`MATERIAL_DESCRIPTION`](./_core/constants.scad#constant-material_description) [`STRUCTURE_MATERIAL_FAMILIES`](./_core/constants.scad#constant-structure_material_families)
 ><code>volume\_m3 = [mm3\_to\_m3](./_core/constants.scad#function-mm3_to_m3)(volume\_mm3);</code>  
 
 ><code>level = [rendering](./_core/constants.scad#function-rendering)(); // Get current [rendering](./_core/constants.scad#function-rendering) level</code>  
@@ -162,6 +158,10 @@ Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad
 ><code>value = [valueByRendering](./_core/constants.scad#function-valuebyrendering)(simple, standard, detailed);</code>  
 
 ><code>[corners](./_core/constants.scad#function-corners)(face); // Returns bottom face [corners](./_core/constants.scad#function-corners)</code>  
+
+><code>valid = [isValidMaterialFamilies](./_core/constants.scad#function-isvalidmaterialfamilies)(value);</code>  
+
+><code>material = [materialFamilyToMaterial](./_core/constants.scad#function-materialfamilytomaterial)(family);</code>  
 
 
 ## LibFile: curves.scad
@@ -173,13 +173,6 @@ Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad
 
 ><code>points = [fibonacciSpiral](./_core/curves.scad#function-fibonaccispiral)(max\_width=100);</code>  
 ><code>[fibonacciSpiral](./_core/curves.scad#function-fibonaccispiral)(max\_height=80, render=true);</code>  
-
-
-## LibFile: distribute.scad
-
-### Section: 
-
-><code>[rectangularFrame](./_core/distribute.scad#module-rectangularframe)(iSize,oSize,section,[prioritize],[material],[anchor],[spin],[debug],[info])</code>  
 
 
 ## LibFile: geometry.scad
@@ -203,7 +196,7 @@ Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad
 
 ## LibFile: metadata.scad
 
-### Section: Constants
+### Section: 
 
 ><code>result = [parseMetricUnit](./_core/metadata.scad#function-parsemetricunit)(str);</code>  
 
@@ -212,7 +205,6 @@ Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad
 
 ### Section: 
 
-Constants: [`CR`](./_core/strings.scad#constant-cr)
 ><code>weight\_str = [formatWeight](./_core/strings.scad#function-formatweight)(value);</code>  
 
 
@@ -229,12 +221,6 @@ Constants: [`CR`](./_core/strings.scad#constant-cr)
 ><code>[alignWith](./_core/utils.scad#module-alignwith)( segment, twist ) { ...  };</code>  
 
 
-## LibFile: \_common.scad
-
-### Section: 
-
-Constants: [`MATERIAL_DENSITY`](./_materials/_common.scad#constant-material_density) [`MATERIAL_COMPRESSIVE_STRENGTH`](./_materials/_common.scad#constant-material_compressive_strength) [`MATERIAL_ELASTICITY`](./_materials/_common.scad#constant-material_elasticity) [`MATERIAL_STRENGTH_CLASS`](./_materials/_common.scad#constant-material_strength_class) [`MATERIAL_APPLICATION`](./_materials/_common.scad#constant-material_application) [`MATERIAL_DESCRIPTION`](./_materials/_common.scad#constant-material_description)
-
 ## LibFile: masonry.scad
 
 ### Section: 
@@ -245,6 +231,8 @@ Constants: [`MATERIAL_DENSITY`](./_materials/_common.scad#constant-material_dens
 ## LibFile: metal.scad
 
 ### Section: 
+
+><code>specs = [metalSpecs](./_materials/metal.scad#function-metalspecs)(metal\_name, property);</code>  
 
 ><code>path = [hssProfile](./_materials/metal.scad#function-hssprofile)(width, height, thickness,rounding, anchor);</code>  
 
@@ -259,8 +247,6 @@ Constants: [`MATERIAL_DENSITY`](./_materials/_common.scad#constant-material_dens
 ><code>path = [tBeamProfile](./_materials/metal.scad#function-tbeamprofile)(width, height, flange\_thickness, web\_thickness,rounding, anchor);</code>  
 
 ><code>path = [railProfile](./_materials/metal.scad#function-railprofile)(width, height, thickness, head\_width, head\_height, foot\_width, rounding, anchor);</code>  
-
-><code>specs = [metalSpecs](./_materials/metal.scad#function-metalspecs)(metal\_name, property);</code>  
 
 ><code>vec = [resolveAnchor](./_materials/metal.scad#function-resolveanchor)(anchor, size);</code>  
 

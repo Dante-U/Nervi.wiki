@@ -18,6 +18,7 @@ To use, add the following lines to the beginning of your file:
 - [`lineIntersection()`](#function-lineintersection) – Computes the intersection point of two 2D line segments.
 - [`linePolygonIntersection()`](#function-linepolygonintersection) – Finds all intersection points between a 2D line segment and a polygon.
 - [`isLineIntersectsPolygon()`](#function-islineintersectspolygon) – Checks if a 2D line segment intersects a polygon.
+- [`perimeter()`](#function-perimeter) – Calculates the perimeter of a 2D rectangle.
 
 
 ### Function: centerPath()
@@ -319,6 +320,34 @@ otherwise. Optimized to stop checking after the first intersection is found.
 `line`               | Line segment as a list of two 2D points.
 `path`               | List of 2D points defining a closed polygon.
 `eps`                | Tolerance for point comparison in intersection checks [default: 1e-6].
+
+---
+
+### Function: perimeter()
+
+**Synopsis:** Calculates the perimeter of a 2D rectangle.
+
+**Topics:** [Geometry](Topics#geometry), [Measurement](Topics#measurement)
+
+**Description:** 
+
+Computes the perimeter of a rectangle given its size as a 2D vector [width, height].
+The perimeter is calculated as 2 * width + 2 * height.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`size`               | Vector [x, y] representing the width (x) and height (y) of the rectangle (in mm).
+
+**Example 1:** 
+
+    include <_core/geometry.scad>
+    size = [10, 5];
+    peri = perimeter(size);
+    echo(peri); // Outputs: 30
+
+<br clear="all" /><br/>
 
 ---
 

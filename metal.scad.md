@@ -7,6 +7,7 @@ To use, add the following lines to the beginning of your file:
 
 ## File Contents
 
+- [`metalSpecs()`](#function-metalspecs) – Retrieves metal specifications by name and property.
 - [`hssProfile()`](#function-hssprofile) – Generates a 2D path for a hollow structural section (HSS) profile.
 - [`pipeProfile()`](#function-pipeprofile) – Generates a 2D path for a circular pipe profile.
 - [`cornerProfile()`](#function-cornerprofile) – Generates a 2D path for an L-shaped corner (angle) profile with optional rounding.
@@ -14,9 +15,45 @@ To use, add the following lines to the beginning of your file:
 - [`iBeamProfile()`](#function-ibeamprofile) – Generates a 2D path for an I-beam profile.
 - [`tBeamProfile()`](#function-tbeamprofile) – Generates a 2D path for a T-beam profile.
 - [`railProfile()`](#function-railprofile) – Generates a 2D path for a rail profile (T-shaped with wider head).
-- [`metalSpecs()`](#function-metalspecs) – Retrieves metal specifications by name and property.
 - [`resolveAnchor()`](#function-resolveanchor) – Converts named or numeric anchors to 2D/3D vectors.
 
+
+### Function: metalSpecs()
+
+**Synopsis:** Retrieves metal specifications by name and property.
+
+**Topics:** [Materials](Topics#materials), [Metal Properties](Topics#metal-properties), [Construction](Topics#construction)
+
+**Usage:** 
+
+- specs = metalSpecs(metal_name, property);
+
+**Description:** 
+
+Provides access to metal specifications from the metal_specs structure by metal name.
+Can return either the complete specification for a metal type or a specific property.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`metal_name`         | The name of the metal to look up in the metal_specs structure.
+`property`           | Optional. Specific property index to retrieve (uses constants like MATERIAL_DENSITY).
+
+**Returns:** 
+
+If property is defined, returns the specific property value for the metal.
+If property is not defined, returns the complete specification structure for the metal.
+
+**Example 1:** 
+
+    include <_materials/metal.scad>
+    steel_density  = metalSpecs("Steel", MATERIAL_DENSITY);
+    aluminum_specs = metalSpecs("Aluminum");
+
+<br clear="all" /><br/>
+
+---
 
 ### Function: hssProfile()
 
@@ -298,43 +335,6 @@ Closed list of 2D points forming the rail's cross-section.
 
     include <_materials/metal.scad>
     region(railProfile(width=80, height=100, thickness=10, head_width=40, head_height=20, foot_width=80, rounding=3, anchor=CENTER));
-
----
-
-### Function: metalSpecs()
-
-**Synopsis:** Retrieves metal specifications by name and property.
-
-**Topics:** [Materials](Topics#materials), [Metal Properties](Topics#metal-properties), [Construction](Topics#construction)
-
-**Usage:** 
-
-- specs = metalSpecs(metal_name, property);
-
-**Description:** 
-
-Provides access to metal specifications from the metal_specs structure by metal name.
-Can return either the complete specification for a metal type or a specific property.
-
-**Arguments:** 
-
-<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
--------------------- | ------------
-`metal_name`         | The name of the metal to look up in the metal_specs structure.
-`property`           | Optional. Specific property index to retrieve (uses constants like MATERIAL_DENSITY).
-
-**Returns:** 
-
-If property is defined, returns the specific property value for the metal.
-If property is not defined, returns the complete specification structure for the metal.
-
-**Example 1:** 
-
-    include <_materials/metal.scad>
-    steel_density  = metalSpecs("Steel", MATERIAL_DENSITY);
-    aluminum_specs = metalSpecs("Aluminum");
-
-<br clear="all" /><br/>
 
 ---
 

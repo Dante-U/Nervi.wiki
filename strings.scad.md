@@ -8,7 +8,6 @@ To use, add the following lines to the beginning of your file:
 
 ## File Contents
 
-- [`CR`](#constant-cr)
 - [`str_center_pad()`](#function-str_center_pad) – Centers a string with padding.
 - [`str_left_pad()`](#function-str_left_pad) – Left-pads a string with a specified character to reach a given length.
 - [`replace()`](#function-replace) – Replaces all occurrences of a pattern in a string with a replacement string.
@@ -28,14 +27,6 @@ To use, add the following lines to the beginning of your file:
 - [`join()`](#function-join)
 - [`formatWeight()`](#function-formatweight) – Formats a weight in kilograms or tons with appropriate units.
 
-
-### Constant: CR
-
-**Description:** 
-
-Carriage return
-
----
 
 ### Function: str\_center\_pad()
 

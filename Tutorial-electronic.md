@@ -1,4 +1,4 @@
-# Electronic devices
+# Electronic devices tutorial
 
 
 ## Television
@@ -26,12 +26,13 @@ Parameters :
 Create a 55-inch television with a 1600 mm stand.
 
 ```openscad
-include <Nervi/space.scad>
 include <Nervi/electronic.scad>
-
 television(size=55, height=1600);
 ```
 ![Figure 1](images/tutorials/electronic_1.png)
+
+> [!IMPORTANT]  
+> By default televisions are oriented up to be easily attached to walls
 
 ### Example 2: 
 

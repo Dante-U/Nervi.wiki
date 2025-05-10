@@ -1,5 +1,4 @@
-# Wood Structure
-
+# Wood Structure tutorial
 
 
 ## Wood-framed wall

@@ -360,30 +360,30 @@ The rafter is centered by default, with BOT anchor aligning the bottom face.
 `rounding`           | Corner radius for smoothing edges [default: 0].
 `debug`              | If true, shows 2D profile instead of 3D extrusion [default: false].
 
-**Example 1:** 
+**Example 1:** Simple rafter
 
 <img align="left" alt="rafter() Example 1" src="images/roof/rafter.png" width="320" height="240">
 
 <br clear="all" />
 
     include <roof.scad>
-    rafter(section=[2, 4], length=10, pitch1=30, pitch2=30, rounding=0.5);
+    rafter(section=[60, 120], length=1200, anchor=CENTER, debug=true);
 
-**Example 2:** 
+**Example 2:** Pitch 1 and 2 of 30°
 
 <img align="left" alt="rafter() Example 2" src="images/roof/rafter_2.png" width="320" height="240">
 
+<br clear="all" />
+
     include <roof.scad>
-    rafter(section=[2, 4], length=8, anchor=CENTER, debug=true);
+    rafter(section=[60, 120], length=1200, pitch1=30, pitch2=30, rounding=0.5);
 
-<br clear="all" /><br/>
-
-**Example 3:** 
+**Example 3:** Pitch 1 of -45° and spin of 45°
 
 <img align="left" alt="rafter() Example 3" src="images/roof/rafter_3.png" width="320" height="240">
 
     include <roof.scad>
-    rafter(section=[3, 5], length=12, pitch1=-45, spin=45);
+    rafter(section=[60, 120], length=1200, pitch1=-45, spin=45);
 
 <br clear="all" /><br/>
 

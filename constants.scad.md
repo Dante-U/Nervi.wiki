@@ -16,6 +16,7 @@ To use, add the following lines to the beginning of your file:
 - [`INCH`](#constant-inch) – A constant containing the  number of millimeters in an inch. `25.4`
 - [`OFFSET`](#constant-offset)
 - [`CLEARANCE`](#constant-clearance)
+- [`CR`](#constant-cr)
 - [`EPSILON`](#constant-epsilon) – A tiny value to compare floating point values.  `1e-9`
 - [`meters()`](#function-meters) – Converts lengths from meters to millimeters.
 - [`asMeters()`](#function-asmeters) – Converts lengths from meters to millimeters.
@@ -31,6 +32,15 @@ To use, add the following lines to the beginning of your file:
 - [`rendering()`](#function-rendering) – Returns the current rendering detail level.
 - [`valueByRendering()`](#function-valuebyrendering) – Returns a value based on the current rendering level.
 - [`corners()`](#function-corners) – Returns the four corner anchors of a specified face.
+- [`MATERIAL_DENSITY`](#constant-material_density)
+- [`MATERIAL_COMPRESSIVE_STRENGTH`](#constant-material_compressive_strength)
+- [`MATERIAL_ELASTICITY`](#constant-material_elasticity)
+- [`MATERIAL_STRENGTH_CLASS`](#constant-material_strength_class)
+- [`MATERIAL_APPLICATION`](#constant-material_application)
+- [`MATERIAL_DESCRIPTION`](#constant-material_description)
+- [`STRUCTURE_MATERIAL_FAMILIES`](#constant-structure_material_families) – Defines the list of valid material families for staircase components.
+- [`isValidMaterialFamilies()`](#function-isvalidmaterialfamilies) – Validates if a material family is defined and supported.
+- [`materialFamilyToMaterial()`](#function-materialfamilytomaterial) – Maps a material family to a default material name.
 
 
 ### Constant: X
@@ -145,6 +155,14 @@ Minimum offset
 **Description:** 
 
 Boolean operation clearance
+
+---
+
+### Constant: CR
+
+**Description:** 
+
+Carriage return
 
 ---
 
@@ -565,6 +583,153 @@ the corners of a face on a 3D object. Returns undef for invalid faces.
 
     include <_core/constants.scad>
     cuboid(50) attach(FRONT,BACK, align=corners(FRONT)) cuboid(10,$color="Green");
+
+---
+
+### Constant: MATERIAL\_DENSITY
+
+**Description:** 
+
+Index for material density value (kg/m³)
+
+---
+
+### Constant: MATERIAL\_COMPRESSIVE\_STRENGTH
+
+**Description:** 
+
+Index for material compressive strength (MPa)
+
+---
+
+### Constant: MATERIAL\_ELASTICITY
+
+**Description:** 
+
+Index for material elasticity/modulus of elasticity (GPa)
+
+---
+
+### Constant: MATERIAL\_STRENGTH\_CLASS
+
+**Description:** 
+
+Index for material strength classification
+
+---
+
+### Constant: MATERIAL\_APPLICATION
+
+**Description:** 
+
+Index for recommended applications
+
+---
+
+### Constant: MATERIAL\_DESCRIPTION
+
+**Description:** 
+
+Index for general description of the material
+
+---
+
+### Constant: STRUCTURE\_MATERIAL\_FAMILIES
+
+**Synopsis:** Defines the list of valid material families for staircase components.
+
+**Topics:** [Materials](Topics#materials), [Validation](Topics#validation)
+
+**See Also:** [isValidMaterialFamilies()](#function-isvalidmaterialfamilies), [materialFamilyToMaterial()](#function-materialfamilytomaterial), [stairs()](./stairs.scad#module-stairs), [handrail()](./stairs.scad#module-handrail)
+
+**Description:** 
+
+A list of strings representing the supported material families for staircase-related modules.
+Includes "Wood", "Metal", and "Masonry". Used by validation functions like
+isValidMaterialFamilies() to ensure the `family` argument is valid, and by
+materialFamilyToMaterial() to map families to specific materials (e.g., "Wood" to "Pine").
+
+**Example 1:** 
+
+    include <_core/constants.scad>
+    // Check if a material family is valid
+    valid = isValidMaterialFamilies("Wood");  // Returns true
+    echo("Is Wood valid?", valid);
+    // Map a family to a material
+    material = materialFamilyToMaterial("Metal");  // Returns "Steel"
+    echo("Material for Metal:", material);
+
+<br clear="all" /><br/>
+
+---
+
+### Function: isValidMaterialFamilies()
+
+**Synopsis:** Validates if a material family is defined and supported.
+
+**Topics:** [Materials](Topics#materials), [Validation](Topics#validation)
+
+**See Also:** [stairs()](./stairs.scad#module-stairs), [handrail()](./stairs.scad#module-handrail)
+
+**Usage:** 
+
+- valid = isValidMaterialFamilies(value);
+
+**Description:** 
+
+Checks if the provided value is a defined string and exists in the list of supported material families
+(e.g., "Wood", "Metal", "Masonry"). Used to validate the `family` argument in staircase-related modules.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`value`              | The material family to validate (e.g., "Wood").
+
+**Example 1:** 
+
+    include <_core/constants.scad>
+    valid = isValidMaterialFamilies("Wood");  // Returns true
+    valid = isValidMaterialFamilies("Plastic"); // Returns false
+    echo("Is Wood valid?", valid);
+
+<br clear="all" /><br/>
+
+---
+
+### Function: materialFamilyToMaterial()
+
+**Synopsis:** Maps a material family to a default material name.
+
+**Topics:** [Materials](Topics#materials), [Mapping](Topics#mapping)
+
+**See Also:** [isValidMaterialFamilies()](#function-isvalidmaterialfamilies), [stairs()](./stairs.scad#module-stairs), [handrail()](./stairs.scad#module-handrail)
+
+**Usage:** 
+
+- material = materialFamilyToMaterial(family);
+
+**Description:** 
+
+Converts a material family (e.g., "Wood", "Metal", "Masonry") to a specific default material name
+(e.g., "Pine", "Steel", "Concrete"). Returns undef for invalid families. Used to set default materials
+in staircase-related modules for rendering or metadata.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`family`             | The material family to map (e.g., "Wood").
+
+**Example 1:** 
+
+    include <_core/constants.scad>
+    material = materialFamilyToMaterial("Wood");  // Returns "Pine"
+    material = materialFamilyToMaterial("Metal"); // Returns "Steel"
+    material = materialFamilyToMaterial("Plastic"); // Returns undef
+    echo("Material for Wood:", material);
+
+<br clear="all" /><br/>
 
 ---
 

@@ -8,21 +8,16 @@ To use, add the following lines to the beginning of your file:
 
 ## File Contents
 
-1. [Section: Constants](#section-constants)
-    - [`metaSpec()`](#function-metaspec) – Retrieves metadata specification for a given property.
-    - [`materialSpecs()`](#function-materialspecs) – Defines a material specification with properties like price and quantity.
-    - [`retrieveInfo()`](#function-retrieveinfo) – Gathers metadata with specifications.
-    - [`formatInfo()`](#function-formatinfo) – Formats metadata lines for display.
-    - [`findMeta()`](#function-findmeta) – Finds a metadata entry by field name.
-    - [`findMetaValue()`](#function-findmetavalue) – Retrieves the value of a metadata field.
-    - [`info()`](#module-info) – Displays formatted metadata information.
-    - [`printData()`](#module-printdata) – Prints a formatted data block.
-    - [`parseMetricUnit()`](#function-parsemetricunit) – Parses a string to extract metric and unit components.
+- [`metaSpec()`](#function-metaspec) – Retrieves metadata specification for a given property.
+- [`materialSpecs()`](#function-materialspecs) – Defines a material specification with properties like price and quantity.
+- [`retrieveInfo()`](#function-retrieveinfo) – Gathers metadata with specifications.
+- [`formatInfo()`](#function-formatinfo) – Formats metadata lines for display.
+- [`findMeta()`](#function-findmeta) – Finds a metadata entry by field name.
+- [`findMetaValue()`](#function-findmetavalue) – Retrieves the value of a metadata field.
+- [`info()`](#module-info) – Displays formatted metadata information.
+- [`printData()`](#module-printdata) – Prints a formatted data block.
+- [`parseMetricUnit()`](#function-parsemetricunit) – Parses a string to extract metric and unit components.
 
-
-## Section: Constants
-
-Predefined metadata specifications for common properties.
 
 ### Function: metaSpec()
 

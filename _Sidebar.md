@@ -32,7 +32,6 @@ Nervi list of module files :
 **Geometry:** 
 
 - [2D.scad](2D.scad)
-- [3D.scad](3D.scad)
 - [curves.scad](curves.scad)
 - [geometry.scad](geometry.scad)
 
@@ -59,7 +58,6 @@ Nervi list of module files :
 
 **Materials:** 
 
-- [\_common.scad](_common.scad)
 - [masonry.scad](masonry.scad)
 - [metal.scad](metal.scad)
 - [multi\_material.scad](multi_material.scad)

@@ -40,7 +40,7 @@ to IfcTank with PredefinedType=STORAGE. The material defaults to "Plastic", and 
 `spin`               | Rotation around Z-axis in degrees. Default: 0
 `info`               | If true, generates metadata. Default: false
 
-**Example 1:** 
+**Example 1:** 2000 liters water tank
 
 <img align="left" alt="waterTank() Example 1" src="images/equipment/watertank.png" width="640" height="480">
 

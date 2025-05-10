@@ -12,10 +12,43 @@ To use, add the following lines to the beginning of your file:
 
 ## File Contents
 
+- [`STANDARD_MOUNT`](#constant-standard_mount)
+- [`FLUSH_MOUNT`](#constant-flush_mount)
+- [`STRAIGHT`](#constant-straight)
+- [`L_SHAPED`](#constant-l_shaped)
+- [`U_SHAPED`](#constant-u_shaped)
 - [`stairs()`](#module-stairs) – Creates a parametric staircase with customizable dimensions.
 - [`spiralStairs()`](#module-spiralstairs) – Creates a parametric spiral staircase.
 - [`handrail()`](#module-handrail) – Creates a parametric handrail for staircases.
 
+
+### Constant: STANDARD\_MOUNT
+
+**Description:** 
+
+Stairs standard mount
+
+---
+
+### Constant: FLUSH\_MOUNT
+
+**Description:** 
+
+Stairs flush mount
+
+---
+
+### Constant: STRAIGHT
+
+---
+
+### Constant: L\_SHAPED
+
+---
+
+### Constant: U\_SHAPED
+
+---
 
 ### Module: stairs()
 
@@ -33,14 +66,13 @@ and optional handrails.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`type`               | Type of stairs ("straight", "l_shaped", "u_shaped") (default: "straight").
+`type`               | Type of stairs (STRAIGHT, L_SHAPED, U_SHAPED) (default: STRAIGHT).
 `w`                  | Total width of the staircase in meters (default: 0.9).
 `total_rise`         | Total height of the staircase in meters (required or uses $space_height).
-`l`                  | Total horizontal length of the staircase in meters (calculated from run*steps if not provided).
 `steps`              | Number of steps (calculated from height/rise if not provided).
 `rise`               | Theoretical Height of each step (default: 170).
 `run`                | Depth of each step (default: 250).
-`mount`              | 
+`mount`              | The mount could be STANDARD_MOUNT or FLUSH_MOUNT
 `family`             | Material family
 `thickness`          | Thickness of each step (default: 40).
 `slab_thickness`     | Slab thickness when family is "Masonry"
@@ -65,7 +97,7 @@ and optional handrails.
 <img align="left" alt="stairs() Example 2" src="images/stairs/stairs_2.png" width="320" height="240">
 
     include <stairs.scad>
-    stairs(w=.9, total_rise=2.6, type="l_shaped", steps=15);
+    stairs(w=.9, total_rise=2.6, type=L_SHAPED, steps=15);
 
 <br clear="all" /><br/>
 
@@ -74,7 +106,7 @@ and optional handrails.
 <img align="left" alt="stairs() Example 3" src="images/stairs/stairs_3.png" width="320" height="240">
 
     include <stairs.scad>
-    stairs(w=1.2, total_rise=3, type="u_shaped");
+    stairs(w=1.2, total_rise=3, type=U_SHAPED);
 
 <br clear="all" /><br/>
 

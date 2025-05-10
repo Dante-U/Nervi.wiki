@@ -10,7 +10,7 @@ To use, add the following lines to the beginning of your file:
 - [`material()`](#module-material) – Applies the corresponding color to a given material.
 - [`matColor()`](#function-matcolor) – Returns the color corresponding to a given material.
 - [`matColorSpec()`](#function-matcolorspec) – Returns the color specification for a given material.
-- [`apply_color()`](#module-apply_color) – Applies the $color special variable to geometry if defined.
+- [`applyColor()`](#module-applycolor) – Applies the $color special variable to geometry if defined.
 
 
 ### Module: material()
@@ -66,7 +66,7 @@ This module colors its child object based on the material name.
 
 **Description:** 
 
-This function performs a lookup in the `material_colors` table
+This function performs a lookup in the `colorsData()` table
 and returns the corresponding color for the given material name.
 If the material is not found, it returns "default" as a default color.
 
@@ -125,7 +125,7 @@ A list [color_name, rgb_vector, transparency] (e.g., ["LightGray", [0.827, 0.827
 
 ---
 
-### Module: apply\_color()
+### Module: applyColor()
 
 **Synopsis:** Applies the $color special variable to geometry if defined.
 
@@ -133,7 +133,7 @@ A list [color_name, rgb_vector, transparency] (e.g., ["LightGray", [0.827, 0.827
 
 **Usage:** 
 
-- apply_color() { <geometry> }
+- applyColor() { <geometry> }
 
 **Description:** 
 
