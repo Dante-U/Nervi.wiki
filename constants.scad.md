@@ -645,18 +645,18 @@ Index for general description of the material
 **Description:** 
 
 A list of strings representing the supported material families for staircase-related modules.
-Includes "Wood", "Metal", and "Masonry". Used by validation functions like
+Includes WOOD, METAL, and MASONRY. Used by validation functions like
 isValidMaterialFamilies() to ensure the `family` argument is valid, and by
-materialFamilyToMaterial() to map families to specific materials (e.g., "Wood" to "Pine").
+materialFamilyToMaterial() to map families to specific materials (e.g., WOOD to "Pine").
 
 **Example 1:** 
 
     include <_core/constants.scad>
     // Check if a material family is valid
-    valid = isValidMaterialFamilies("Wood");  // Returns true
+    valid = isValidMaterialFamilies(WOOD);  // Returns true
     echo("Is Wood valid?", valid);
     // Map a family to a material
-    material = materialFamilyToMaterial("Metal");  // Returns "Steel"
+    material = materialFamilyToMaterial(METAL);  // Returns "Steel"
     echo("Material for Metal:", material);
 
 <br clear="all" /><br/>
@@ -678,18 +678,18 @@ materialFamilyToMaterial() to map families to specific materials (e.g., "Wood" t
 **Description:** 
 
 Checks if the provided value is a defined string and exists in the list of supported material families
-(e.g., "Wood", "Metal", "Masonry"). Used to validate the `family` argument in staircase-related modules.
+(e.g., WOOD, METAL, MASONRY). Used to validate the `family` argument in staircase-related modules.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`value`              | The material family to validate (e.g., "Wood").
+`value`              | The material family to validate (e.g., WOOD).
 
 **Example 1:** 
 
     include <_core/constants.scad>
-    valid = isValidMaterialFamilies("Wood");  // Returns true
+    valid = isValidMaterialFamilies(WOOD);  // Returns true
     valid = isValidMaterialFamilies("Plastic"); // Returns false
     echo("Is Wood valid?", valid);
 
@@ -711,7 +711,7 @@ Checks if the provided value is a defined string and exists in the list of suppo
 
 **Description:** 
 
-Converts a material family (e.g., "Wood", "Metal", "Masonry") to a specific default material name
+Converts a material family (e.g., WOOD, METAL, MASONRY) to a specific default material name
 (e.g., "Pine", "Steel", "Concrete"). Returns undef for invalid families. Used to set default materials
 in staircase-related modules for rendering or metadata.
 
@@ -719,13 +719,13 @@ in staircase-related modules for rendering or metadata.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`family`             | The material family to map (e.g., "Wood").
+`family`             | The material family to map (e.g., WOOD).
 
 **Example 1:** 
 
     include <_core/constants.scad>
-    material = materialFamilyToMaterial("Wood");  // Returns "Pine"
-    material = materialFamilyToMaterial("Metal"); // Returns "Steel"
+    material = materialFamilyToMaterial(WOOD);  // Returns "Pine"
+    material = materialFamilyToMaterial(METAL); // Returns "Steel"
     material = materialFamilyToMaterial("Plastic"); // Returns undef
     echo("Material for Wood:", material);
 

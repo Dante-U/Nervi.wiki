@@ -75,7 +75,7 @@ and optional handrails.
 `mount`              | The mount could be STANDARD_MOUNT or FLUSH_MOUNT
 `family`             | Material family
 `thickness`          | Thickness of each step (default: 40).
-`slab_thickness`     | Slab thickness when family is "Masonry"
+`slab_thickness`     | Slab thickness when family is MASONRY
 `handrails`          | Include handrails (default: no). Could be empty , [LEFT] or [RIGHT] or both [ LEFT , RIGHT ]
 `rail_height`        | Height of handrail from step (default: 900).
 `rail_width`         | Width of handrail (default: 40).
@@ -85,30 +85,93 @@ and optional handrails.
 
 **Example 1:** Simple Straight Staircase
 
-<img align="left" alt="stairs() Example 1" src="images/stairs/stairs.png" width="320" height="240">
+<img align="left" alt="stairs() Example 1" src="images/stairs/stairs.png" width="800" height="600">
+
+<br clear="all" />
 
     include <stairs.scad>
-    stairs(w=1, total_rise=2.8, handrails=[RIGHT]);
+    include <space.scad>
+    include <masonry-structure.scad>
+    space(l=5, w=1.2, h=2.8, except=[FRONT,LEFT],debug=true) {
+       slab();
+       position(RIGHT+TOP) primary()
+          stairs(w=1, handrails=[RIGHT], anchor=RIGHT+TOP);
+    }
 
-<br clear="all" /><br/>
+**Example 2:** Simple Straight Staircase in concrete with right handrail
 
-**Example 2:** L-Shaped Staircase with 15 steps
+<img align="left" alt="stairs() Example 2" src="images/stairs/stairs_2.png" width="800" height="600">
 
-<img align="left" alt="stairs() Example 2" src="images/stairs/stairs_2.png" width="320" height="240">
-
-    include <stairs.scad>
-    stairs(w=.9, total_rise=2.6, type=L_SHAPED, steps=15);
-
-<br clear="all" /><br/>
-
-**Example 3:** U-Shaped Staircase without handrails
-
-<img align="left" alt="stairs() Example 3" src="images/stairs/stairs_3.png" width="320" height="240">
+<br clear="all" />
 
     include <stairs.scad>
-    stairs(w=1.2, total_rise=3, type=U_SHAPED);
+    include <space.scad>
+    include <masonry-structure.scad>
+    zrot(90) space(l=5, w=1.2, h=2.8, except=[FRONT,LEFT],debug=true) {
+       slab();
+       position(RIGHT+TOP) primary()
+          stairs(w=1, handrails=[RIGHT], family = MASONRY, anchor=RIGHT+TOP);
+    }
 
-<br clear="all" /><br/>
+**Example 3:** L-Shaped Staircase
+
+<img align="left" alt="stairs() Example 3" src="images/stairs/stairs_3.png" width="800" height="600">
+
+<br clear="all" />
+
+    include <stairs.scad>
+    include <space.scad>
+    include <masonry-structure.scad>
+    zrot(90) space(l=4, w=2.7, h=2.8, except=[FRONT,LEFT],debug=true) {
+       slab();
+       position(RIGHT+FRONT+TOP) primary()
+          stairs(w=1, type = L_SHAPED, handrails=[RIGHT], anchor=FRONT+RIGHT+TOP);
+    }
+
+**Example 4:** L-Shaped Staircase in concrete
+
+<img align="left" alt="stairs() Example 4" src="images/stairs/stairs_4.png" width="800" height="600">
+
+<br clear="all" />
+
+    include <stairs.scad>
+    include <space.scad>
+    include <masonry-structure.scad>
+    zrot(90) space(l=4, w=2.7, h=2.8, except=[FRONT,LEFT],debug=true) {
+       slab();
+       position(RIGHT+FRONT+TOP) primary()
+          stairs(w=1, type = L_SHAPED, family = MASONRY, handrails=[RIGHT], anchor=FRONT+RIGHT+TOP);
+    }
+
+**Example 5:** U-Shaped Staircase
+
+<img align="left" alt="stairs() Example 5" src="images/stairs/stairs_5.png" width="800" height="600">
+
+<br clear="all" />
+
+    include <stairs.scad>
+    include <space.scad>
+    include <masonry-structure.scad>
+    zrot(90) space(l=4, w=2.7, h=2.8, except=[FRONT,LEFT],debug=true) {
+       slab();
+       position(RIGHT+FRONT+TOP) primary()
+          stairs(w=1, type = U_SHAPED, handrails=[RIGHT], anchor=FRONT+RIGHT+TOP);
+    }
+
+**Example 6:** U-Shaped Staircase in concrete
+
+<img align="left" alt="stairs() Example 6" src="images/stairs/stairs_6.png" width="800" height="600">
+
+<br clear="all" />
+
+    include <stairs.scad>
+    include <space.scad>
+    include <masonry-structure.scad>
+    zrot(90) space(l=4, w=2.7, h=2.8, except=[FRONT,LEFT],debug=true) {
+       slab();
+       position(RIGHT+BACK+TOP) primary()
+          stairs(w=1, type = U_SHAPED, family = MASONRY, handrails=[RIGHT], anchor=RIGHT+BACK+TOP);
+    }
 
 ---
 
@@ -129,33 +192,60 @@ and rotation. Supports optional central column and handrails.
 -------------------- | ------------
 `radius`             | Outer radius of the staircase (default: 1000).
 `inner_radius`       | Inner radius/column radius (default: 150).
-`total_rise`         | Total height of the staircase (required or uses $room_height).
+`total_rise`         | Total height of the staircase (required or uses $space_height).
 `steps`              | Number of steps for a full 360° rotation (default: 16).
 `turns`              | Number of turns/rotations (default: 1).
 `ccw`                | Counter-clockwise rotation if true (default: false).
+`family`             | Material family
 `thickness`          | Thickness of each step (default: 40).
 `handrail`           | Include handrails (default: true).
 `rail_height`        | Height of handrail from step (default: 900).
 `anchor`             | Attachment anchor point (default: BOTTOM).
 `spin`               | Rotation in degrees (default: 0).
 
-**Example 1:** Simple Spiral Staircase
+**Example 1:** Spiral Staircase in wood
 
-<img align="left" alt="spiralStairs() Example 1" src="images/stairs/spiralstairs.png" width="320" height="240">
-
-    include <stairs.scad>
-    spiralStairs(radius=1200, total_rise=2800);
-
-<br clear="all" /><br/>
-
-**Example 2:** Tight Spiral With 1.5 Turns
-
-<img align="left" alt="spiralStairs() Example 2" src="images/stairs/spiralstairs_2.png" width="320" height="240">
+<img align="left" alt="spiralStairs() Example 1" src="images/stairs/spiralstairs.png" width="800" height="600">
 
 <br clear="all" />
 
     include <stairs.scad>
-    spiralStairs(radius=800, total_rise=3000, turns=1.5, steps=12);
+    include <space.scad>
+    include <masonry-structure.scad>
+    space(l=2, w=2, h=2.8, except=[FRONT,LEFT],debug=true) {
+       slab(); // Ground slab
+       position(RIGHT+BACK+BOT) primary()
+       spiralStairs(
+           family				= WOOD,
+           mount				= STANDARD_MOUNT,
+           guard_diam			= 150,
+           anchor				= RIGHT+BACK,
+       );
+       position(RIGHT+BACK+TOP)
+          slab(l=0.75,w=0.75,anchor=RIGHT+BACK+TOP); // Top platform
+    }
+
+**Example 2:** Spiral stairs in concreate with handlrail
+
+<img align="left" alt="spiralStairs() Example 2" src="images/stairs/spiralstairs_2.png" width="800" height="600">
+
+<br clear="all" />
+
+    include <stairs.scad>
+    include <space.scad>
+    include <masonry-structure.scad>
+    space(l=2, w=2, h=2.8, except=[FRONT,LEFT],debug=true) {
+       slab(); // Ground slab
+       position(RIGHT+BACK+BOT) primary()
+       spiralStairs(
+           family				= MASONRY,
+           mount				= STANDARD_MOUNT,
+           guard_diam			= 150,
+           anchor				= RIGHT+BACK,
+       );
+       position(RIGHT+BACK+TOP)
+          slab(l=0.75,w=0.75,anchor=RIGHT+BACK+TOP); // Top platform
+    }
 
 ---
 
@@ -169,7 +259,7 @@ and rotation. Supports optional central column and handrails.
 
 **Usage:** 
 
-- handrail( w,total_rise,[l],[rise],[run],[sides],mount,[rail_height],[rail_diam],[post_diam],[post_interval],[material_rail],[material_post] );
+- handrail( w,total_rise,[l],[rise],[run],[sides],mount,[rail_height],[rail_width],[post_diam],[post_interval],[material_rail],[material_post] );
 
 **Description:** 
 
@@ -189,7 +279,7 @@ U-shaped extensions.
 `steps`              | Number of steps (required).
 `rise`               | Height of each step (default: 170).
 `run`                | Depth of each step (default: 250).
-`sides`              | Sides to place handrails ("LEFT", "RIGHT", or ["LEFT", "RIGHT"]) [default: ["RIGHT"]].
+`sides`              | Sides to place handrails (LEFT, RIGHT,CENTER or [LEFT,RIGHT]) [default: [RIGHT]].
 `rail_height`        | Height of handrail above steps (default: 900).
 `rail_width`         | Width/thickness of handrail and posts (default: 40).
 `post_interval`      | Max step interval for vertical posts (default: 200 mm ).
@@ -198,32 +288,25 @@ U-shaped extensions.
 
 **Example 1:** Handrail on both side
 
-<img align="left" alt="handrail() Example 1" src="images/stairs/handrail.png" width="320" height="240">
+<img align="left" alt="handrail() Example 1" src="images/stairs/handrail.png" width="800" height="600">
 
 <br clear="all" />
 
     include <stairs.scad>
     include <masonry-structure.scad>
-    slab(l = 2.3, w = 1,anchor = TOP);
-       handrail(w=1, total_rise=1.5, sides=[RIGHT,LEFT],debug = false);
+    slab(l = 2, w = 1,anchor = TOP)
+       handrail(l=2, w=1, total_rise=0, sides=[RIGHT,LEFT],anchor=BOT);
 
 **Example 2:** Handrails on left side
 
-<img align="left" alt="handrail() Example 2" src="images/stairs/handrail_2.png" width="320" height="240">
+<img align="left" alt="handrail() Example 2" src="images/stairs/handrail_2.png" width="800" height="600">
+
+<br clear="all" />
 
     include <stairs.scad>
     include <masonry-structure.scad>
-
-<br clear="all" /><br/>
-
-**Example 3:** Flat Handrail
-
-<img align="left" alt="handrail() Example 3" src="images/stairs/handrail_3.png" width="320" height="240">
-
-    include <stairs.scad>
-    handrail( l = 2 );
-
-<br clear="all" /><br/>
+    slab(l = 2, w = 1,anchor = TOP)
+       handrail(w=1, l=2, total_rise=0, sides=[LEFT] ,anchor=BOT);
 
 ---
 

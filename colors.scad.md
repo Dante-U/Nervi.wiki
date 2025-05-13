@@ -26,8 +26,6 @@ This module colors its child object based on the material name.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `name`               | Material name (e.g., "Wood", "Metal", "Glass").
-`transparency`       | Transparency
-`deep`               | If false color at current level only
 
 **Example 1:** Wood
 

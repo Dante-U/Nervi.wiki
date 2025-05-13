@@ -35,14 +35,14 @@ calculations like weight, cost, or volume. If the type is invalid, returns undef
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`family`             | Material type ("Wood", "Metal", "Masonry").
+`family`             | Material type (WOOD, METAL, MASONRY).
 `material`           | Specific material name (e.g., "Concrete", "Steel", "Pine").
 `property`           | Property to retrieve (e.g., MATERIAL_DENSITY, MATERIAL_UNIT_PRICE).
 
 **Example 1:** 
 
     include <_materials/multi_material.scad>
-    density = materialSpec("Masonry", "Concrete", MATERIAL_DENSITY); // kg/m³
+    density = materialSpec(MASONRY, "Concrete", MATERIAL_DENSITY); // kg/m³
 
 <br clear="all" /><br/>
 

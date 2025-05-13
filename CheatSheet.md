@@ -24,7 +24,7 @@ Constants: [`WALL_DEFAULT`](./space.scad#constant-wall_default)
 ### Section: 
 
 Constants: [`STANDARD_MOUNT`](./stairs.scad#constant-standard_mount) [`FLUSH_MOUNT`](./stairs.scad#constant-flush_mount) [`STRAIGHT`](./stairs.scad#constant-straight) [`L_SHAPED`](./stairs.scad#constant-l_shaped) [`U_SHAPED`](./stairs.scad#constant-u_shaped)
-><code>[handrail](./stairs.scad#module-handrail)( w,total\_rise,[l],[rise],[run],[sides],mount,[rail\_height],[rail\_diam],[post\_diam],[post\_interval],[material\_rail],[material\_post] );</code>  
+><code>[handrail](./stairs.scad#module-handrail)( w,total\_rise,[l],[rise],[run],[sides],mount,[rail\_height],[rail\_width],[post\_diam],[post\_interval],[material\_rail],[material\_post] );</code>  
 
 
 ## LibFile: masonry-structure.scad

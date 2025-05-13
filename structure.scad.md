@@ -44,7 +44,7 @@ material-specific ifc_type (BEAM for wood/metal, CONCRETE for concrete).
 -------------------- | ------------
 `l`                  | Length of the beam (x-axis) in meters. Default: $beam_l or 2
 `section`            | Cross-sectional dimensions [width, thickness] in millimeters. Default: $beam_section or [100, 100]
-`family`             | Material type ("Wood", "Metal", "Masonry"). Default: "wood"
+`family`             | Material type (WOOD, METAL, MASONRY). Default: WOOD
 `material`           | Specific material name (e.g., "Oak", "Steel", "Concrete")
 `index`              | Index number or string to display as text. Default: undef (no text)
 `rounding`           | Radius for edge rounding in millimeters. Default: $beam_rounding or 5
@@ -62,7 +62,7 @@ material-specific ifc_type (BEAM for wood/metal, CONCRETE for concrete).
 <img align="left" alt="beam() Example 1" src="images/structure/beam.png" width="240" height="180">
 
     include <structure.scad>
-    beam(l=2, section=[50, 100], family="Wood", material="Oak");
+    beam(l=2, section=[50, 100], family=WOOD, material="Oak");
 
 <br clear="all" /><br/>
 
@@ -73,7 +73,7 @@ material-specific ifc_type (BEAM for wood/metal, CONCRETE for concrete).
 <br clear="all" />
 
     include <structure.scad>
-    beam(l=2, section=[100, 100], family="Metal", material="Steel", index="B1");
+    beam(l=2, section=[100, 100], family=METAL, material="Steel", index="B1");
 
 **Example 3:** Concrete Beam with Info
 
@@ -82,7 +82,7 @@ material-specific ifc_type (BEAM for wood/metal, CONCRETE for concrete).
 <br clear="all" />
 
     include <structure.scad>
-    beam(l=2, section=[100, 100], family="Masonry", material="Concrete", info=true, cubic_price=300);
+    beam(l=2, section=[100, 100], family=MASONRY, material="Concrete", info=true, cubic_price=300);
 
 ---
 
@@ -116,7 +116,7 @@ integration, mapping to IfcColumn with material-specific ifc_type (COLUMN for wo
 `l`                  | Length of the pillar (z-axis) in meters. Default: $pillar_l or 3
 `section`            | Cross-sectional dimensions [width, thickness] in millimeters for rectangular pillars. Default: $pillar_section or undef
 `diameter`           | Diameter in millimeters for circular pillars. Default: $pillar_diameter or undef
-`family`             | Material type ("Wood", "Metal", "Masonry"). Default: "Wood"
+`family`             | Material type (WOOD, METAL, MASONRY). Default: WOOD
 `material`           | Specific material name (e.g., "Oak", "Steel", "Concrete")
 `index`              | Index number or string to display as text. Default: undef (no text)
 `rounding`           | Radius for edge rounding in millimeters. Default: $pillar_rounding or 5
@@ -136,7 +136,7 @@ integration, mapping to IfcColumn with material-specific ifc_type (COLUMN for wo
 <br clear="all" />
 
     include <structure.scad>
-    pillar(l=3, section=[200, 200], family="Wood", material="Oak", info=true, cubic_price=600);
+    pillar(l=3, section=[200, 200], family=WOOD, material="Oak", info=true, cubic_price=600);
 
 **Example 2:** Circular Pillar with Text
 
@@ -145,7 +145,7 @@ integration, mapping to IfcColumn with material-specific ifc_type (COLUMN for wo
 <br clear="all" />
 
     include <structure.scad>
-    pillar(l=3, diameter=200, family="Metal", material="Steel", index="P1", info=true, cubic_price=2000);
+    pillar(l=3, diameter=200, family=METAL, material="Steel", index="P1", info=true, cubic_price=2000);
 
 **Example 3:** Concrete Pillar
 
@@ -154,7 +154,7 @@ integration, mapping to IfcColumn with material-specific ifc_type (COLUMN for wo
 <br clear="all" />
 
     include <structure.scad>
-    pillar(l=3, section=[200, 300], family="Masonry", material="Concrete", info=true, cubic_price=300);
+    pillar(l=3, section=[200, 300], family=MASONRY, material="Concrete", info=true, cubic_price=300);
 
 ---
 
@@ -189,7 +189,7 @@ parameters to child modules.
 `oSize`              | Outer dimensions [width, depth] in meters (optional; takes precedence over iSize).
 `section`            | Beam cross-section [width, height] in millimeters.
 `prioritize`         | Axis to prioritize for beam length (X=[1,0,0] or Y=[0,1,0]) [default: X].
-`material`           | Beam material (e.g., "Wood", "Steel") [default: "Wood"].
+`material`           | Beam material (e.g., WOOD, "Steel") [default: WOOD].
 `anchor`             | Anchor point for positioning (used by attachable) [default: undef].
 `spin`               | Rotation angle in degrees around Z-axis (used by attachable) [default: undef].
 `debug`              | If true, renders a ghosted bounding box [default: true].
@@ -224,7 +224,7 @@ Anchor Name | Position
     include <structure.scad>
     include <structure.scad>
     rectangularFrame(oSize=[.4, .4], section=[50, 80])
-        beam(l=$frame_length, section=$frame_section, family="Wood");
+        beam(l=$frame_length, section=$frame_section, family=WOOD);
 
 **Example 2:** Beam reactangular frame with priorization on Y axis
 
@@ -235,7 +235,7 @@ Anchor Name | Position
     include <structure.scad>
     include <structure.scad>
     rectangularFrame(oSize=[.4, .4], section=[50, 80],prioritize = Y)
-        beam(l=$frame_length, section=$frame_section, family="Wood");
+        beam(l=$frame_length, section=$frame_section, family=WOOD);
 
 **Example 3:** Beam reactangular with assembly anchors
 
@@ -246,7 +246,7 @@ Anchor Name | Position
     include <structure.scad>
     include <structure.scad>
     diff() rectangularFrame(oSize=[.4, .4], section=[50, 80], prioritize = Y) {
-       beam(l=$frame_length, section=$frame_section, family="Wood");
+       beam(l=$frame_length, section=$frame_section, family=WOOD);
        attach(["left-back","left-fwd","right-back","right-fwd"],CTR,inside=true) cyl(d=20,l=15);
     }
 
