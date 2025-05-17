@@ -24,7 +24,7 @@ space( debug=true );
 ```
 ![Figure 2](images/tutorials/space_2.png)
 
-Space can exclude walls using exclude arguments. To exclude wall provide direction to except like **FRONT** and **RIGHT** in the following example :   
+Space can exclude walls using exclude arguments. To exclude wall provide directions to exclude like **FRONT** and **RIGHT** in the following example :   
 
 ```openscad
 include <Nervi/space.scad>
@@ -70,7 +70,7 @@ If you don't provide faces it will take all wall excluding the sides defined in 
 include <Nervi/space.scad>
 space(3,3,3,debug=true,except=[FRONT])
 	attachWalls()
-		color("IndianRed")
+		primary()
 		linear_extrude(100)
 		text("OK",halign="center",valign="center",size=1200,$color="Red");
 ```
@@ -94,7 +94,7 @@ $space_height = 2;
 $space_wall = 500;
 space(debug=true,except=[FRONT,RIGHT])
 	attachWalls( placement="inside" )
-		color("indianRed")
+		primary()
 		linear_extrude(200)	polygon(anchorInfo("geom"));
 ```
 ![Figure 7](images/tutorials/space_7.png)
@@ -124,8 +124,8 @@ Create a slab under a space with cost informations.
 ```openscad
 include <Nervi/space.scad>
 include <Nervi/masonry-structure.scad>
-space(l=3, w=3, h=2, debug=true, except=[FRONT, RIGHT]) {
-    slab(thickness=200, material="Concrete", unit_price=120,info=true);
+space(l=3, w=3, h=2, debug=true, except=[FRONT, RIGHT]) { 
+       slab(thickness=200, material="Concrete", unit_price=120,info=true,$color=primary());
 }
 ```
 ![Figure 8](images/tutorials/space_8.png)
@@ -168,3 +168,4 @@ Maps to IfcSlab with PredefinedType=BASESLAB. Material properties (e.g., "Concre
 
 
 
+	

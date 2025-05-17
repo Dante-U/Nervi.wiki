@@ -4,11 +4,11 @@ An index of topics, with related functions, modules, and constants.
 
 **0**: [2D Geometry](#2d-geometry), [2D Shapes](#2d-shapes)
 
-**A**: [Alignment](#alignment), [Anchoring](#anchoring), [Anchors](#anchors), [Animation](#animation), [Architectural Modeling](#architectural-modeling), [Architecture](#architecture), [Attachment](#attachment)
+**A**: [Alignment](#alignment), [Anchoring](#anchoring), [Anchors](#anchors), [Animation](#animation), [Architectural Modeling](#architectural-modeling), [Architecture](#architecture), [Area](#area), [Attachment](#attachment)
 
 **B**: [Beams](#beams), [Bed](#bed), [Boolean](#boolean), [Boolean Operations](#boolean-operations), [Bounding Box](#bounding-box), [Bounds](#bounds)
 
-**C**: [Chairs](#chairs), [Circle](#circle), [Cladding](#cladding), [Color](#color), [Colors](#colors), [Comparison](#comparison), [Constants](#constants), [Construction](#construction), [Control Flow](#control-flow), [Cost Estimation](#cost-estimation), [Costing](#costing), [Curves](#curves)
+**C**: [Calculations](#calculations), [Chairs](#chairs), [Circle](#circle), [Cladding](#cladding), [Color](#color), [Colors](#colors), [Comparison](#comparison), [Constants](#constants), [Construction](#construction), [Control Flow](#control-flow), [Conversion](#conversion), [Cost Estimation](#cost-estimation), [Costing](#costing), [Curves](#curves)
 
 **D**: [Data Structures](#data-structures), [Decoration](#decoration), [Decorative](#decorative), [Dimensions](#dimensions), [Directions](#directions), [Display](#display), [Dresser](#dresser)
 
@@ -22,13 +22,15 @@ An index of topics, with related functions, modules, and constants.
 
 **I**: [IFC](#ifc), [Interior](#interior), [Interior Design](#interior-design), [Interior Systems](#interior-systems), [Intersections](#intersections)
 
+**L**: [Lighting](#lighting)
+
 **M**: [Mapping](#mapping), [Masonry Properties](#masonry-properties), [Material Efficiency](#material-efficiency), [Material Optimization](#material-optimization), [Material Planning](#material-planning), [Materials](#materials), [Math](#math), [Mathematics](#mathematics), [Measurement](#measurement), [Metadata](#metadata), [Metal](#metal), [Metal Profiles](#metal-profiles), [Metal Properties](#metal-properties), [Modification](#modification), [Modular Design](#modular-design)
 
 **N**: [Number Display](#number-display), [Number Parsing](#number-parsing), [Number Theory](#number-theory), [Numbers](#numbers), [Numerical Integration](#numerical-integration)
 
-**O**: [Office](#office), [Openings](#openings)
+**O**: [Office](#office), [Openings](#openings), [Orientation](#orientation)
 
-**P**: [Parametric Curves](#parametric-curves), [Parsing](#parsing), [Path Manipulation](#path-manipulation), [Paths](#paths), [Pattern Matching](#pattern-matching), [Patterns](#patterns), [Pile](#pile), [Pillars](#pillars), [Points](#points), [Positioning](#positioning), [Profiles](#profiles)
+**P**: [Parametric Curves](#parametric-curves), [Parsing](#parsing), [Path Manipulation](#path-manipulation), [Paths](#paths), [Pattern Matching](#pattern-matching), [Patterns](#patterns), [Physics](#physics), [Pile](#pile), [Pillars](#pillars), [Points](#points), [Positioning](#positioning), [Profiles](#profiles)
 
 **R**: [Radius](#radius), [Rectangle](#rectangle), [Rendering](#rendering), [Roofing](#roofing), [Rooms](#rooms)
 
@@ -38,7 +40,7 @@ An index of topics, with related functions, modules, and constants.
 
 **U**: [Unit Conversion](#unit-conversion), [Units](#units), [Utilities](#utilities)
 
-**V**: [Validation](#validation), [Vectors](#vectors), [Visualization](#visualization), [Volume](#volume)
+**V**: [Validation](#validation), [Vectors](#vectors), [ViewManagement](#viewmanagement), [Visualization](#visualization), [Volume](#volume)
 
 **W**: [Walls](#walls), [Waves](#waves), [Weight](#weight), [Wood Properties](#wood-properties)
 
@@ -97,11 +99,16 @@ An index of topics, with related functions, modules, and constants.
 - [`space()`](./space.scad#module-space) Mod – Creates a 3D architectural space with walls and optional metadata. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
 - [`spaceWrapper()`](./space.scad#module-spacewrapper) Mod – Wraps a space with attachment capabilities.
 - [`spiralStairs()`](./stairs.scad#module-spiralstairs) Mod – Creates a parametric spiral staircase.
+- [`spots()`](./lighting.scad#module-spots) Mod – Creates a series of conical spotlights with customizable dimensions.
 - [`stack()`](./_core/utils.scad#module-stack) Mod – Stacks a child geometry on top of a parent, centered in x-y.
 - [`stairs()`](./stairs.scad#module-stairs) Mod – Creates a parametric staircase with customizable dimensions.
 - [`trunkPlatform()`](./wood-structure.scad#module-trunkplatform) Mod – Creates a foundational platform supported by vertical and horizontal logs.
 - [`wallFooting()`](./masonry-structure.scad#module-wallfooting) Mod – Creates a parametric strip footing for walls.
 - [`wallGeometry()`](./space.scad#function-wallgeometry) Func – Generates 2D points for a wall's surface in a space.
+
+### Area
+
+- [`MM2_TO_M2`](./_core/constants.scad#constant-mm2_to_m2) Const – Conversion factor from square millimeters to square meters.
 
 ### Attachment
 
@@ -131,6 +138,10 @@ An index of topics, with related functions, modules, and constants.
 ### Bounds
 
 - [`boundingRect()`](./_core/2D.scad#function-boundingrect) Func – Converts bounding box corners to a rectangle's 4 corner points
+
+### Calculations
+
+- [`GRAVITY`](./_core/constants.scad#constant-gravity) Const – Standard gravitational acceleration in meters per second squared.
 
 ### Chairs
 
@@ -162,12 +173,12 @@ An index of topics, with related functions, modules, and constants.
 - [`EPSILON`](./_core/constants.scad#constant-epsilon) Const – A tiny value to compare floating point values.  `1e-9`
 - [`INCH`](./_core/constants.scad#constant-inch) Const – A constant containing the  number of millimeters in an inch. `25.4`
 - [`phi()`](./_core/2D.scad#function-phi) Func – Returns the golden ratio (φ or phi)
-- [`RENDER_DETAILED`](./_core/constants.scad#constant-render_detailed) Const
-- [`RENDER_SIMPLIFIED`](./_core/constants.scad#constant-render_simplified) Const
-- [`RENDER_STANDARD`](./_core/constants.scad#constant-render_standard) Const
-- [`VIEW_3D`](./_core/constants.scad#constant-view_3d) Const
-- [`VIEW_ELEVATION`](./_core/constants.scad#constant-view_elevation) Const
-- [`VIEW_PLAN`](./_core/constants.scad#constant-view_plan) Const
+- [`RENDER_DETAILED`](./_core/constants.scad#constant-render_detailed) Const – Rendering detailed
+- [`RENDER_SIMPLIFIED`](./_core/constants.scad#constant-render_simplified) Const – Rendering detail simplified
+- [`RENDER_STANDARD`](./_core/constants.scad#constant-render_standard) Const – Rendering standard
+- [`VIEW_3D`](./_core/constants.scad#constant-view_3d) Const – Rendering view in 3D
+- [`VIEW_ELEVATION`](./_core/constants.scad#constant-view_elevation) Const – Rendering view in elevation
+- [`VIEW_PLAN`](./_core/constants.scad#constant-view_plan) Const – Rendering view in plan
 
 ### Construction
 
@@ -179,7 +190,7 @@ An index of topics, with related functions, modules, and constants.
 - [`metalSpecs()`](./_materials/metal.scad#function-metalspecs) Func – Retrieves metal specifications by name and property.
 - [`mm2_to_m2()`](./_core/constants.scad#function-mm2_to_m2) Func – Converts an area from square millimeters to square meters.
 - [`plank()`](./wood-structure.scad#module-plank) Mod – Creates a rounded cuboid plank with optional indexed text. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
-- [`sheet_count()`](./_core/2D.scad#function-sheet_count) Func – Calculates the number of sheets needed to cover an area.
+- [`sheetCount()`](./_core/2D.scad#function-sheetcount) Func – Calculates the number of sheets needed to cover an area.
 - [`sheetWasteAreaByAxis()`](./_core/2D.scad#function-sheetwasteareabyaxis) Func – Calculates the effective edge waste when covering an area with sheets.
 - [`studWallFrame()`](./wood-structure.scad#module-studwallframe) Mod – Generates a wood-framed wall with vertical studs.
 - [`woodSheathing()`](./wood-structure.scad#module-woodsheathing) Mod – Creates a wall sheathing with oriented panels and optional metadata. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
@@ -188,6 +199,12 @@ An index of topics, with related functions, modules, and constants.
 ### Control Flow
 
 - [`fallback_if()`](./_core/strings.scad#function-fallback_if) Func – Returns a fallback value if the input matches an error condition.
+
+### Conversion
+
+- [`FEET`](./_core/constants.scad#constant-feet) Const – Defines the length of one foot in millimeters.
+- [`MM2_TO_M2`](./_core/constants.scad#constant-mm2_to_m2) Const – Conversion factor from square millimeters to square meters.
+- [`MM3_TO_M3`](./_core/constants.scad#constant-mm3_to_m3) Const – Conversion factor from cubic millimeters to cubic meters.
 
 ### Cost Estimation
 
@@ -323,13 +340,15 @@ An index of topics, with related functions, modules, and constants.
 - [`fibonacciSpiral()`](./_core/curves.scad#function-fibonaccispiral) Func – Generates a Fibonacci (golden) spiral path with optional bounds and centering.
 - [`gableRoof()`](./roof.scad#module-gableroof) Mod – Creates a gabled roof structure with adjustable pitch and dimensions.
 - [`generalizedClothoid()`](./_core/curves.scad#function-generalizedclothoid) Func – Generates a 2D path for a generalized clothoid curve.
-- [`goldenRectangle()`](./_core/2D.scad#module-goldenrectangle) Mod – Creates a golden rectangle with an inscribed Fibonacci spiral.
+- [`goldenRectangle()`](./_core/curves.scad#module-goldenrectangle) Mod – Creates a golden rectangle with an inscribed Fibonacci spiral.
 - [`graduatedWall()`](./space.scad#module-graduatedwall) Mod – Creates a wall with alternating colored segments.
 - [`hippedRoof()`](./roof.scad#module-hippedroof) Mod – Creates a hipped roof structure with adjustable dimensions and pitch.
 - [`hipsBeam()`](./roof.scad#module-hipsbeam) Mod – Places rafters along hip edges of a roof structure.
+- [`isHorizontal()`](./_core/constants.scad#function-ishorizontal) Func – Checks if a direction vector is horizontal.
 - [`isLine()`](./_core/assert.scad#function-isline) Func – Checks if a list represents a valid 2D line segment.
 - [`isLineIntersectsPolygon()`](./_core/geometry.scad#function-islineintersectspolygon) Func – Checks if a 2D line segment intersects a polygon.
 - [`isPoint()`](./_core/assert.scad#function-ispoint) Func – Checks if a value is a valid 2D or 3D point.
+- [`isVertical()`](./_core/constants.scad#function-isvertical) Func – Checks if a direction vector is vertical.
 - [`joist()`](./wood-structure.scad#module-joist) Mod – Creates a floor joist system with rim boards in a specified direction.
 - [`line()`](./_core/geometry.scad#function-line) Func – Creates a line segment from two points.
 - [`lineIntersection()`](./_core/geometry.scad#function-lineintersection) Func – Computes the intersection point of two 2D line segments.
@@ -399,8 +418,11 @@ An index of topics, with related functions, modules, and constants.
 ### Interior Design
 
 - [`bed()`](./furniture.scad#module-bed) Mod – Creates a parametric bed with adjustable size and features.
+- [`ledStrip()`](./lighting.scad#module-ledstrip) Mod – Creates a cylindrical LED strip for interior lighting with customizable lighting properties.
+- [`pendantLight()`](./lighting.scad#module-pendantlight) Mod – Creates a pendant light with a cord and light-emitting shade for interior lighting.
 - [`slab()`](./masonry-structure.scad#module-slab) Mod – Creates a parametric slab with customizable dimensions
 - [`spiralStairs()`](./stairs.scad#module-spiralstairs) Mod – Creates a parametric spiral staircase.
+- [`spots()`](./lighting.scad#module-spots) Mod – Creates a series of conical spotlights with customizable dimensions.
 - [`stairs()`](./stairs.scad#module-stairs) Mod – Creates a parametric staircase with customizable dimensions.
 
 ### Interior Systems
@@ -414,6 +436,15 @@ An index of topics, with related functions, modules, and constants.
 - [`lineIntersection()`](./_core/geometry.scad#function-lineintersection) Func – Computes the intersection point of two 2D line segments.
 - [`linePolygonIntersection()`](./_core/geometry.scad#function-linepolygonintersection) Func – Finds all intersection points between a 2D line segment and a polygon.
 - [`segmentsCrossing`](./_core/distribute.scad#function-segmentscrossing) Func – Generates line segments intersecting a 2D polygon at regular intervals.
+
+### Lighting
+
+- [`ledStrip()`](./lighting.scad#module-ledstrip) Mod – Creates a cylindrical LED strip for interior lighting with customizable lighting properties.
+- [`lightColor()`](./lighting.scad#module-lightcolor) Mod – Applies a color to children based on a specified color temperature.
+- [`pendantLight()`](./lighting.scad#module-pendantlight) Mod – Creates a pendant light with a cord and light-emitting shade for interior lighting.
+- [`spots()`](./lighting.scad#module-spots) Mod – Creates a series of conical spotlights with customizable dimensions.
+- [`spotSpecs()`](./lighting.scad#function-spotspecs) Func – Retrieves specifications for a spotlight type.
+- [`spotTypes()`](./lighting.scad#function-spottypes) Func – Returns a structure of predefined spotlight profiles.
 
 ### Mapping
 
@@ -433,7 +464,7 @@ An index of topics, with related functions, modules, and constants.
 
 ### Material Planning
 
-- [`sheet_count()`](./_core/2D.scad#function-sheet_count) Func – Calculates the number of sheets needed to cover an area.
+- [`sheetCount()`](./_core/2D.scad#function-sheetcount) Func – Calculates the number of sheets needed to cover an area.
 
 ### Materials
 
@@ -442,17 +473,21 @@ An index of topics, with related functions, modules, and constants.
 - [`hssProfile()`](./_materials/metal.scad#function-hssprofile) Func – Generates a 2D path for a hollow structural section (HSS) profile.
 - [`iBeamProfile()`](./_materials/metal.scad#function-ibeamprofile) Func – Generates a 2D path for an I-beam profile.
 - [`isValidMaterialFamilies()`](./_core/constants.scad#function-isvalidmaterialfamilies) Func – Validates if a material family is defined and supported.
+- [`lightColor()`](./lighting.scad#module-lightcolor) Mod – Applies a color to children based on a specified color temperature.
+- [`MASONRY`](./_core/constants.scad#constant-masonry) Const – Material type identifier for masonry.
 - [`masonrySpecs()`](./_materials/masonry.scad#function-masonryspecs) Func – Retrieves masonry specifications by name and property.
 - [`matColor()`](./_core/colors.scad#function-matcolor) Func – Returns the color corresponding to a given material.
 - [`matColorSpec()`](./_core/colors.scad#function-matcolorspec) Func – Returns the color specification for a given material.
 - [`materialFamilyToMaterial()`](./_core/constants.scad#function-materialfamilytomaterial) Func – Maps a material family to a default material name.
 - [`materialSpec()`](./_materials/multi_material.scad#function-materialspec) Func – Retrieves material properties for a specified material type and name.
 - [`materialSpecs()`](./_core/metadata.scad#function-materialspecs) Func – Defines a material specification with properties like price and quantity.
+- [`METAL`](./_core/constants.scad#constant-metal) Const – Material type identifier for metal.
 - [`metalSpecs()`](./_materials/metal.scad#function-metalspecs) Func – Retrieves metal specifications by name and property.
 - [`pipeProfile()`](./_materials/metal.scad#function-pipeprofile) Func – Generates a 2D path for a circular pipe profile.
 - [`railProfile()`](./_materials/metal.scad#function-railprofile) Func – Generates a 2D path for a rail profile (T-shaped with wider head).
 - [`STRUCTURE_MATERIAL_FAMILIES`](./_core/constants.scad#constant-structure_material_families) Const – Defines the list of valid material families for staircase components.
 - [`tBeamProfile()`](./_materials/metal.scad#function-tbeamprofile) Func – Generates a 2D path for a T-beam profile.
+- [`WOOD`](./_core/constants.scad#constant-wood) Const – Material type identifier for wood.
 - [`woodSpecs()`](./_materials/wood.scad#function-woodspecs) Func – Retrieves wood specifications by name and property.
 
 ### Math
@@ -468,7 +503,7 @@ An index of topics, with related functions, modules, and constants.
 - [`dropletWave()`](./_core/curves.scad#function-dropletwave) Func – Calculates the height of a damped sinusoidal wave emanating from a point.
 - [`evenOddSign()`](./_core/math.scad#function-evenoddsign) Func – Returns -1 for odd numbers and +1 for even numbers.
 - [`fibonacciSpiral()`](./_core/curves.scad#function-fibonaccispiral) Func – Generates a Fibonacci (golden) spiral path with optional bounds and centering.
-- [`goldenRectangle()`](./_core/2D.scad#module-goldenrectangle) Mod – Creates a golden rectangle with an inscribed Fibonacci spiral.
+- [`goldenRectangle()`](./_core/curves.scad#module-goldenrectangle) Mod – Creates a golden rectangle with an inscribed Fibonacci spiral.
 - [`phi()`](./_core/2D.scad#function-phi) Func – Returns the golden ratio (φ or phi)
 - [`radius()`](./_core/2D.scad#function-radius) Func – Calculates radius of golden spiral at a given angle
 - [`radiusFromChord()`](./_core/2D.scad#function-radiusfromchord) Func – Calculates the radius of a circle from a chord length and y-coordinate.
@@ -550,6 +585,11 @@ An index of topics, with related functions, modules, and constants.
 
 - [`placeOpening()`](./space.scad#module-placeopening) Mod – Places openings (e.g., doors, windows) on space walls.
 
+### Orientation
+
+- [`isHorizontal()`](./_core/constants.scad#function-ishorizontal) Func – Checks if a direction vector is horizontal.
+- [`isVertical()`](./_core/constants.scad#function-isvertical) Func – Checks if a direction vector is vertical.
+
 ### Parametric Curves
 
 - [`clothoid()`](./_core/curves.scad#function-clothoid) Func – Generates a point on a clothoid (Euler spiral) curve.
@@ -581,6 +621,10 @@ An index of topics, with related functions, modules, and constants.
 
 - [`vPanels()`](./wood-structure.scad#module-vpanels) Mod – Creates a grid of V-shaped panels between horizontal beams.
 
+### Physics
+
+- [`GRAVITY`](./_core/constants.scad#constant-gravity) Const – Standard gravitational acceleration in meters per second squared.
+
 ### Pile
 
 - [`pile()`](./masonry-structure.scad#module-pile) Mod – Creates a parametric pile (driven or bored).
@@ -611,6 +655,9 @@ An index of topics, with related functions, modules, and constants.
 
 ### Rendering
 
+- [`ledStrip()`](./lighting.scad#module-ledstrip) Mod – Creates a cylindrical LED strip for interior lighting with customizable lighting properties.
+- [`lightColor()`](./lighting.scad#module-lightcolor) Mod – Applies a color to children based on a specified color temperature.
+- [`pendantLight()`](./lighting.scad#module-pendantlight) Mod – Creates a pendant light with a cord and light-emitting shade for interior lighting.
 - [`rendering()`](./_core/constants.scad#function-rendering) Func – Returns the current rendering detail level.
 - [`unMutable()`](./_core/utils.scad#functionmodule-unmutable) Func/Mod – Checks if rendering is in single-pass mode for immutable objects.
 - [`valueByRendering()`](./_core/constants.scad#function-valuebyrendering) Func – Returns a value based on the current rendering level.
@@ -653,11 +700,13 @@ An index of topics, with related functions, modules, and constants.
 ### Specifications
 
 - [`materialSpec()`](./_materials/multi_material.scad#function-materialspec) Func – Retrieves material properties for a specified material type and name.
+- [`spotSpecs()`](./lighting.scad#function-spotspecs) Func – Retrieves specifications for a spotlight type.
+- [`spotTypes()`](./lighting.scad#function-spottypes) Func – Returns a structure of predefined spotlight profiles.
 
 ### Spirals
 
 - [`fibonacciSpiral()`](./_core/curves.scad#function-fibonaccispiral) Func – Generates a Fibonacci (golden) spiral path with optional bounds and centering.
-- [`goldenRectangle()`](./_core/2D.scad#module-goldenrectangle) Mod – Creates a golden rectangle with an inscribed Fibonacci spiral.
+- [`goldenRectangle()`](./_core/curves.scad#module-goldenrectangle) Mod – Creates a golden rectangle with an inscribed Fibonacci spiral.
 - [`radius()`](./_core/2D.scad#function-radius) Func – Calculates radius of golden spiral at a given angle
 
 ### Stairs
@@ -696,13 +745,17 @@ An index of topics, with related functions, modules, and constants.
 
 - [`channelProfile()`](./_materials/metal.scad#function-channelprofile) Func – Generates a 2D path for a C-shaped channel profile.
 - [`cornerProfile()`](./_materials/metal.scad#function-cornerprofile) Func – Generates a 2D path for an L-shaped corner (angle) profile with optional rounding.
+- [`GRAVITY`](./_core/constants.scad#constant-gravity) Const – Standard gravitational acceleration in meters per second squared.
 - [`hssProfile()`](./_materials/metal.scad#function-hssprofile) Func – Generates a 2D path for a hollow structural section (HSS) profile.
 - [`iBeamProfile()`](./_materials/metal.scad#function-ibeamprofile) Func – Generates a 2D path for an I-beam profile.
+- [`MASONRY`](./_core/constants.scad#constant-masonry) Const – Material type identifier for masonry.
+- [`METAL`](./_core/constants.scad#constant-metal) Const – Material type identifier for metal.
 - [`pillar()`](./structure.scad#module-pillar) Mod – Creates a parametric pillar with rectangular or circular cross-section and configurable material. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
 - [`pipeProfile()`](./_materials/metal.scad#function-pipeprofile) Func – Generates a 2D path for a circular pipe profile.
 - [`railProfile()`](./_materials/metal.scad#function-railprofile) Func – Generates a 2D path for a rail profile (T-shaped with wider head).
 - [`rectangularFrame`](./structure.scad#module-rectangularframe) Mod – Creates a rectangular frame of beams for structural applications <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
 - [`tBeamProfile()`](./_materials/metal.scad#function-tbeamprofile) Func – Generates a 2D path for a T-beam profile.
+- [`WOOD`](./_core/constants.scad#constant-wood) Const – Material type identifier for wood.
 
 ### Structures
 
@@ -769,7 +822,10 @@ An index of topics, with related functions, modules, and constants.
 ### Units
 
 - [`asMeters()`](./_core/constants.scad#function-asmeters) Func – Converts lengths from meters to millimeters.
+- [`FEET`](./_core/constants.scad#constant-feet) Const – Defines the length of one foot in millimeters.
 - [`meters()`](./_core/constants.scad#function-meters) Func – Converts lengths from meters to millimeters.
+- [`MM2_TO_M2`](./_core/constants.scad#constant-mm2_to_m2) Const – Conversion factor from square millimeters to square meters.
+- [`MM3_TO_M3`](./_core/constants.scad#constant-mm3_to_m3) Const – Conversion factor from cubic millimeters to cubic meters.
 - [`mm3_to_m3()`](./_core/constants.scad#function-mm3_to_m3) Func – Converts volume from cubic millimeters to cubic meters.
 
 ### Utilities
@@ -807,12 +863,19 @@ An index of topics, with related functions, modules, and constants.
 - [`lineLength()`](./_core/geometry.scad#function-linelength) Func – Computes the length of a line segment.
 - [`midpoint()`](./_core/geometry.scad#function-midpoint) Func – Calculates the midpoint between two points.
 
+### ViewManagement
+
+- [`isView3D()`](./_core/constants.scad#function-isview3d) Func – Checks if the current view is a 3D view.
+- [`isViewElevation()`](./_core/constants.scad#function-isviewelevation) Func – Checks if the current view is an elevation view.
+- [`isViewPlan()`](./_core/constants.scad#function-isviewplan) Func – Checks if the current view is a plan view.
+
 ### Visualization
 
 - [`graduatedWall()`](./space.scad#module-graduatedwall) Mod – Creates a wall with alternating colored segments.
 
 ### Volume
 
+- [`MM3_TO_M3`](./_core/constants.scad#constant-mm3_to_m3) Const – Conversion factor from cubic millimeters to cubic meters.
 - [`mm3_to_m3()`](./_core/constants.scad#function-mm3_to_m3) Func – Converts volume from cubic millimeters to cubic meters.
 
 ### Walls

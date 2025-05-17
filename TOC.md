@@ -25,6 +25,8 @@ Architecture, Building, Project, Metal
 Architecture, Building, Furniture, BIM, Furniture, IfcFurniture
 - [electronic.scad](#9-electronicscad) ([docs](electronic.scad))
 Architecture, Building, Furniture, BIM, Electronic, IfcElectricAppliance
+- [lighting.scad](#11-lightingscad) ([docs](lighting.scad))
+Architecture space definitions
 
 **Equipment:** 
 
@@ -33,68 +35,73 @@ Architecture, Building, Equipment
 
 **Geometry:** 
 
-- [2D.scad](#11-2dscad) ([docs](2D.scad))
+- [2D.scad](#13-2dscad) ([docs](2D.scad))
 2D, Geometry
-- [curves.scad](#16-curvesscad) ([docs](curves.scad))
+- [curves.scad](#18-curvesscad) ([docs](curves.scad))
 Curves
-- [geometry.scad](#18-geometryscad) ([docs](geometry.scad))
+- [geometry.scad](#20-geometryscad) ([docs](geometry.scad))
 Geometry,3D,2D
 
 **Core:** 
 
-- [assert.scad](#12-assertscad) ([docs](assert.scad))
+- [assert.scad](#14-assertscad) ([docs](assert.scad))
 Assertion, tests, validation
-- [colors.scad](#13-colorsscad) ([docs](colors.scad))
+- [colors.scad](#15-colorsscad) ([docs](colors.scad))
 Colors, Material
-- [constants.scad](#14-constantsscad) ([docs](constants.scad))
-Architecture and geometry constants
-- [utils.scad](#22-utilsscad) ([docs](utils.scad))
+- [constants.scad](#16-constantsscad) ([docs](constants.scad))
+Constants and utilities for units, physics, rendering, and materials
+- [utils.scad](#24-utilsscad) ([docs](utils.scad))
 Architecture, Clearing zone
 
 **Currency:** 
 
-- [currency.scad](#15-currencyscad) ([docs](currency.scad))
+- [currency.scad](#17-currencyscad) ([docs](currency.scad))
 Currency utilities
 
 **Utils:** 
 
-- [distribute.scad](#17-distributescad) ([docs](distribute.scad))
+- [distribute.scad](#19-distributescad) ([docs](distribute.scad))
 Geometry distribution helpers
-- [math.scad](#19-mathscad) ([docs](math.scad))
+- [math.scad](#21-mathscad) ([docs](math.scad))
 Math library
-- [strings.scad](#21-stringsscad) ([docs](strings.scad))
+- [strings.scad](#23-stringsscad) ([docs](strings.scad))
 String utilities
 
 **Metadata:** 
 
-- [metadata.scad](#20-metadatascad) ([docs](metadata.scad))
+- [metadata.scad](#22-metadatascad) ([docs](metadata.scad))
 Architecture, Metadata
 
 **Materials:** 
 
-- [masonry.scad](#23-masonryscad) ([docs](masonry.scad))
+- [masonry.scad](#25-masonryscad) ([docs](masonry.scad))
 Atchitecture, Material, Masonry
-- [metal.scad](#24-metalscad) ([docs](metal.scad))
+- [metal.scad](#26-metalscad) ([docs](metal.scad))
 Architecture, Metal
-- [multi\_material.scad](#25-multi_materialscad) ([docs](multi_material.scad))
+- [multi\_material.scad](#27-multi_materialscad) ([docs](multi_material.scad))
 Multi material specs
-- [wood.scad](#26-woodscad) ([docs](wood.scad))
+- [wood.scad](#28-woodscad) ([docs](wood.scad))
 Material specs
+
+**Miscellaneous:** 
+
+- [test.scad](#12-testscad) ([docs](test.scad))
+
 
 ## 1. [space.scad](./space.scad)
 
 Architecture space definitions  
     - [`WALL_DEFAULT`](./space.scad#constant-wall_default) Const
     - [`space()`](./space.scad#module-space) Mod – Creates a 3D architectural space with walls and optional metadata. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
+    - [`divider()`](./space.scad#module-divider) Mod – Creates a divider wall within a space.
     - [`attachWalls()`](./space.scad#module-attachwalls) Mod – Attaches geometry to walls of a space defined by the space module.
-    - [`wallAnchor()`](./space.scad#function-wallanchor) Func – Generates a wall anchor name.
-    - [`wallGeometry()`](./space.scad#function-wallgeometry) Func – Generates 2D points for a wall's surface in a space.
     - [`spaceWrapper()`](./space.scad#module-spacewrapper) Mod – Wraps a space with attachment capabilities.
     - [`placeOpening()`](./space.scad#module-placeopening) Mod – Places openings (e.g., doors, windows) on space walls.
     - [`hasSpaceParent()`](./space.scad#function-hasspaceparent) Func – Checks if the space module is a direct parent in the call stack.
-    - [`divider()`](./space.scad#module-divider) Mod – Creates a divider wall within a space.
     - [`roomBound()`](./space.scad#function-roombound) Func – Calculates the bounding box of a room including wall thickness.
     - [`graduatedWall()`](./space.scad#module-graduatedwall) Mod – Creates a wall with alternating colored segments.
+    - [`wallAnchor()`](./space.scad#function-wallanchor) Func – Generates a wall anchor name.
+    - [`wallGeometry()`](./space.scad#function-wallgeometry) Func – Generates 2D points for a wall's surface in a space.
     
 
 ## 2. [roof.scad](./roof.scad)
@@ -188,25 +195,40 @@ Architecture, Building, Equipment
     - [`waterTank()`](./equipment.scad#module-watertank) Mod – Creates a cylindrical water tank with inspection tap and reinforcements. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
     
 
-## 11. [2D.scad](./_core/2D.scad)
+## 11. [lighting.scad](./lighting.scad)
+
+Architecture space definitions  
+    - [`spotTypes()`](./lighting.scad#function-spottypes) Func – Returns a structure of predefined spotlight profiles.
+    - [`spotSpecs()`](./lighting.scad#function-spotspecs) Func – Retrieves specifications for a spotlight type.
+    - [`lightColor()`](./lighting.scad#module-lightcolor) Mod – Applies a color to children based on a specified color temperature.
+    - [`spots()`](./lighting.scad#module-spots) Mod – Creates a series of conical spotlights with customizable dimensions.
+    - [`ledStrip()`](./lighting.scad#module-ledstrip) Mod – Creates a cylindrical LED strip for interior lighting with customizable lighting properties.
+    - [`pendantLight()`](./lighting.scad#module-pendantlight) Mod – Creates a pendant light with a cord and light-emitting shade for interior lighting.
+    
+
+## 12. [test.scad](./test.scad)
+
+    - [`test_color_scheme()`](./test.scad#module-test_color_scheme) Mod
+    
+
+## 13. [2D.scad](./_core/2D.scad)
 
 2D, Geometry  
     - [`radius()`](./_core/2D.scad#function-radius) Func – Calculates radius of golden spiral at a given angle
     - [`phi()`](./_core/2D.scad#function-phi) Func – Returns the golden ratio (φ or phi)
     - [`arc()`](./_core/2D.scad#module-arc) Mod – Creates a 2D arc with specified radius, thickness, and angle range.
-    - [`goldenRectangle()`](./_core/2D.scad#module-goldenrectangle) Mod – Creates a golden rectangle with an inscribed Fibonacci spiral.
     - [`vesicaPiscis()`](./_core/2D.scad#module-vesicapiscis) Mod – Creates a 2D Vesica Piscis shape.
     - [`parallelogram()`](./_core/2D.scad#function-parallelogram) Func – Generates a 2D parallelogram path with optional skew and rounded corners.
     - [`boundingRect()`](./_core/2D.scad#function-boundingrect) Func – Converts bounding box corners to a rectangle's 4 corner points
     - [`radiusFromChord()`](./_core/2D.scad#function-radiusfromchord) Func – Calculates the radius of a circle from a chord length and y-coordinate.
     - [`radiusFromLineDistance()`](./_core/2D.scad#function-radiusfromlinedistance) Func – Computes the radius of a circle from a chord length and the sagitta (distance to the circle's perimeter).
-    - [`sheet_count()`](./_core/2D.scad#function-sheet_count) Func – Calculates the number of sheets needed to cover an area.
+    - [`sheetCount()`](./_core/2D.scad#function-sheetcount) Func – Calculates the number of sheets needed to cover an area.
     - [`sheetWasteAreaByAxis()`](./_core/2D.scad#function-sheetwasteareabyaxis) Func – Calculates the effective edge waste when covering an area with sheets.
     - [`isSheetOrientedBest()`](./_core/2D.scad#function-issheetorientedbest) Func – Determines if the sheet orientation minimizes waste.
     - [`yMirrorPath()`](./_core/2D.scad#function-ymirrorpath) Func – Mirrors a 2D path across the Y-axis.
     
 
-## 12. [assert.scad](./_core/assert.scad)
+## 14. [assert.scad](./_core/assert.scad)
 
 Assertion, tests, validation  
     - [`is_num_positive()`](./_core/assert.scad#function-is_num_positive) Func – Checks if a value is a positive number.
@@ -219,7 +241,7 @@ Assertion, tests, validation
     - [`isPoint()`](./_core/assert.scad#function-ispoint) Func – Checks if a value is a valid 2D or 3D point.
     
 
-## 13. [colors.scad](./_core/colors.scad)
+## 15. [colors.scad](./_core/colors.scad)
 
 Colors, Material  
     - [`material()`](./_core/colors.scad#module-material) Mod – Applies the corresponding color to a given material.
@@ -228,53 +250,64 @@ Colors, Material
     - [`applyColor()`](./_core/colors.scad#module-applycolor) Mod – Applies the $color special variable to geometry if defined.
     
 
-## 14. [constants.scad](./_core/constants.scad)
+## 16. [constants.scad](./_core/constants.scad)
 
-Architecture and geometry constants  
-    - [`X`](./_core/constants.scad#constant-x) Const
-    - [`Y`](./_core/constants.scad#constant-y) Const
-    - [`Z`](./_core/constants.scad#constant-z) Const
-    - [`HORIZONTAL`](./_core/constants.scad#constant-horizontal) Const
-    - [`VERTICAL`](./_core/constants.scad#constant-vertical) Const
-    - [`SIDES`](./_core/constants.scad#constant-sides) Const
+Constants and utilities for units, physics, rendering, and materials  
+    - [`X`](./_core/constants.scad#constant-x) Const – X index for vectors
+    - [`Y`](./_core/constants.scad#constant-y) Const – Y index for vectors
+    - [`Z`](./_core/constants.scad#constant-z) Const – Z index for vectors
+    - [`HORIZONTAL`](./_core/constants.scad#constant-horizontal) Const – Define a horizontal orientation
+    - [`VERTICAL`](./_core/constants.scad#constant-vertical) Const – Define a vertical orientation
+    - [`SIDES`](./_core/constants.scad#constant-sides) Const – All cardinals directions
     - [`INCH`](./_core/constants.scad#constant-inch) Const – A constant containing the  number of millimeters in an inch. `25.4`
-    - [`OFFSET`](./_core/constants.scad#constant-offset) Const
-    - [`CLEARANCE`](./_core/constants.scad#constant-clearance) Const
-    - [`CR`](./_core/constants.scad#constant-cr) Const
+    - [`FEET`](./_core/constants.scad#constant-feet) Const – Defines the length of one foot in millimeters.
+    - [`MM2_TO_M2`](./_core/constants.scad#constant-mm2_to_m2) Const – Conversion factor from square millimeters to square meters.
+    - [`MM3_TO_M3`](./_core/constants.scad#constant-mm3_to_m3) Const – Conversion factor from cubic millimeters to cubic meters.
+    - [`OFFSET`](./_core/constants.scad#constant-offset) Const – Minimum offset
+    - [`CLEARANCE`](./_core/constants.scad#constant-clearance) Const – Boolean operation clearance
+    - [`CR`](./_core/constants.scad#constant-cr) Const – Carriage return
     - [`EPSILON`](./_core/constants.scad#constant-epsilon) Const – A tiny value to compare floating point values.  `1e-9`
     - [`meters()`](./_core/constants.scad#function-meters) Func – Converts lengths from meters to millimeters.
     - [`asMeters()`](./_core/constants.scad#function-asmeters) Func – Converts lengths from meters to millimeters.
     - [`mm2_to_m2()`](./_core/constants.scad#function-mm2_to_m2) Func – Converts an area from square millimeters to square meters.
     - [`mm3_to_m3()`](./_core/constants.scad#function-mm3_to_m3) Func – Converts volume from cubic millimeters to cubic meters.
-    - [`GRAVITY`](./_core/constants.scad#constant-gravity) Const
-    - [`RENDER_SIMPLIFIED`](./_core/constants.scad#constant-render_simplified) Const
-    - [`RENDER_STANDARD`](./_core/constants.scad#constant-render_standard) Const
-    - [`RENDER_DETAILED`](./_core/constants.scad#constant-render_detailed) Const
-    - [`VIEW_3D`](./_core/constants.scad#constant-view_3d) Const
-    - [`VIEW_PLAN`](./_core/constants.scad#constant-view_plan) Const
-    - [`VIEW_ELEVATION`](./_core/constants.scad#constant-view_elevation) Const
+    - [`GRAVITY`](./_core/constants.scad#constant-gravity) Const – Standard gravitational acceleration in meters per second squared.
+    - [`RENDER_SIMPLIFIED`](./_core/constants.scad#constant-render_simplified) Const – Rendering detail simplified
+    - [`RENDER_STANDARD`](./_core/constants.scad#constant-render_standard) Const – Rendering standard
+    - [`RENDER_DETAILED`](./_core/constants.scad#constant-render_detailed) Const – Rendering detailed
+    - [`VIEW_3D`](./_core/constants.scad#constant-view_3d) Const – Rendering view in 3D
+    - [`VIEW_PLAN`](./_core/constants.scad#constant-view_plan) Const – Rendering view in plan
+    - [`VIEW_ELEVATION`](./_core/constants.scad#constant-view_elevation) Const – Rendering view in elevation
+    - [`isViewPlan()`](./_core/constants.scad#function-isviewplan) Func – Checks if the current view is a plan view.
+    - [`isViewElevation()`](./_core/constants.scad#function-isviewelevation) Func – Checks if the current view is an elevation view.
+    - [`isView3D()`](./_core/constants.scad#function-isview3d) Func – Checks if the current view is a 3D view.
+    - [`isHorizontal()`](./_core/constants.scad#function-ishorizontal) Func – Checks if a direction vector is horizontal.
+    - [`isVertical()`](./_core/constants.scad#function-isvertical) Func – Checks if a direction vector is vertical.
     - [`rendering()`](./_core/constants.scad#function-rendering) Func – Returns the current rendering detail level.
     - [`valueByRendering()`](./_core/constants.scad#function-valuebyrendering) Func – Returns a value based on the current rendering level.
     - [`corners()`](./_core/constants.scad#function-corners) Func – Returns the four corner anchors of a specified face.
-    - [`MATERIAL_DENSITY`](./_core/constants.scad#constant-material_density) Const
-    - [`MATERIAL_COMPRESSIVE_STRENGTH`](./_core/constants.scad#constant-material_compressive_strength) Const
-    - [`MATERIAL_ELASTICITY`](./_core/constants.scad#constant-material_elasticity) Const
-    - [`MATERIAL_STRENGTH_CLASS`](./_core/constants.scad#constant-material_strength_class) Const
-    - [`MATERIAL_APPLICATION`](./_core/constants.scad#constant-material_application) Const
-    - [`MATERIAL_DESCRIPTION`](./_core/constants.scad#constant-material_description) Const
+    - [`MATERIAL_DENSITY`](./_core/constants.scad#constant-material_density) Const – Index for material density value (kg/m³)
+    - [`MATERIAL_COMPRESSIVE_STRENGTH`](./_core/constants.scad#constant-material_compressive_strength) Const – Index for material compressive strength (MPa)
+    - [`MATERIAL_ELASTICITY`](./_core/constants.scad#constant-material_elasticity) Const – Index for material elasticity/modulus of elasticity (GPa)
+    - [`MATERIAL_STRENGTH_CLASS`](./_core/constants.scad#constant-material_strength_class) Const – Index for material strength classification
+    - [`MATERIAL_APPLICATION`](./_core/constants.scad#constant-material_application) Const – Index for recommended applications
+    - [`MATERIAL_DESCRIPTION`](./_core/constants.scad#constant-material_description) Const – Index for general description of the material
+    - [`WOOD`](./_core/constants.scad#constant-wood) Const – Material type identifier for wood.
+    - [`METAL`](./_core/constants.scad#constant-metal) Const – Material type identifier for metal.
+    - [`MASONRY`](./_core/constants.scad#constant-masonry) Const – Material type identifier for masonry.
     - [`STRUCTURE_MATERIAL_FAMILIES`](./_core/constants.scad#constant-structure_material_families) Const – Defines the list of valid material families for staircase components.
     - [`isValidMaterialFamilies()`](./_core/constants.scad#function-isvalidmaterialfamilies) Func – Validates if a material family is defined and supported.
     - [`materialFamilyToMaterial()`](./_core/constants.scad#function-materialfamilytomaterial) Func – Maps a material family to a default material name.
     
 
-## 15. [currency.scad](./_core/currency.scad)
+## 17. [currency.scad](./_core/currency.scad)
 
 Currency utilities  
     - [`add_thousands_separators()`](./_core/currency.scad#function-add_thousands_separators) Func – Adds thousands separators to an integer string.
     - [`split_by_decimal()`](./_core/currency.scad#function-split_by_decimal) Func – Splits a string into integer and decimal parts.
     
 
-## 16. [curves.scad](./_core/curves.scad)
+## 18. [curves.scad](./_core/curves.scad)
 
 Curves  
     - [`sineWave()`](./_core/curves.scad#function-sinewave) Func – Generates a 2D path for a sinusoidal wave.
@@ -284,15 +317,16 @@ Curves
     - [`dropletWave()`](./_core/curves.scad#function-dropletwave) Func – Calculates the height of a damped sinusoidal wave emanating from a point.
     - [`clothoid()`](./_core/curves.scad#function-clothoid) Func – Generates a point on a clothoid (Euler spiral) curve.
     - [`generalizedClothoid()`](./_core/curves.scad#function-generalizedclothoid) Func – Generates a 2D path for a generalized clothoid curve.
+    - [`goldenRectangle()`](./_core/curves.scad#module-goldenrectangle) Mod – Creates a golden rectangle with an inscribed Fibonacci spiral.
     
 
-## 17. [distribute.scad](./_core/distribute.scad)
+## 19. [distribute.scad](./_core/distribute.scad)
 
 Geometry distribution helpers  
     - [`segmentsCrossing`](./_core/distribute.scad#function-segmentscrossing) Func – Generates line segments intersecting a 2D polygon at regular intervals.
     
 
-## 18. [geometry.scad](./_core/geometry.scad)
+## 20. [geometry.scad](./_core/geometry.scad)
 
 Geometry,3D,2D  
     - [`centerPath()`](./_core/geometry.scad#function-centerpath) Func – Centers a 2D or 3D path around the origin.
@@ -309,7 +343,7 @@ Geometry,3D,2D
     - [`perimeter()`](./_core/geometry.scad#function-perimeter) Func – Calculates the perimeter of a 2D rectangle.
     
 
-## 19. [math.scad](./_core/math.scad)
+## 21. [math.scad](./_core/math.scad)
 
 Math library  
     - [`decRound()`](./_core/math.scad#function-decround) Func – Rounds a number to a specified number of decimal places using a pre-adjustment step.
@@ -319,7 +353,7 @@ Math library
     - [`clamp()`](./_core/math.scad#function-clamp) Func – Clamps a value to a specified range.
     
 
-## 20. [metadata.scad](./_core/metadata.scad)
+## 22. [metadata.scad](./_core/metadata.scad)
 
 Architecture, Metadata  
     - [`metaSpec()`](./_core/metadata.scad#function-metaspec) Func – Retrieves metadata specification for a given property.
@@ -333,7 +367,7 @@ Architecture, Metadata
     - [`parseMetricUnit()`](./_core/metadata.scad#function-parsemetricunit) Func – Parses a string to extract metric and unit components.
     
 
-## 21. [strings.scad](./_core/strings.scad)
+## 23. [strings.scad](./_core/strings.scad)
 
 String utilities  
     - [`str_center_pad()`](./_core/strings.scad#function-str_center_pad) Func – Centers a string with padding.
@@ -356,7 +390,7 @@ String utilities
     - [`formatWeight()`](./_core/strings.scad#function-formatweight) Func – Formats a weight in kilograms or tons with appropriate units.
     
 
-## 22. [utils.scad](./_core/utils.scad)
+## 24. [utils.scad](./_core/utils.scad)
 
 Architecture, Clearing zone  
     - [`extrude()`](./_core/utils.scad#module-extrude) Mod – Extrudes a 2D path along a specified BOSL2 direction.
@@ -369,13 +403,13 @@ Architecture, Clearing zone
     - [`alignWith`](./_core/utils.scad#module-alignwith) Mod – Aligns child geometry along a line segment between two 3D points.
     
 
-## 23. [masonry.scad](./_materials/masonry.scad)
+## 25. [masonry.scad](./_materials/masonry.scad)
 
 Atchitecture, Material, Masonry  
     - [`masonrySpecs()`](./_materials/masonry.scad#function-masonryspecs) Func – Retrieves masonry specifications by name and property.
     
 
-## 24. [metal.scad](./_materials/metal.scad)
+## 26. [metal.scad](./_materials/metal.scad)
 
 Architecture, Metal  
     - [`metalSpecs()`](./_materials/metal.scad#function-metalspecs) Func – Retrieves metal specifications by name and property.
@@ -389,13 +423,13 @@ Architecture, Metal
     - [`resolveAnchor()`](./_materials/metal.scad#function-resolveanchor) Func – Converts named or numeric anchors to 2D/3D vectors.
     
 
-## 25. [multi\_material.scad](./_materials/multi_material.scad)
+## 27. [multi\_material.scad](./_materials/multi_material.scad)
 
 Multi material specs  
     - [`materialSpec()`](./_materials/multi_material.scad#function-materialspec) Func – Retrieves material properties for a specified material type and name.
     
 
-## 26. [wood.scad](./_materials/wood.scad)
+## 28. [wood.scad](./_materials/wood.scad)
 
 Material specs  
     - [`woodSpecs()`](./_materials/wood.scad#function-woodspecs) Func – Retrieves wood specifications by name and property.

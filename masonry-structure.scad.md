@@ -49,15 +49,34 @@ metadata in $meta for BIM integration. In IFC, maps to IfcSlab with PredefinedTy
 `info`               | If true, generates metadata (default: true).
 `ifc_guid`           | IFC global unique identifier (optional).
 
+**Provide information for slab with unit\_price of 125$ per m3;:** 
+
+```log
+
+****************************************
+                  Info                  
+****************************************
+                Name: Ground slab(Concrete) 
+              Volume: 2.26 m³ 
+              Weight: 5.42 t 
+          Unit Price: $125.00 
+                Cost: $282.24 
+           IFC Class: IfcSlab 
+            IFC Type: BASESLAB 
+            IFC GUID: 8667637E-4583-6403-60C7-2462A0443A13 
+****************************************
+
+```
+
 **Example 1:** Automatic sizing slab with parent space
 
-<img align="left" alt="slab() Example 1" src="images/masonry-structure/slab.png" width="320" height="240">
+<img align="left" alt="slab() Example 1" src="images/masonry-structure/slab.png" width="800" height="600">
+
+<br clear="all" />
 
     include <masonry-structure.scad>
     space(3,3,2,debug=true,except=[FRONT,RIGHT])
-       color("IndianRed") slab();
-
-<br clear="all" /><br/>
+       slab($color=primary());
 
 ---
 
@@ -116,7 +135,7 @@ In IFC, maps to IfcFooting with PredefinedType=STRIPFOOTING.
 
     include <masonry-structure.scad>
     space(4,4,0.4,debug=true)
-       color("IndianRed") wallFooting(w=0.6, thickness=300);
+       wallFooting(w=0.6, thickness=300,$color=primary());
 
 ---
 
@@ -141,8 +160,8 @@ In IFC, maps to IfcFooting with PredefinedType=PADFOOTING.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`length`             | Length in meters (default: $space_length or 1).
-`width`              | Width in meters (default: $space_width or 1).
+`l`                  | Length in meters (default: $space_length or 1).
+`w`                  | Width in meters (default: $space_width or 1).
 `thickness`          | Footing thickness in mm (default: 300).
 `material`           | Material name from masonry.scad (default: "Concrete").
 `unit_price`         | Cost per cubic meter in currency units (default: 100).
@@ -156,6 +175,25 @@ In IFC, maps to IfcFooting with PredefinedType=PADFOOTING.
 
 - $meta = Stores metadata (name, volume, weight, unit_price, cost, IFC properties) if info=true.
 
+**Information for footing pad:** 
+
+```log
+
+****************************************
+                  Info                  
+****************************************
+                Name: Pad footing (Concrete) 
+              Volume: 0.108 m³ 
+              Weight: 259 Kg 
+          Unit Price: $100.00 
+                Cost: $10.80 
+           IFC Class: IfcFooting 
+            IFC Type: PADFOOTING 
+            IFC GUID: CA8C1DD5-DA60-244A-B1D4-E23B8E1C3EBB 
+****************************************
+
+```
+
 **Example 1:** Footing pad with top pillar
 
 <img align="left" alt="footingPad() Example 1" src="images/masonry-structure/footingpad.png" width="640" height="480">
@@ -164,8 +202,7 @@ In IFC, maps to IfcFooting with PredefinedType=PADFOOTING.
 
     include <masonry-structure.scad>
     include <wood-structure.scad>
-    color_this("IndianRed")
-    footingPad (l=0.6, w=0.6, thickness=300 )
+    primary() footingPad(l=0.6, w=0.6, thickness=300 )
        attach(TOP)
           rectPillar(l=2,section=[200,200],material="Concrete",anchor=BOT);
 
@@ -192,8 +229,8 @@ BIM integration. In IFC, maps to IfcFooting with PredefinedType=PILECAP.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`length`             | Length in meters (default: $space_length or 1).
-`width`              | Width in meters (default: $space_width or 1).
+`l`                  | Length in meters (default: $space_length or 1).
+`w`                  | Width in meters (default: $space_width or 1).
 `thickness`          | Pile cap thickness in mm (default: 500).
 `material`           | Material name from masonry.scad (default: "Concrete").
 `unit_price`         | Cost per cubic meter in currency units (default: 100).
@@ -207,6 +244,25 @@ BIM integration. In IFC, maps to IfcFooting with PredefinedType=PILECAP.
 
 - $meta = Stores metadata (name, volume, weight, unit_price, cost, IFC properties) if info=true.
 
+**Info for next example with unit price of 120$/m³:** 
+
+```log
+
+****************************************
+                  Info                  
+****************************************
+                Name: Pile cap (Concrete) 
+              Volume: 5.4 m³ 
+              Weight: 12.96 t 
+          Unit Price: $120.00 
+                Cost: $648.00 
+           IFC Class: IfcFooting 
+            IFC Type: PILECAP 
+            IFC GUID: 85B2A891-E37B-80C3-0CBB-D1E048E316C7 
+****************************************
+
+```
+
 **Example 1:** 
 
 <img align="left" alt="footingPileCap() Example 1" src="images/masonry-structure/footingpilecap.png" width="640" height="480">
@@ -214,7 +270,8 @@ BIM integration. In IFC, maps to IfcFooting with PredefinedType=PILECAP.
 <br clear="all" />
 
     include <masonry-structure.scad>
-    footingPileCap(length=2, width=2, thickness=600, material="Concrete", unit_price=120);
+    primary() footingPileCap(l=3, w=3, thickness=600)
+       attach(	BOT, TOP,align=corners(TOP)	) pile(depth=4);
 
 ---
 
@@ -240,7 +297,7 @@ PredefinedType=CAISSON_FOUNDATION.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `diam`               | Diameter in meters (default: 1).
-`depth`              | Caisson depth in mm (default: 3000).
+`depth`              | Caisson depth in meters (default: 3).
 `material`           | Material name from masonry.scad (default: "Concrete").
 `unit_price`         | Cost per cubic meter in currency units (default: 100).
 `anchor`             | Anchor point (default: TOP).
@@ -253,6 +310,25 @@ PredefinedType=CAISSON_FOUNDATION.
 
 - $meta = Stores metadata (name, volume, weight, unit_price, cost, IFC properties) if info=true.
 
+**Info for previous example:** 
+
+```log
+
+****************************************
+                  Info                  
+****************************************
+                Name: Caisson foundation (Concrete) 
+              Volume: 4.52 m³ 
+              Weight: 10.86 t 
+          Unit Price: $120.00 
+                Cost: $542.86 
+           IFC Class: IfcFooting 
+            IFC Type: CAISSON_FOUNDATION 
+            IFC GUID: 7763AD17-6861-C50E-AA6C-43E8C8D69701 
+****************************************
+
+```
+
 **Example 1:** 
 
 <img align="left" alt="footingCaisson() Example 1" src="images/masonry-structure/footingcaisson.png" width="640" height="480">
@@ -260,7 +336,7 @@ PredefinedType=CAISSON_FOUNDATION.
 <br clear="all" />
 
     include <masonry-structure.scad>
-    footingCaisson(diam=1.2, depth=4000, material="Concrete", unit_price=120);
+    footingCaisson(diam=1.2, depth=4, unit_price=120);
 
 ---
 
@@ -286,7 +362,7 @@ In IFC, maps to IfcPile with PredefinedType=DRIVEN or BORED.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `diam`               | Diameter in meters (default: 0.3).
-`depth`              | Pile depth in mm (default: 10000).
+`depth`              | Pile depth in meters (default: 10).
 `type`               | Pile type ("DRIVEN" or "BORED") (default: "DRIVEN").
 `material`           | Material name from masonry.scad (default: "Concrete").
 `unit_price`         | Cost per cubic meter in currency units (default: 100).
@@ -300,6 +376,25 @@ In IFC, maps to IfcPile with PredefinedType=DRIVEN or BORED.
 
 - $meta = Stores metadata (name, volume, weight, unit_price, cost, IFC properties) if info=true.
 
+**Info for previous example:** 
+
+```log
+
+****************************************
+                  Info                  
+****************************************
+                Name: BORED pile (Concrete) 
+              Volume: 1.51 m³ 
+              Weight: 3.62 t 
+          Unit Price: $120.00 
+                Cost: $180.95 
+           IFC Class: IfcPile 
+            IFC Type: BORED 
+            IFC GUID: 42AAAB65-110E-0A48-57BC-C5035B43B449 
+****************************************
+
+```
+
 **Example 1:** 
 
 <img align="left" alt="pile() Example 1" src="images/masonry-structure/pile.png" width="640" height="480">
@@ -307,7 +402,7 @@ In IFC, maps to IfcPile with PredefinedType=DRIVEN or BORED.
 <br clear="all" />
 
     include <masonry-structure.scad>
-    pile(diam=0.4, depth=12000, type="BORED", material="Concrete", unit_price=120);
+    pile(diam=0.4, depth=12, type="BORED", unit_price=120);
 
 ---
 

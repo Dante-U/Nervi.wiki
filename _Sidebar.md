@@ -24,6 +24,7 @@ Nervi list of module files :
 
 - [furniture.scad](furniture.scad)
 - [electronic.scad](electronic.scad)
+- [lighting.scad](lighting.scad)
 
 **Equipment:** 
 
@@ -62,4 +63,8 @@ Nervi list of module files :
 - [metal.scad](metal.scad)
 - [multi\_material.scad](multi_material.scad)
 - [wood.scad](wood.scad)
+
+**Miscellaneous:** 
+
+- [test.scad](test.scad)
 

@@ -103,13 +103,28 @@ Constants: [`STANDARD_MOUNT`](./stairs.scad#constant-standard_mount) [`FLUSH_MOU
 ><code>[waterTank](./equipment.scad#module-watertank)(d, h, capacity, material, unit\_price, weight, anchor, spin, info);</code>  
 
 
+## LibFile: lighting.scad
+
+### Section: 
+
+><code>types = [spotTypes](./lighting.scad#function-spottypes)();</code>  
+
+><code>specs = [spotSpecs](./lighting.scad#function-spotspecs)(name, [property]);</code>  
+
+><code>[lightColor](./lighting.scad#module-lightcolor)(temp, [alpha]) { &lt;children&gt; }</code>  
+
+><code>[spots](./lighting.scad#module-spots)([height], [ang], [count], [spacing], [anchor], [spin], [info]);</code>  
+
+><code>[ledStrip](./lighting.scad#module-ledstrip)(length, [radius], [color\_temp], [lumens], [wattage], [anchor], [spin], [name], [info], [unit\_price]);</code>  
+
+><code>[pendantLight](./lighting.scad#module-pendantlight)([type], [cordLength], [height], [width], [color\_temp], [lumens], [wattage], [anchor], [spin], [name], [info], [unit\_price]);</code>  
+
+
 ## LibFile: 2D.scad
 
 ### Section: 
 
 ><code>[arc](./_core/2D.scad#module-arc)(radius=50, thickness=10, start\_angle=0, end\_angle=180);</code>  
-
-><code>[goldenRectangle](./_core/2D.scad#module-goldenrectangle)(max\_width, max\_height,[center],[spiral\_thickness],[rect\_thickness],[anchor],[spin]);</code>  
 
 ><code>[vesicaPiscis](./_core/2D.scad#module-vesicapiscis)(r);</code>  
 
@@ -150,8 +165,18 @@ Constants: [`STANDARD_MOUNT`](./stairs.scad#constant-standard_mount) [`FLUSH_MOU
 
 ### Section: 
 
-Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad#constant-y) [`Z`](./_core/constants.scad#constant-z) [`HORIZONTAL`](./_core/constants.scad#constant-horizontal) [`VERTICAL`](./_core/constants.scad#constant-vertical) [`SIDES`](./_core/constants.scad#constant-sides) [`INCH`](./_core/constants.scad#constant-inch) [`OFFSET`](./_core/constants.scad#constant-offset) [`CLEARANCE`](./_core/constants.scad#constant-clearance) [`CR`](./_core/constants.scad#constant-cr) [`EPSILON`](./_core/constants.scad#constant-epsilon) [`GRAVITY`](./_core/constants.scad#constant-gravity) [`RENDER_SIMPLIFIED`](./_core/constants.scad#constant-render_simplified) [`RENDER_STANDARD`](./_core/constants.scad#constant-render_standard) [`RENDER_DETAILED`](./_core/constants.scad#constant-render_detailed) [`VIEW_3D`](./_core/constants.scad#constant-view_3d) [`VIEW_PLAN`](./_core/constants.scad#constant-view_plan) [`VIEW_ELEVATION`](./_core/constants.scad#constant-view_elevation) [`MATERIAL_DENSITY`](./_core/constants.scad#constant-material_density) [`MATERIAL_COMPRESSIVE_STRENGTH`](./_core/constants.scad#constant-material_compressive_strength) [`MATERIAL_ELASTICITY`](./_core/constants.scad#constant-material_elasticity) [`MATERIAL_STRENGTH_CLASS`](./_core/constants.scad#constant-material_strength_class) [`MATERIAL_APPLICATION`](./_core/constants.scad#constant-material_application) [`MATERIAL_DESCRIPTION`](./_core/constants.scad#constant-material_description) [`STRUCTURE_MATERIAL_FAMILIES`](./_core/constants.scad#constant-structure_material_families)
+Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad#constant-y) [`Z`](./_core/constants.scad#constant-z) [`HORIZONTAL`](./_core/constants.scad#constant-horizontal) [`VERTICAL`](./_core/constants.scad#constant-vertical) [`SIDES`](./_core/constants.scad#constant-sides) [`INCH`](./_core/constants.scad#constant-inch) [`FEET`](./_core/constants.scad#constant-feet) [`MM2_TO_M2`](./_core/constants.scad#constant-mm2_to_m2) [`MM3_TO_M3`](./_core/constants.scad#constant-mm3_to_m3) [`OFFSET`](./_core/constants.scad#constant-offset) [`CLEARANCE`](./_core/constants.scad#constant-clearance) [`CR`](./_core/constants.scad#constant-cr) [`EPSILON`](./_core/constants.scad#constant-epsilon) [`GRAVITY`](./_core/constants.scad#constant-gravity) [`RENDER_SIMPLIFIED`](./_core/constants.scad#constant-render_simplified) [`RENDER_STANDARD`](./_core/constants.scad#constant-render_standard) [`RENDER_DETAILED`](./_core/constants.scad#constant-render_detailed) [`VIEW_3D`](./_core/constants.scad#constant-view_3d) [`VIEW_PLAN`](./_core/constants.scad#constant-view_plan) [`VIEW_ELEVATION`](./_core/constants.scad#constant-view_elevation) [`MATERIAL_DENSITY`](./_core/constants.scad#constant-material_density) [`MATERIAL_COMPRESSIVE_STRENGTH`](./_core/constants.scad#constant-material_compressive_strength) [`MATERIAL_ELASTICITY`](./_core/constants.scad#constant-material_elasticity) [`MATERIAL_STRENGTH_CLASS`](./_core/constants.scad#constant-material_strength_class) [`MATERIAL_APPLICATION`](./_core/constants.scad#constant-material_application) [`MATERIAL_DESCRIPTION`](./_core/constants.scad#constant-material_description) [`WOOD`](./_core/constants.scad#constant-wood) [`METAL`](./_core/constants.scad#constant-metal) [`MASONRY`](./_core/constants.scad#constant-masonry) [`STRUCTURE_MATERIAL_FAMILIES`](./_core/constants.scad#constant-structure_material_families)
 ><code>volume\_m3 = [mm3\_to\_m3](./_core/constants.scad#function-mm3_to_m3)(volume\_mm3);</code>  
+
+><code>bool = [isViewPlan](./_core/constants.scad#function-isviewplan)();</code>  
+
+><code>bool = [isViewElevation](./_core/constants.scad#function-isviewelevation)();</code>  
+
+><code>bool = [isView3D](./_core/constants.scad#function-isview3d)();</code>  
+
+><code>bool = [isHorizontal](./_core/constants.scad#function-ishorizontal)(dir);</code>  
+
+><code>bool = [isVertical](./_core/constants.scad#function-isvertical)(dir);</code>  
 
 ><code>level = [rendering](./_core/constants.scad#function-rendering)(); // Get current [rendering](./_core/constants.scad#function-rendering) level</code>  
 
@@ -173,6 +198,8 @@ Constants: [`X`](./_core/constants.scad#constant-x) [`Y`](./_core/constants.scad
 
 ><code>points = [fibonacciSpiral](./_core/curves.scad#function-fibonaccispiral)(max\_width=100);</code>  
 ><code>[fibonacciSpiral](./_core/curves.scad#function-fibonaccispiral)(max\_height=80, render=true);</code>  
+
+><code>[goldenRectangle](./_core/curves.scad#module-goldenrectangle)(max\_width, max\_height,[center],[spiral\_thickness],[rect\_thickness],[anchor],[spin]);</code>  
 
 
 ## LibFile: geometry.scad

@@ -84,6 +84,13 @@ generating human-readable output in architectural models.
 -------------------- | ------------
 `dir`                | Direction vector or constant (e.g., RIGHT, [1,0,0]) [required].
 
+**Example 1:** 
+
+    include <_core/utils.scad>
+    echo(dirAsName(TOP));
+
+<br clear="all" /><br/>
+
 ---
 
 ### Module: booleanDiff()

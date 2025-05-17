@@ -20,15 +20,15 @@ To use, add the following lines to the beginning of your file:
 
 - [`WALL_DEFAULT`](#constant-wall_default)
 - [`space()`](#module-space) – Creates a 3D architectural space with walls and optional metadata. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can be attached.">[<abbr>Attachable</abbr>]</sup> <sup title="Can return Building Information Modeling">[<abbr>BIM</abbr>]</sup>
+- [`divider()`](#module-divider) – Creates a divider wall within a space.
 - [`attachWalls()`](#module-attachwalls) – Attaches geometry to walls of a space defined by the space module.
-- [`wallAnchor()`](#function-wallanchor) – Generates a wall anchor name.
-- [`wallGeometry()`](#function-wallgeometry) – Generates 2D points for a wall's surface in a space.
 - [`spaceWrapper()`](#module-spacewrapper) – Wraps a space with attachment capabilities.
 - [`placeOpening()`](#module-placeopening) – Places openings (e.g., doors, windows) on space walls.
 - [`hasSpaceParent()`](#function-hasspaceparent) – Checks if the space module is a direct parent in the call stack.
-- [`divider()`](#module-divider) – Creates a divider wall within a space.
 - [`roomBound()`](#function-roombound) – Calculates the bounding box of a room including wall thickness.
 - [`graduatedWall()`](#module-graduatedwall) – Creates a wall with alternating colored segments.
+- [`wallAnchor()`](#function-wallanchor) – Generates a wall anchor name.
+- [`wallGeometry()`](#function-wallgeometry) – Generates 2D points for a wall's surface in a space.
 
 
 ### Constant: WALL\_DEFAULT
@@ -57,7 +57,7 @@ Generates a rectangular space defined by length, width, height, and wall thickne
 Supports custom anchors, exclusions, and IFC metadata for architectural modeling.
 Renders walls in 3D views or outlines in 2D plan views, with optional room name
 and area text. Uses context variables for defaults and supports attachments.
-ifcWall
+ifcWall. More information on the [Space tutorial page](./Tutorial-space.md).
 
 **Arguments:** 
 
@@ -85,6 +85,23 @@ $space_width | Default width (m). Optional.
 $space_height | Default height (m). Optional.
 $space_wall | Default wall thickness (m). Optional.
 
+**Space metadata:** 
+
+```log
+
+****************************************
+                  Info                  
+****************************************
+                Name: Room 
+              Volume: 15 m³ 
+                Area: 6 m² 
+           IFC Class: IfcSpace 
+            IFC Type: SPACE 
+            IFC GUID: 730808D0-85C8-9251-595C-6E6A96B19CA5 
+****************************************
+
+```
+
 **Example 1:** 
 
 <img align="left" alt="space() Example 1" src="images/space/space.png" width="320" height="240">
@@ -93,6 +110,51 @@ $space_wall | Default wall thickness (m). Optional.
 
     include <space.scad>
     space(l=3, w=2, h=2.5, wall=200, name="Room", except=[FRONT],debug=true);
+
+---
+
+### Module: divider()
+
+**Synopsis:** Creates a divider wall within a space.
+
+**Topics:** [Architecture](Topics#architecture), [Geometry](Topics#geometry), [Walls](Topics#walls)
+
+**Description:** 
+
+Generates a rectangular divider wall with specified length, thickness, and height,
+typically used within a space to partition areas. Aligns with the space module's
+context for wall thickness and supports BOSL2-style attachments. Applies a material
+tag for rendering and positions the divider relative to a specified anchor.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`l`                  | Divider length (mm).
+`h`                  | Divider height (mm).
+`wall`               | Divider thickness (mm) [default: $space_wall or WALL_DEFAULT].
+`anchor`             | Anchor point for positioning [default: BOTTOM].
+`spin`               | Rotation angle (degrees) [default: 0].
+
+**Context Variables:** 
+
+Variables | Definition
+--------- | ----------
+$space_wall | Wall thickness (mm) from space module. Optional.
+
+**Example 1:** 
+
+<img align="left" alt="divider() Example 1" src="images/space/divider.png" width="800" height="600">
+
+<br clear="all" />
+
+    include <space.scad>
+    include <masonry-structure.scad>
+    space(4,3,2.2,debug=true,except=[FRONT,LEFT]){
+       slab();
+       align(BACK+BOT,inside=true)
+          divider( l=2, h=1.5, wall=200,spin=-90,material="Brick" );
+    }
 
 ---
 
@@ -135,86 +197,27 @@ $space_width | Space width (m). Required.
 $space_height | Space height (m). Required.
 $space_wall | Wall thickness (m). Required.
 
-**Example 1:** 
+**Example 1:** Attach to FRONT and RIGHT outside walls
 
 <img align="left" alt="attachWalls() Example 1" src="images/space/attachwalls.png" width="320" height="240">
 
     include <space.scad>
     space(3,2,2.5,debug=true)
-       attachWalls(faces=[LEFT,FRONT], placement="outside")
+       attachWalls(faces=[RIGHT,FRONT], placement="outside")
           material("Brick") cuboid(500,anchor=DOWN);
 
 <br clear="all" /><br/>
 
-**Example 2:** 
+**Example 2:** Attach to BACK and RIGHT wall on the inside
 
 <img align="left" alt="attachWalls() Example 2" src="images/space/attachwalls_2.png" width="320" height="240">
 
     include <space.scad>
     space(3,2,2.5,debug=true,except=[FRONT,LEFT])
        attachWalls(faces=[BACK,RIGHT], placement="inside")
-          material("Brick") cuboid(500,anchor=DOWN);
+          primary() cuboid(500,anchor=DOWN);
 
 <br clear="all" /><br/>
-
----
-
-### Function: wallAnchor()
-
-**Synopsis:** Generates a wall anchor name.
-
-**Topics:** [Geometry](Topics#geometry), [Helpers](Topics#helpers)
-
-**Description:** 
-
-Creates a string name for a wall anchor based on side and inside flag.
-
-**Arguments:** 
-
-<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
--------------------- | ------------
-`anchor`             | Wall side (BACK, RIGHT, FORWARD, LEFT). No default.
-`inside`             | Inside surface [default: false].
-
-**Example 1:** 
-
-    include <space.scad>
-    name = wallAnchor(BACK, true); // Returns "BACK_INSIDE"
-
-<br clear="all" /><br/>
-
----
-
-### Function: wallGeometry()
-
-**Synopsis:** Generates 2D points for a wall's surface in a space.
-
-**Topics:** [Architecture](Topics#architecture), [Geometry](Topics#geometry)
-
-**See Also:** [space()](#module-space), [wallAnchor()](#function-wallanchor)
-
-**Description:** 
-
-Returns a list of 2D points defining the surface of a wall in a space, for use with
-the space module. Points form a rectangle adjusted for wall thickness and exclusions.
-Supports inside or outside surfaces, accounting for adjacent excluded walls.
-
-**Arguments:** 
-
-<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
--------------------- | ------------
-`side`               | Wall side (BACK, RIGHT, FORWARD, LEFT). No default.
-`inside`             | Inside surface [default: false].
-
-**Context Variables:** 
-
-Variables | Definition
---------- | ----------
-$space_length | Space length (m). Required.
-$space_width | Space width (m). Required.
-$space_height | Space height (m). Required.
-$space_wall | Wall thickness (m). Required.
-$space_except | List of excluded sides [default: []].
 
 ---
 
@@ -286,7 +289,7 @@ $wall_orient | Wall orientation vector. Required.
 
 **Example 1:** 
 
-<img align="left" alt="placeOpening() Example 1" src="images/space/placeopening.png" width="320" height="240">
+<img align="left" alt="placeOpening() Example 1" src="images/space/placeopening.png" width="800" height="600">
 
 <br clear="all" />
 
@@ -315,59 +318,12 @@ Boolean indicating if space is the parent.
 
 **Example 1:** 
 
-<img align="left" alt="hasSpaceParent() Example 1" src="images/space/hasspaceparent.png" width="640" height="480">
-
-<br clear="all" />
-
     include <space.scad>
     space(l=3, w=3, h=2, debug=true, except=[FRONT, RIGHT]) {
       if (hasSpaceParent()) cuboid([1000, 1000, 100], anchor=BOT);
     }
 
----
-
-### Module: divider()
-
-**Synopsis:** Creates a divider wall within a space.
-
-**Topics:** [Architecture](Topics#architecture), [Geometry](Topics#geometry), [Walls](Topics#walls)
-
-**Description:** 
-
-Generates a rectangular divider wall with specified length, thickness, and height,
-typically used within a space to partition areas. Aligns with the space module's
-context for wall thickness and supports BOSL2-style attachments. Applies a material
-tag for rendering and positions the divider relative to a specified anchor.
-
-**Arguments:** 
-
-<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
--------------------- | ------------
-`l`                  | Divider length (mm).
-`h`                  | Divider height (mm).
-`wall`               | Divider thickness (mm) [default: $space_wall or WALL_DEFAULT].
-`anchor`             | Anchor point for positioning [default: BOTTOM].
-`spin`               | Rotation angle (degrees) [default: 0].
-
-**Context Variables:** 
-
-Variables | Definition
---------- | ----------
-$space_wall | Wall thickness (mm) from space module. Optional.
-
-**Example 1:** 
-
-<img align="left" alt="divider() Example 1" src="images/space/divider.png" width="320" height="240">
-
-<br clear="all" />
-
-    include <space.scad>
-    include <masonry-structure.scad>
-    space(4,3,2.2,debug=true,except=[FRONT,LEFT]){
-       slab();
-       align(BACK+BOT,inside=true)
-          divider( l=2, h=1.5, wall=200,spin=-90,material="Brick" );
-    }
+<br clear="all" /><br/>
 
 ---
 
@@ -448,6 +404,65 @@ the remaining height, continuing the color alternation. All dimensions are in mi
     graduatedWall(h=1, l=0.8, mark=200, thickness=100);
 
 <br clear="all" /><br/>
+
+---
+
+### Function: wallAnchor()
+
+**Synopsis:** Generates a wall anchor name.
+
+**Topics:** [Geometry](Topics#geometry), [Helpers](Topics#helpers)
+
+**Description:** 
+
+Creates a string name for a wall anchor based on side and inside flag.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`anchor`             | Wall side (BACK, RIGHT, FORWARD, LEFT). No default.
+`inside`             | Inside surface [default: false].
+
+**Example 1:** 
+
+    include <space.scad>
+    name = wallAnchor(BACK, true); // Returns "BACK_INSIDE"
+
+<br clear="all" /><br/>
+
+---
+
+### Function: wallGeometry()
+
+**Synopsis:** Generates 2D points for a wall's surface in a space.
+
+**Topics:** [Architecture](Topics#architecture), [Geometry](Topics#geometry)
+
+**See Also:** [space()](#module-space), [wallAnchor()](#function-wallanchor)
+
+**Description:** 
+
+Returns a list of 2D points defining the surface of a wall in a space, for use with
+the space module. Points form a rectangle adjusted for wall thickness and exclusions.
+Supports inside or outside surfaces, accounting for adjacent excluded walls.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`side`               | Wall side (BACK, RIGHT, FORWARD, LEFT). No default.
+`inside`             | Inside surface [default: false].
+
+**Context Variables:** 
+
+Variables | Definition
+--------- | ----------
+$space_length | Space length (m). Required.
+$space_width | Space width (m). Required.
+$space_height | Space height (m). Required.
+$space_wall | Wall thickness (m). Required.
+$space_except | List of excluded sides [default: []].
 
 ---
 

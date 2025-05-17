@@ -333,6 +333,56 @@ Orientation of panels is optimized to reduce material waste
 `orient`             | Orientation of the sheathing. Default: undef
 `spin`               | Rotation of the sheathing. Default: undef
 
+**Info for a 10x5m wall with panels of (8x4 feet) in OSB  for unit price of 50$:** 
+
+```log
+
+****************************************
+                  Info                  
+****************************************
+                Name: Wood Sheating 
+         Orientation: N/A 
+              Volume: 1.44 m³ 
+              Weight: 939 Kg 
+   Planks:
+          Unit Price: $50.00 
+            Quantity: 27 Unit
+                Cost: $1,350.00 
+            Material: OSB 
+               Units: Planks 
+   Nails:
+          Unit Price: $0.10 
+            Quantity: 263 Unit
+                Cost: $26.30 
+****************************************
+
+```
+
+**Info for a 10x5m wall with panels of (8x4 feet) in OSB  for square price of 30$:** 
+
+```log
+
+****************************************
+                  Info                  
+****************************************
+                Name: Wood Sheating 
+         Orientation: N/A 
+              Volume: 1.44 m³ 
+              Weight: 939 Kg 
+   Planks:
+          Unit Price: $30.00 
+            Quantity: 80.2682 Unit
+                Cost: $2,408.05 
+            Material: OSB 
+               Units: m2 
+   Nails:
+          Unit Price: $0.10 
+            Quantity: 263 Unit
+                Cost: $26.30 
+****************************************
+
+```
+
 **Example 1:** Sheathing with indexed panels
 
 <img align="left" alt="woodSheathing() Example 1" src="images/wood-structure/woodsheathing.png" width="320" height="240">
@@ -350,15 +400,6 @@ Orientation of panels is optimized to reduce material waste
 
     include <wood-structure.scad>
     woodSheathing(l=2, h=1.220,panel=[1000,1000], material="Plywood");
-
-**Example 3:** Sheathing with metadata output
-
-<img align="left" alt="woodSheathing() Example 3" src="images/wood-structure/woodsheathing_3.png" width="320" height="240">
-
-    include <wood-structure.scad>
-    woodSheathing(l=2, h=1.5, info=true);
-
-<br clear="all" /><br/>
 
 ---
 
@@ -391,7 +432,7 @@ and ObjectType=Plank.
 `thickness`          | Thickness of the plank (z-axis) in mm. Default: $plank_thickness or 20
 `index`              | Index number or string to display as text. Default: undef (no text)
 `rounding`           | Radius for edge rounding in mm. Default: $plank_rounding or 5
-`material`           | Color or material name (e.g., "Pine"). Default: undef (uses $color or "SaddleBrown")
+`material`           | Color or material name (e.g., "Pine").
 `textSize`           | Size of the text in mm. Default: 0.75 * width
 `textDepth`          | Extrusion depth of the text in mm. Default: 1
 `textColor`          | Color of the text. Default: "White"
@@ -409,14 +450,14 @@ and ObjectType=Plank.
 
 <br clear="all" /><br/>
 
-**Example 2:** Provide Info
+**Example 2:** Plank with index number
 
 <img align="left" alt="plank() Example 2" src="images/wood-structure/plank_2.png" width="320" height="240">
 
-<br clear="all" />
-
     include <wood-structure.scad>
-    plank(length=1000, width=200, thickness=20, material="Pine", info = true,cubic_price=600  );
+    plank(length=1000, width=200, thickness=20, index = 20 );
+
+<br clear="all" /><br/>
 
 ---
 

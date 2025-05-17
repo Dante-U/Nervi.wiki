@@ -1,5 +1,16 @@
 # LibFile: constants.scad
 
+A library of constants and utility functions for unit conversions, physics,
+rendering, view management, and material specifications in OpenSCAD, designed
+for building information modeling (BIM) and structural engineering applications.
+Provides a robust set of constants for units (e.g., INCH, MM3_TO_M3), physics
+(e.g., GRAVITY), rendering levels (e.g., RENDER_SIMPLIFIED), view types (e.g.,
+VIEW_3D), and material families (e.g., WOOD, METAL, MASONRY), alongside functions
+for conversions (e.g., meters(), mm2_to_m2()), rendering control (e.g., rendering(),
+valueByRendering()), and material validation (e.g., isValidMaterialFamilies()).
+Leverages BOSL2 for vector operations, geometric utilities, and attachment mechanisms,
+ensuring efficient and modular code. Supports consistent unit handling (meters for
+large dimensions, millimeters for small ones) with assertions for validation.
 
 To use, add the following lines to the beginning of your file:
 
@@ -7,37 +18,48 @@ To use, add the following lines to the beginning of your file:
 
 ## File Contents
 
-- [`X`](#constant-x)
-- [`Y`](#constant-y)
-- [`Z`](#constant-z)
-- [`HORIZONTAL`](#constant-horizontal)
-- [`VERTICAL`](#constant-vertical)
-- [`SIDES`](#constant-sides)
+- [`X`](#constant-x) – X index for vectors
+- [`Y`](#constant-y) – Y index for vectors
+- [`Z`](#constant-z) – Z index for vectors
+- [`HORIZONTAL`](#constant-horizontal) – Define a horizontal orientation
+- [`VERTICAL`](#constant-vertical) – Define a vertical orientation
+- [`SIDES`](#constant-sides) – All cardinals directions
 - [`INCH`](#constant-inch) – A constant containing the  number of millimeters in an inch. `25.4`
-- [`OFFSET`](#constant-offset)
-- [`CLEARANCE`](#constant-clearance)
-- [`CR`](#constant-cr)
+- [`FEET`](#constant-feet) – Defines the length of one foot in millimeters.
+- [`MM2_TO_M2`](#constant-mm2_to_m2) – Conversion factor from square millimeters to square meters.
+- [`MM3_TO_M3`](#constant-mm3_to_m3) – Conversion factor from cubic millimeters to cubic meters.
+- [`OFFSET`](#constant-offset) – Minimum offset
+- [`CLEARANCE`](#constant-clearance) – Boolean operation clearance
+- [`CR`](#constant-cr) – Carriage return
 - [`EPSILON`](#constant-epsilon) – A tiny value to compare floating point values.  `1e-9`
 - [`meters()`](#function-meters) – Converts lengths from meters to millimeters.
 - [`asMeters()`](#function-asmeters) – Converts lengths from meters to millimeters.
 - [`mm2_to_m2()`](#function-mm2_to_m2) – Converts an area from square millimeters to square meters.
 - [`mm3_to_m3()`](#function-mm3_to_m3) – Converts volume from cubic millimeters to cubic meters.
-- [`GRAVITY`](#constant-gravity)
-- [`RENDER_SIMPLIFIED`](#constant-render_simplified)
-- [`RENDER_STANDARD`](#constant-render_standard)
-- [`RENDER_DETAILED`](#constant-render_detailed)
-- [`VIEW_3D`](#constant-view_3d)
-- [`VIEW_PLAN`](#constant-view_plan)
-- [`VIEW_ELEVATION`](#constant-view_elevation)
+- [`GRAVITY`](#constant-gravity) – Standard gravitational acceleration in meters per second squared.
+- [`RENDER_SIMPLIFIED`](#constant-render_simplified) – Rendering detail simplified
+- [`RENDER_STANDARD`](#constant-render_standard) – Rendering standard
+- [`RENDER_DETAILED`](#constant-render_detailed) – Rendering detailed
+- [`VIEW_3D`](#constant-view_3d) – Rendering view in 3D
+- [`VIEW_PLAN`](#constant-view_plan) – Rendering view in plan
+- [`VIEW_ELEVATION`](#constant-view_elevation) – Rendering view in elevation
+- [`isViewPlan()`](#function-isviewplan) – Checks if the current view is a plan view.
+- [`isViewElevation()`](#function-isviewelevation) – Checks if the current view is an elevation view.
+- [`isView3D()`](#function-isview3d) – Checks if the current view is a 3D view.
+- [`isHorizontal()`](#function-ishorizontal) – Checks if a direction vector is horizontal.
+- [`isVertical()`](#function-isvertical) – Checks if a direction vector is vertical.
 - [`rendering()`](#function-rendering) – Returns the current rendering detail level.
 - [`valueByRendering()`](#function-valuebyrendering) – Returns a value based on the current rendering level.
 - [`corners()`](#function-corners) – Returns the four corner anchors of a specified face.
-- [`MATERIAL_DENSITY`](#constant-material_density)
-- [`MATERIAL_COMPRESSIVE_STRENGTH`](#constant-material_compressive_strength)
-- [`MATERIAL_ELASTICITY`](#constant-material_elasticity)
-- [`MATERIAL_STRENGTH_CLASS`](#constant-material_strength_class)
-- [`MATERIAL_APPLICATION`](#constant-material_application)
-- [`MATERIAL_DESCRIPTION`](#constant-material_description)
+- [`MATERIAL_DENSITY`](#constant-material_density) – Index for material density value (kg/m³)
+- [`MATERIAL_COMPRESSIVE_STRENGTH`](#constant-material_compressive_strength) – Index for material compressive strength (MPa)
+- [`MATERIAL_ELASTICITY`](#constant-material_elasticity) – Index for material elasticity/modulus of elasticity (GPa)
+- [`MATERIAL_STRENGTH_CLASS`](#constant-material_strength_class) – Index for material strength classification
+- [`MATERIAL_APPLICATION`](#constant-material_application) – Index for recommended applications
+- [`MATERIAL_DESCRIPTION`](#constant-material_description) – Index for general description of the material
+- [`WOOD`](#constant-wood) – Material type identifier for wood.
+- [`METAL`](#constant-metal) – Material type identifier for metal.
+- [`MASONRY`](#constant-masonry) – Material type identifier for masonry.
 - [`STRUCTURE_MATERIAL_FAMILIES`](#constant-structure_material_families) – Defines the list of valid material families for staircase components.
 - [`isValidMaterialFamilies()`](#function-isvalidmaterialfamilies) – Validates if a material family is defined and supported.
 - [`materialFamilyToMaterial()`](#function-materialfamilytomaterial) – Maps a material family to a default material name.
@@ -45,9 +67,7 @@ To use, add the following lines to the beginning of your file:
 
 ### Constant: X
 
-**Description:** 
-
-X index for vectors
+**Synopsis:** X index for vectors
 
 **Example 1:** To get the X component of a vector
 
@@ -60,9 +80,7 @@ X index for vectors
 
 ### Constant: Y
 
-**Description:** 
-
-Y index for vectors
+**Synopsis:** Y index for vectors
 
 **Example 1:** To get the Y component of a vector
 
@@ -75,9 +93,7 @@ Y index for vectors
 
 ### Constant: Z
 
-**Description:** 
-
-Z index for vectors
+**Synopsis:** Z index for vectors
 
 **Example 1:** To get the Z component of a vector
 
@@ -90,25 +106,19 @@ Z index for vectors
 
 ### Constant: HORIZONTAL
 
-**Description:** 
-
-Define a horizontal orientation
+**Synopsis:** Define a horizontal orientation
 
 ---
 
 ### Constant: VERTICAL
 
-**Description:** 
-
-Define a vertical orientation
+**Synopsis:** Define a vertical orientation
 
 ---
 
 ### Constant: SIDES
 
-**Description:** 
-
-All cardinals directions
+**Synopsis:** All cardinals directions
 
 ---
 
@@ -142,27 +152,112 @@ The number of millimeters in an inch.
 
 ---
 
-### Constant: OFFSET
+### Constant: FEET
+
+**Synopsis:** Defines the length of one foot in millimeters.
+
+**Topics:** [Units](Topics#units), [Conversion](Topics#conversion)
+
+**See Also:** [INCH](#constant-inch)
+
+**Usage:** 
+
+- length = FEET; // Use as a unit multiplier (e.g., 2 * FEET)
 
 **Description:** 
 
-Minimum offset
+Represents the length of one foot, defined as 12 inches, where each inch is 25.4 mm.
+This constant facilitates unit conversions for dimensions in feet, ensuring consistency
+in metric-based OpenSCAD designs.
+
+**Example 1:** 
+
+    include <_core/constants.scad>
+    INCH = 25.4; // mm
+    FEET = 12 * INCH; // 304.8 mm
+    cube([FEET, FEET, FEET]); // 1x1x1 ft cube
+
+<br clear="all" /><br/>
+
+---
+
+### Constant: MM2\_TO\_M2
+
+**Synopsis:** Conversion factor from square millimeters to square meters.
+
+**Topics:** [Units](Topics#units), [Conversion](Topics#conversion), [Area](Topics#area)
+
+**See Also:** [MM3\_TO\_M3](#constant-mm3_to_m3)
+
+**Usage:** 
+
+- area_m2 = area_mm2 * MM2_TO_M2; // Convert mm² to m²
+
+**Description:** 
+
+Defines the conversion factor for transforming an area from square millimeters (mm²)
+to square meters (m²). The value 1e-6 (0.000001) reflects that 1 mm² = 0.000001 m²,
+facilitating accurate area calculations in metric-based OpenSCAD designs.
+
+**Example 1:** 
+
+    include <_core/constants.scad>
+    MM2_TO_M2 = 1e-6;
+    area_mm2 = 1000 * 1000; // 1 m² in mm²
+    area_m2 = area_mm2 * MM2_TO_M2; // Convert to m²
+    echo(area_m2); // Outputs: 1
+    cube([1000, 1000, 1]); // 1x1 m base for visualization
+
+<br clear="all" /><br/>
+
+---
+
+### Constant: MM3\_TO\_M3
+
+**Synopsis:** Conversion factor from cubic millimeters to cubic meters.
+
+**Topics:** [Units](Topics#units), [Conversion](Topics#conversion), [Volume](Topics#volume)
+
+**See Also:** [MM2\_TO\_M2](#constant-mm2_to_m2)
+
+**Usage:** 
+
+- volume_m3 = volume_mm3 * MM3_TO_M3; // Convert mm³ to m³
+
+**Description:** 
+
+Defines the conversion factor for transforming a volume from cubic millimeters (mm³)
+to cubic meters (m³). The value 1e-9 (0.000000001) reflects that 1 mm³ = 0.000000001 m³,
+facilitating accurate volume calculations in metric-based OpenSCAD designs, such as
+for concrete cost estimation.
+
+**Example 1:** 
+
+    include <_core/constants.scad>
+    MM3_TO_M3 = 1e-9;
+    volume_mm3 = 1000 * 1000 * 1000; // 1 m³ in mm³
+    volume_m3 = volume_mm3 * MM3_TO_M3; // Convert to m³
+    echo(volume_m3); // Outputs: 1
+
+<br clear="all" /><br/>
+
+---
+
+### Constant: OFFSET
+
+**Synopsis:** Minimum offset
 
 ---
 
 ### Constant: CLEARANCE
 
-**Description:** 
-
-Boolean operation clearance
+**Synopsis:** Boolean operation clearance
 
 ---
 
 ### Constant: CR
 
-**Description:** 
-
-Carriage return
+**Synopsis:** Carriage return
 
 ---
 
@@ -310,21 +405,45 @@ Volume in cubic meters.
 
 ### Constant: GRAVITY
 
+**Synopsis:** Standard gravitational acceleration in meters per second squared.
+
+**Topics:** [Physics](Topics#physics), [Structural](Topics#structural), [Calculations](Topics#calculations)
+
+**See Also:** [MM3\_TO\_M3](#constant-mm3_to_m3)
+
+**Usage:** 
+
+- force = mass * GRAVITY; // Calculate force in Newtons
+
 **Description:** 
 
-Gravity
+Defines the standard gravitational acceleration on Earth, 9.81 m/s², used for
+physics-based calculations such as weight or structural load analysis.
+
+**Example 1:** 
+
+    include <_core/constants.scad>
+    GRAVITY = 9.81; // m/s²
+    MM3_TO_M3 = 1e-9; // m³/mm³
+    volume_mm3 = 1000 * 1000 * 1000; // 1 m³ in mm³
+    volume_m3 = volume_mm3 * MM3_TO_M3; // 1 m³
+    density = 2400; // kg/m³ (concrete)
+    mass = volume_m3 * density; // kg
+    weight = mass * GRAVITY; // N
+    echo(weight); // Outputs: 23544 N
+    cube([1000, 1000, 1000]); // 1x1x1 m cube
+
+<br clear="all" /><br/>
 
 ---
 
 ### Constant: RENDER\_SIMPLIFIED
 
+**Synopsis:** Rendering detail simplified
+
 **Topics:** [Constants](Topics#constants)
 
 **See Also:** [RENDER\_STANDARD](#constant-render_standard), [RENDER\_DETAILED](#constant-render_detailed)
-
-**Description:** 
-
-Rendering detail simplified
 
 **Example 1:** Usage to define a simplified rendering:
 
@@ -337,13 +456,11 @@ Rendering detail simplified
 
 ### Constant: RENDER\_STANDARD
 
+**Synopsis:** Rendering standard
+
 **Topics:** [Constants](Topics#constants)
 
 **See Also:** [RENDER\_SIMPLIFIED](#constant-render_simplified), [RENDER\_DETAILED](#constant-render_detailed)
-
-**Description:** 
-
-Rendering standard
 
 **Example 1:** Usage to define a standard rendering:
 
@@ -356,13 +473,11 @@ Rendering standard
 
 ### Constant: RENDER\_DETAILED
 
+**Synopsis:** Rendering detailed
+
 **Topics:** [Constants](Topics#constants)
 
 **See Also:** [RENDER\_SIMPLIFIED](#constant-render_simplified), [RENDER\_STANDARD](#constant-render_standard)
-
-**Description:** 
-
-Rendering detailed
 
 **Example 1:** Usage to define a detailed rendering:
 
@@ -375,13 +490,11 @@ Rendering detailed
 
 ### Constant: VIEW\_3D
 
+**Synopsis:** Rendering view in 3D
+
 **Topics:** [Constants](Topics#constants)
 
 **See Also:** [VIEW\_ELEVATION](#constant-view_elevation), [VIEW\_PLAN](#constant-view_plan)
-
-**Description:** 
-
-Rendering view in 3D
 
 **Example 1:** Usage to define rendering in 3D
 
@@ -394,13 +507,11 @@ Rendering view in 3D
 
 ### Constant: VIEW\_PLAN
 
+**Synopsis:** Rendering view in plan
+
 **Topics:** [Constants](Topics#constants)
 
 **See Also:** [VIEW\_3D](#constant-view_3d), [VIEW\_ELEVATION](#constant-view_elevation)
-
-**Description:** 
-
-Rendering view in plan
 
 **Example 1:** Usage to define rendering in plan
 
@@ -413,18 +524,198 @@ Rendering view in plan
 
 ### Constant: VIEW\_ELEVATION
 
+**Synopsis:** Rendering view in elevation
+
 **Topics:** [Constants](Topics#constants)
 
 **See Also:** [VIEW\_3D](#constant-view_3d), [VIEW\_PLAN](#constant-view_plan)
-
-**Description:** 
-
-Rendering view in elevation
 
 **Example 1:** Usage to define rendering in elevation
 
     include <_core/constants.scad>
     $viewType = VIEW_ELEVATION;
+
+<br clear="all" /><br/>
+
+---
+
+### Function: isViewPlan()
+
+**Synopsis:** Checks if the current view is a plan view.
+
+**Topics:** [ViewManagement](Topics#viewmanagement)
+
+**See Also:** [isViewElevation()](#function-isviewelevation), [isView3D()](#function-isview3d)
+
+**Usage:** 
+
+- bool = isViewPlan();
+
+**Description:** 
+
+Returns true if the special variable $viewType is defined and equals VIEW_PLAN,
+indicating a 2D top-down view. Returns false otherwise.
+
+**Context Variables:** 
+
+Variables | Definition
+--------- | ----------
+$viewType | String indicating the view type (e.g., VIEW_PLAN, VIEW_ELEVATION, VIEW_3D).
+
+**Example 1:** 
+
+    include <_core/constants.scad>
+    $viewType = VIEW_PLAN;
+    if (isViewPlan()) {
+        echo("Plan view active");
+        square([1000, 1000]); // 1x1 m square for plan view
+    }
+
+<br clear="all" /><br/>
+
+---
+
+### Function: isViewElevation()
+
+**Synopsis:** Checks if the current view is an elevation view.
+
+**Topics:** [ViewManagement](Topics#viewmanagement)
+
+**See Also:** [isViewPlan()](#function-isviewplan), [isView3D()](#function-isview3d)
+
+**Usage:** 
+
+- bool = isViewElevation();
+
+**Description:** 
+
+Returns true if the special variable $viewType is defined and equals VIEW_ELEVATION,
+indicating a 2D side view. Returns false otherwise.
+
+**Context Variables:** 
+
+Variables | Definition
+--------- | ----------
+$viewType | String indicating the view type (e.g., VIEW_PLAN, VIEW_ELEVATION, VIEW_3D).
+
+**Example 1:** 
+
+    include <_core/constants.scad>
+    $viewType = VIEW_ELEVATION;
+    if (isViewElevation()) {
+        echo("Elevation view active");
+        square([1000, 100]); // 1 m wide, 100 mm tall for elevation
+    }
+
+<br clear="all" /><br/>
+
+---
+
+### Function: isView3D()
+
+**Synopsis:** Checks if the current view is a 3D view.
+
+**Topics:** [ViewManagement](Topics#viewmanagement)
+
+**See Also:** [isViewPlan()](#function-isviewplan), [isViewElevation()](#function-isviewelevation)
+
+**Usage:** 
+
+- bool = isView3D();
+
+**Description:** 
+
+Returns true if the special variable $viewType is undefined (defaulting to 3D view)
+or equals VIEW_3D, indicating a 3D perspective view. Returns false otherwise.
+
+**Context Variables:** 
+
+Variables | Definition
+--------- | ----------
+$viewType | String indicating the view type (e.g., VIEW_PLAN, VIEW_ELEVATION, VIEW_3D).
+
+**Example 1:** 
+
+    include <_core/constants.scad>
+    $viewType = VIEW_3D;
+    if (isView3D()) {
+        echo("3D view active");
+        cube([1000, 1000, 100]); // 1x1 m, 100 mm tall cube
+    }
+
+<br clear="all" /><br/>
+
+---
+
+### Function: isHorizontal()
+
+**Synopsis:** Checks if a direction vector is horizontal.
+
+**Topics:** [Geometry](Topics#geometry), [Orientation](Topics#orientation)
+
+**See Also:** [isVertical()](#function-isvertical)
+
+**Usage:** 
+
+- bool = isHorizontal(dir);
+
+**Description:** 
+
+Returns true if the input direction vector has a zero y-component (dir.y == 0),
+indicating it lies in the horizontal plane (e.g., along the x-axis in 2D or xz-plane
+in 3D). Used for orientation checks in geometric designs.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`dir`                | 2D or 3D vector to check (e.g., [x, y] or [x, y, z]). No default.
+
+**Example 1:** 
+
+    include <_core/constants.scad>
+    dir = [1, 0, 0]; // x-axis
+    if (isHorizontal(dir)) {
+        echo("Direction is horizontal");
+        translate([0, 0, 500]) cube([1000, 10, 10]); // 1 m long along x
+    }
+
+<br clear="all" /><br/>
+
+---
+
+### Function: isVertical()
+
+**Synopsis:** Checks if a direction vector is vertical.
+
+**Topics:** [Geometry](Topics#geometry), [Orientation](Topics#orientation)
+
+**See Also:** [isHorizontal()](#function-ishorizontal)
+
+**Usage:** 
+
+- bool = isVertical(dir);
+
+**Description:** 
+
+Returns true if the input direction vector has a zero x-component (dir.x == 0),
+indicating it lies in the vertical plane (e.g., along the y-axis in 2D or yz-plane
+in 3D). Used for orientation checks in geometric designs.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`dir`                | 2D or 3D vector to check (e.g., [x, y] or [x, y, z]). No default.
+
+**Example 1:** 
+
+    include <_core/constants.scad>
+    dir = [0, 1, 0]; // y-axis
+    if (isVertical(dir)) {
+        echo("Direction is vertical");
+        translate([500, 0, 0]) cube([10, 1000, 10]); // 1 m tall along y
+    }
 
 <br clear="all" /><br/>
 
@@ -588,49 +879,97 @@ the corners of a face on a 3D object. Returns undef for invalid faces.
 
 ### Constant: MATERIAL\_DENSITY
 
-**Description:** 
-
-Index for material density value (kg/m³)
+**Synopsis:** Index for material density value (kg/m³)
 
 ---
 
 ### Constant: MATERIAL\_COMPRESSIVE\_STRENGTH
 
-**Description:** 
-
-Index for material compressive strength (MPa)
+**Synopsis:** Index for material compressive strength (MPa)
 
 ---
 
 ### Constant: MATERIAL\_ELASTICITY
 
-**Description:** 
-
-Index for material elasticity/modulus of elasticity (GPa)
+**Synopsis:** Index for material elasticity/modulus of elasticity (GPa)
 
 ---
 
 ### Constant: MATERIAL\_STRENGTH\_CLASS
 
-**Description:** 
-
-Index for material strength classification
+**Synopsis:** Index for material strength classification
 
 ---
 
 ### Constant: MATERIAL\_APPLICATION
 
-**Description:** 
-
-Index for recommended applications
+**Synopsis:** Index for recommended applications
 
 ---
 
 ### Constant: MATERIAL\_DESCRIPTION
 
+**Synopsis:** Index for general description of the material
+
+---
+
+### Constant: WOOD
+
+**Synopsis:** Material type identifier for wood.
+
+**Topics:** [Materials](Topics#materials), [Structural](Topics#structural)
+
+**See Also:** [METAL](#constant-metal), [MASONRY](#constant-masonry)
+
+**Usage:** 
+
+- material = WOOD; // Set material type to wood
+
 **Description:** 
 
-Index for general description of the material
+Defines the material type identifier for wood, assigned the value 1. Used in
+structural or engineering designs to specify wood as a material, enabling material-specific
+calculations such as density, cost, or weight.
+
+---
+
+### Constant: METAL
+
+**Synopsis:** Material type identifier for metal.
+
+**Topics:** [Materials](Topics#materials), [Structural](Topics#structural)
+
+**See Also:** [WOOD](#constant-wood), [MASONRY](#constant-masonry)
+
+**Usage:** 
+
+- material = METAL; // Set material type to metal
+
+**Description:** 
+
+Defines the material type identifier for metal, assigned the value 2. Used in
+structural or engineering designs to specify metal as a material, enabling material-specific
+calculations such as density, cost, or weight.
+
+---
+
+### Constant: MASONRY
+
+**Synopsis:** Material type identifier for masonry.
+
+**Topics:** [Materials](Topics#materials), [Structural](Topics#structural)
+
+**See Also:** [WOOD](#constant-wood), [METAL](#constant-metal)
+
+**Usage:** 
+
+- material = MASONRY; // Set material type to masonry
+
+**Description:** 
+
+Defines the material type identifier for masonry (e.g., concrete, brick), assigned the
+value 3. Used in structural or engineering designs to specify masonry as a material,
+enabling material-specific calculations such as density, cost, or weight.
 
 ---
 

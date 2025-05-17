@@ -14,6 +14,7 @@ To use, add the following lines to the beginning of your file:
 - [`dropletWave()`](#function-dropletwave) – Calculates the height of a damped sinusoidal wave emanating from a point.
 - [`clothoid()`](#function-clothoid) – Generates a point on a clothoid (Euler spiral) curve.
 - [`generalizedClothoid()`](#function-generalizedclothoid) – Generates a 2D path for a generalized clothoid curve.
+- [`goldenRectangle()`](#module-goldenrectangle) – Creates a golden rectangle with an inscribed Fibonacci spiral.
 
 
 ### Function: sineWave()
@@ -265,6 +266,58 @@ orientation angle using the trapezoidal rule.
 `kappa_0`            | Initial curvature at the start of the curve (in 1/mm).
 `theta_0`            | Initial orientation angle of the curve (in radians).
 `num_points`         | Number of points to generate along the curve.
+
+---
+
+### Module: goldenRectangle()
+
+**Synopsis:** Creates a golden rectangle with an inscribed Fibonacci spiral.
+
+**Topics:** [Geometry](Topics#geometry), [Spirals](Topics#spirals), [Mathematics](Topics#mathematics)
+
+**See Also:** [fibonacciSpiral()](#function-fibonaccispiral)
+
+**Usage:** 
+
+- goldenRectangle(max_width, max_height,[center],[spiral_thickness],[rect_thickness],[anchor],[spin]);
+
+**Description:** 
+
+Generates a 3D object consisting of a golden spiral (based on fibonacciSpiral())
+inscribed within its bounding rectangle (from boundingRect()). The spiral and
+rectangle are rendered with separate thicknesses, using BOSL2 for efficient
+path generation and extrusion. Either max_width or max_height must be specified
+to define the spiral’s bounds.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`max_width`          | Maximum width of the rectangle and spiral (optional).
+`max_height`         | Maximum height of the rectangle and spiral (optional).
+`center`             | Center the spiral and rectangle at [0,0] [default: false].
+`spiral_thickness`   | Diameter of the spiral extrusion [default: 2].
+`rect_thickness`     | Height of the rectangle extrusion [default: 1].
+`anchor`             | Anchor point (BOSL2 style) [default: BOTTOM].
+`spin`               | Rotation angle in degrees around Z (BOSL2 style) [default: 0].
+
+**Example 1:** Rectangle with spiral (max width)
+
+<img align="left" alt="goldenRectangle() Example 1" src="images/curves/goldenrectangle.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <_core/curves.scad>;
+    goldenRectangle(max_width=100, spiral_thickness=3, rect_thickness=2);
+
+**Example 2:** Centered with max height
+
+<img align="left" alt="goldenRectangle() Example 2" src="images/curves/goldenrectangle_2.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <_core/curves.scad>;
+    goldenRectangle(max_height=61.8, center=true, spiral_thickness=2);
 
 ---
 

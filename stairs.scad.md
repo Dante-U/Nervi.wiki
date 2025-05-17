@@ -192,7 +192,7 @@ and rotation. Supports optional central column and handrails.
 -------------------- | ------------
 `radius`             | Outer radius of the staircase (default: 1000).
 `inner_radius`       | Inner radius/column radius (default: 150).
-`total_rise`         | Total height of the staircase (required or uses $space_height).
+`total_rise`         | Total height of the staircase in meters (required or uses $space_height).
 `steps`              | Number of steps for a full 360° rotation (default: 16).
 `turns`              | Number of turns/rotations (default: 1).
 `ccw`                | Counter-clockwise rotation if true (default: false).
